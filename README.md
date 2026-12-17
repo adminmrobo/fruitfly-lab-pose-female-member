@@ -21,7 +21,9 @@
 
 자세한 ID 규칙과 프롬프트 문장은 [`specs/POSES.md`](specs/POSES.md)에 있습니다.
 
-> **컷 B 안내** — 컷 B는 "어깨 아래부터 신발까지"로 잘라 달라고 요청했지만, 모델이 따르지 않아 모두 얼굴까지 나온 전신 그림입니다. 같은 칸의 다른 시드 한 장으로 쓰면 됩니다. C4도 실제로는 C3보다 조금 더 낮은 정도로 나왔습니다.
+> **컷 B 안내** — 컷 B는 "어깨 아래부터 신발까지"로 잘라 달라고 요청했지만, 96장 중 2장만 얼굴이 잘렸고 94장은 얼굴까지 나온 전신 그림입니다. 대부분은 같은 칸의 다른 시드 한 장으로 쓰면 됩니다. C4도 실제로는 C3보다 조금 더 낮은 정도로 나왔습니다.
+>
+> **판정** — 뼈대 검사 결과 통과 159 · 사람 확인 27 · 다시 뽑기 6장입니다. 갤러리 카드에 표시가 붙고, 판정별로 걸러 볼 수 있습니다. 자세한 기준은 [`specs/POSES.md`](specs/POSES.md#판정-뼈대-검사)에 있습니다.
 
 ## 폴더 구조
 
@@ -30,7 +32,8 @@
 ├─ index.html                 # 갤러리 (GitHub Pages 진입점)
 ├─ data/
 │  ├─ library.json            # 그림 192장 목록 (ID·포즈·카메라·컷·시드·프롬프트)
-│  └─ skeletons.json          # (넣으면) 뼈대 17점 — 갤러리에서 겹쳐 보기
+│  ├─ skeletons.json          # 뼈대 17점 (192장) — 갤러리에서 겹쳐 보기
+│  └─ pose_check.csv          # 뼈대 검사 판정표
 ├─ images/<식구>/             # P04_jump__C2_high__A.webp (832×1216)
 │  └─ thumb/                  # 같은 이름, 폭 320
 ├─ refs/                      # 생성에 쓴 얼굴 참고 그림 + 아바타
@@ -38,7 +41,8 @@
 ├─ gen/                       # 7-8 묶음 작업 꾸러미 (jobs, log, 실행 안내)
 └─ tools/
    ├─ build_library.py        # out 폴더 → images/ + data/library.json
-   └─ pose_extract.py         # 그림 → 뼈대 JSON (회원님 서버에서 실행)
+   ├─ pose_extract.py         # 그림 → 뼈대 JSON (회원님 서버에서 실행)
+   └─ attach_check.py         # 뼈대 JSON·판정표 → data/ 에 합치기
 ```
 
 원본 PNG(장당 약 1.2MB, 228MB)는 저장소에 넣지 않고 WebP(품질 88, 같은 크기)로 바꿔 넣었습니다. 원본과는 `src_key`(예: `t8_haru_jump_high_full`)로 이어집니다.
@@ -51,10 +55,14 @@ python tools/build_library.py out_22 --jobs gen/jobs_XX.jsonl --log gen/log_XX.c
 
 # 2) 뼈대 뽑기 (회원님 서버, 첫 실행 때 모델을 내려받음)
 pip install rtmlib onnxruntime opencv-python
-python tools/pose_extract.py out_21 --jobs gen/jobs_7-8.jsonl --out data/skeletons.json
+python tools/pose_extract.py out_22 --jobs gen/jobs_XX.jsonl --out t9_poses.json
+python lab_check.py pose t9_poses.json            # → 판정표 CSV
+
+# 3) 뼈대·판정표 합치기
+python tools/attach_check.py --poses t9_poses.json --check t9_pose_check.csv
 ```
 
-`data/skeletons.json`이 있으면 갤러리의 큰 그림에서 **뼈대 겹쳐 보기**를 켤 수 있습니다.
+갤러리의 큰 그림에서 **뼈대 겹쳐 보기**가 기본으로 켜져 있습니다.
 
 ## 출처
 

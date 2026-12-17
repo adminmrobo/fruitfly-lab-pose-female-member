@@ -40,9 +40,9 @@
 | 컷 | 키 | 프롬프트 문장 | 실제 결과 |
 |---|---|---|---|
 | A | `full` | Framing: her whole body from head to shoes is inside the image. | 요청대로 전신 |
-| B | `crop` | Framing: the top edge cuts her off at the shoulders, so her face and head are outside the image; … | **지시가 반영되지 않음.** 192장 모두 얼굴까지 나온 전신. 같은 칸의 다른 시드 한 장으로 쓴다 |
+| B | `crop` | Framing: the top edge cuts her off at the shoulders, so her face and head are outside the image; … | **대부분 반영되지 않음.** 96장 중 2장(`sia-P02-C4-B`, `teacher-P02-C4-B`)만 얼굴이 화면 밖으로 나갔고, 94장은 얼굴까지 나온 전신. 나머지는 같은 칸의 다른 시드 한 장으로 쓴다 |
 
-컷 B처럼 "얼굴을 화면 밖으로 빼라"는 지시는 로컬 Qwen-Image 2.1이 따르지 않았습니다. 목 아래 그림이 꼭 필요하면 전신 그림을 잘라 쓰는 편이 빠릅니다.
+컷 B처럼 "얼굴을 화면 밖으로 빼라"는 지시는 로컬 Qwen-Image 2.1이 거의 따르지 않았습니다(아주 낮은 앵글 C4에서만 2장 성공). 목 아래 그림이 꼭 필요하면 전신 그림을 잘라 쓰는 편이 빠릅니다.
 
 ## 모든 그림에 공통으로 들어간 문장
 
@@ -50,3 +50,15 @@
 - 화풍: 깔끔한 현대 애니메이션 일러스트, 부드러운 셀 음영, 가는 선
 - 성인 비율(약 7등신), 방송 수준 수위, 교복 없음, 글자·숫자·로고 없음
 - 크기: 요청 1024×1536(2:3) → 실제 출력 832×1216
+
+## 판정 (뼈대 검사)
+
+`tools/pose_extract.py`로 뽑은 뼈대(관절 17점)를 `lab_check.py pose`로 검사한 결과입니다. 원본은 `data/pose_check.csv`, 그림마다 `library.json`의 `check`·`check_note`에 붙어 있습니다.
+
+| 판정 | 장수 | 뜻 |
+|---|---|---|
+| 통과 | 159 | 성인 비율(약 6두신 이상)이거나, 무릎이 굽은 자세라 비율 판정을 건너뜀 |
+| 사람 확인 | 27 | 비율이 경계(5~6두신)이거나 앵글이 아주 낮아 사람이 눈으로 봐야 함 |
+| 다시 뽑기 | 6 | 비율이 아이처럼(5두신 이하) 잡힘 — `haru-P05-C2-B`, `moa-P05-C2-B`, `teacher-P01-C2-B`, `teacher-P03-C1-B`, `teacher-P05-C2-A`, `teacher-P05-C2-B` |
+
+다시 뽑기 6장 중 5장이 C2(내려다봄)입니다. 위에서 내려다보면 원근 때문에 머리가 크게 잡혀 두신 수가 작게 나오므로, 그림이 실제로 어려 보이는지는 눈으로 한 번 더 보는 편이 좋습니다.

@@ -1,0 +1,193 @@
+﻿image,person,판정,근거
+t8_haru_jump_eye_crop.png,1,통과,무릎이 굽어(약 51도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.88
+t8_haru_jump_eye_full.png,1,통과,무릎이 굽어(약 96도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.27
+t8_haru_jump_high_crop.png,1,통과,무릎이 굽어(약 40도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.72
+t8_haru_jump_high_full.png,1,통과,무릎이 굽어(약 43도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.66
+t8_haru_jump_low_crop.png,1,통과,무릎이 굽어(약 55도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.85
+t8_haru_jump_low_full.png,1,통과,무릎이 굽어(약 80도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.12
+t8_haru_jump_vlow_crop.png,1,통과,약 6.8두신 / 다리÷몸통 1.94
+t8_haru_jump_vlow_full.png,1,통과,무릎이 굽어(약 69도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.25
+t8_haru_lean_eye_crop.png,1,통과,약 6.3두신 / 다리÷몸통 1.53
+t8_haru_lean_eye_full.png,1,통과,약 6.4두신 / 다리÷몸통 1.52
+t8_haru_lean_high_crop.png,1,다시 뽑기,약 4.3두신 / 규칙 2: 꼬마 비율 / 다리÷몸통 0.81
+t8_haru_lean_high_full.png,1,통과,무릎이 굽어(약 138도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.11
+t8_haru_lean_low_crop.png,1,통과,약 6.4두신 / 다리÷몸통 1.79
+t8_haru_lean_low_full.png,1,통과,약 6.4두신 / 다리÷몸통 1.81
+t8_haru_lean_vlow_crop.png,1,사람 확인,약 7.7두신 / 다리÷몸통 2.39 / 구도: 아주 낮은 앵글
+t8_haru_lean_vlow_full.png,1,통과,약 6.7두신 / 다리÷몸통 1.84
+t8_haru_sit_eye_crop.png,1,통과,약 6.7두신 / 다리÷몸통 1.28
+t8_haru_sit_eye_full.png,1,통과,무릎이 굽어(약 136도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.15
+t8_haru_sit_high_crop.png,1,사람 확인,약 5.1두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.18
+t8_haru_sit_high_full.png,1,통과,약 7.1두신 / 다리÷몸통 1.27
+t8_haru_sit_low_crop.png,1,통과,무릎이 굽어(약 48도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.04
+t8_haru_sit_low_full.png,1,통과,무릎이 굽어(약 52도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.91
+t8_haru_sit_vlow_crop.png,1,통과,무릎이 굽어(약 1도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.80
+t8_haru_sit_vlow_full.png,1,통과,무릎이 굽어(약 40도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.92
+t8_haru_squat_eye_crop.png,1,통과,무릎이 굽어(약 48도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.40
+t8_haru_squat_eye_full.png,1,통과,무릎이 굽어(약 47도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.38
+t8_haru_squat_high_crop.png,1,통과,무릎이 굽어(약 113도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.84
+t8_haru_squat_high_full.png,1,통과,무릎이 굽어(약 127도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.26
+t8_haru_squat_low_crop.png,1,통과,무릎이 굽어(약 1도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.25
+t8_haru_squat_low_full.png,1,통과,무릎이 굽어(약 14도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.23
+t8_haru_squat_vlow_crop.png,1,통과,무릎이 굽어(약 27도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.65
+t8_haru_squat_vlow_full.png,1,통과,무릎이 굽어(약 13도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.38
+t8_haru_stand_eye_crop.png,1,사람 확인,약 5.9두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.52
+t8_haru_stand_eye_full.png,1,통과,약 6.2두신 / 다리÷몸통 1.56
+t8_haru_stand_high_crop.png,1,통과,약 6.0두신 / 다리÷몸통 0.97
+t8_haru_stand_high_full.png,1,사람 확인,약 5.7두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.24
+t8_haru_stand_low_crop.png,1,통과,약 6.5두신 / 다리÷몸통 1.76
+t8_haru_stand_low_full.png,1,통과,약 6.3두신 / 다리÷몸통 1.57
+t8_haru_stand_vlow_crop.png,1,사람 확인,약 6.2두신 / 다리÷몸통 2.25 / 구도: 아주 낮은 앵글
+t8_haru_stand_vlow_full.png,1,사람 확인,약 7.0두신 / 다리÷몸통 2.17 / 구도: 아주 낮은 앵글
+t8_haru_walk_eye_crop.png,1,사람 확인,약 5.9두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.43
+t8_haru_walk_eye_full.png,1,통과,약 6.1두신 / 다리÷몸통 1.38
+t8_haru_walk_high_crop.png,1,통과,약 7.8두신 / 다리÷몸통 0.97
+t8_haru_walk_high_full.png,1,사람 확인,약 5.4두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.01
+t8_haru_walk_low_crop.png,1,사람 확인,약 6.0두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.67
+t8_haru_walk_low_full.png,1,통과,약 6.8두신 / 다리÷몸통 1.70
+t8_haru_walk_vlow_crop.png,1,사람 확인,약 7.6두신 / 다리÷몸통 2.75 / 구도: 아주 낮은 앵글
+t8_haru_walk_vlow_full.png,1,통과,약 6.6두신 / 다리÷몸통 1.76
+t8_moa_jump_eye_crop.png,1,통과,무릎이 굽어(약 113도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.20
+t8_moa_jump_eye_full.png,1,통과,무릎이 굽어(약 115도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.09
+t8_moa_jump_high_crop.png,1,통과,약 6.0두신 / 다리÷몸통 0.91
+t8_moa_jump_high_full.png,1,통과,무릎이 굽어(약 58도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.73
+t8_moa_jump_low_crop.png,1,통과,무릎이 굽어(약 108도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.39
+t8_moa_jump_low_full.png,1,통과,무릎이 굽어(약 110도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.33
+t8_moa_jump_vlow_crop.png,1,통과,약 8.9두신 / 다리÷몸통 1.51
+t8_moa_jump_vlow_full.png,1,통과,무릎이 굽어(약 67도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.29
+t8_moa_lean_eye_crop.png,1,통과,약 7.7두신 / 다리÷몸통 1.50
+t8_moa_lean_eye_full.png,1,통과,약 6.7두신 / 다리÷몸통 1.57
+t8_moa_lean_high_crop.png,1,다시 뽑기,약 5.0두신 / 규칙 2: 꼬마 비율 / 다리÷몸통 0.84
+t8_moa_lean_high_full.png,1,사람 확인,약 6.0두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.18
+t8_moa_lean_low_crop.png,1,통과,약 7.9두신 / 다리÷몸통 1.71
+t8_moa_lean_low_full.png,1,통과,약 7.4두신 / 다리÷몸통 1.74
+t8_moa_lean_vlow_crop.png,1,통과,약 10.3두신 / 다리÷몸통 1.99
+t8_moa_lean_vlow_full.png,1,통과,약 8.5두신 / 다리÷몸통 1.80
+t8_moa_sit_eye_crop.png,1,사람 확인,약 5.8두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.47
+t8_moa_sit_eye_full.png,1,통과,약 6.4두신 / 다리÷몸통 1.53
+t8_moa_sit_high_crop.png,1,통과,약 6.1두신 / 다리÷몸통 1.18
+t8_moa_sit_high_full.png,1,통과,약 6.5두신 / 다리÷몸통 1.30
+t8_moa_sit_low_crop.png,1,통과,무릎이 굽어(약 134도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.18
+t8_moa_sit_low_full.png,1,통과,약 6.2두신 / 다리÷몸통 1.35
+t8_moa_sit_vlow_crop.png,1,사람 확인,무릎이 굽어(약 20도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 2.10 / 구도: 아주 낮은 앵글
+t8_moa_sit_vlow_full.png,1,통과,약 6.7두신 / 다리÷몸통 1.66
+t8_moa_squat_eye_crop.png,1,통과,무릎이 굽어(약 71도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.90
+t8_moa_squat_eye_full.png,1,통과,무릎이 굽어(약 60도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.66
+t8_moa_squat_high_crop.png,1,통과,무릎이 굽어(약 102도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.00
+t8_moa_squat_high_full.png,1,통과,무릎이 굽어(약 117도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.92
+t8_moa_squat_low_crop.png,1,통과,무릎이 굽어(약 20도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.38
+t8_moa_squat_low_full.png,1,통과,무릎이 굽어(약 16도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.30
+t8_moa_squat_vlow_crop.png,1,통과,머리가 어깨보다 아래(누운 자세 등)라 비율 판정 생략 / 다리÷몸통 1.68
+t8_moa_squat_vlow_full.png,1,통과,무릎이 굽어(약 22도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.31
+t8_moa_stand_eye_crop.png,1,통과,약 7.3두신 / 다리÷몸통 1.51
+t8_moa_stand_eye_full.png,1,통과,약 6.9두신 / 다리÷몸통 1.58
+t8_moa_stand_high_crop.png,1,사람 확인,약 5.7두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.21
+t8_moa_stand_high_full.png,1,사람 확인,약 5.7두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.17
+t8_moa_stand_low_crop.png,1,통과,약 7.0두신 / 다리÷몸통 1.55
+t8_moa_stand_low_full.png,1,통과,약 7.0두신 / 다리÷몸통 1.55
+t8_moa_stand_vlow_crop.png,1,통과,약 7.5두신 / 다리÷몸통 1.63
+t8_moa_stand_vlow_full.png,1,통과,약 7.6두신 / 다리÷몸통 1.66
+t8_moa_walk_eye_crop.png,1,통과,약 6.9두신 / 다리÷몸통 1.43
+t8_moa_walk_eye_full.png,1,통과,약 7.2두신 / 다리÷몸통 1.41
+t8_moa_walk_high_crop.png,1,통과,약 6.1두신 / 다리÷몸통 1.17
+t8_moa_walk_high_full.png,1,통과,약 6.3두신 / 다리÷몸통 1.20
+t8_moa_walk_low_crop.png,1,통과,약 6.7두신 / 다리÷몸통 1.57
+t8_moa_walk_low_full.png,1,통과,약 7.1두신 / 다리÷몸통 1.63
+t8_moa_walk_vlow_crop.png,1,통과,약 7.3두신 / 다리÷몸통 1.84
+t8_moa_walk_vlow_full.png,1,통과,약 7.5두신 / 다리÷몸통 1.64
+t8_sia_jump_eye_crop.png,1,통과,약 7.2두신 / 다리÷몸통 1.18
+t8_sia_jump_eye_full.png,1,통과,무릎이 굽어(약 101도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.91
+t8_sia_jump_high_crop.png,1,통과,약 7.9두신 / 다리÷몸통 0.89
+t8_sia_jump_high_full.png,1,통과,무릎이 굽어(약 73도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.78
+t8_sia_jump_low_crop.png,1,통과,무릎이 굽어(약 58도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.77
+t8_sia_jump_low_full.png,1,통과,무릎이 굽어(약 86도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.03
+t8_sia_jump_vlow_crop.png,1,통과,무릎이 굽어(약 98도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.83
+t8_sia_jump_vlow_full.png,1,통과,무릎이 굽어(약 103도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.28
+t8_sia_lean_eye_crop.png,1,통과,약 7.3두신 / 다리÷몸통 1.57
+t8_sia_lean_eye_full.png,1,통과,약 7.5두신 / 다리÷몸통 1.50
+t8_sia_lean_high_crop.png,1,통과,약 6.3두신 / 다리÷몸통 0.97
+t8_sia_lean_high_full.png,1,사람 확인,약 5.6두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 0.95
+t8_sia_lean_low_crop.png,1,통과,약 7.3두신 / 다리÷몸통 1.68
+t8_sia_lean_low_full.png,1,통과,약 7.5두신 / 다리÷몸통 1.69
+t8_sia_lean_vlow_crop.png,1,통과,약 9.4두신 / 다리÷몸통 1.77
+t8_sia_lean_vlow_full.png,1,통과,약 9.5두신 / 다리÷몸통 1.68
+t8_sia_sit_eye_crop.png,1,통과,약 6.4두신 / 다리÷몸통 1.46
+t8_sia_sit_eye_full.png,1,통과,약 6.4두신 / 다리÷몸통 1.40
+t8_sia_sit_high_crop.png,1,통과,약 6.4두신 / 다리÷몸통 1.22
+t8_sia_sit_high_full.png,1,통과,약 7.0두신 / 다리÷몸통 1.25
+t8_sia_sit_low_crop.png,1,통과,약 7.3두신 / 다리÷몸통 1.54
+t8_sia_sit_low_full.png,1,통과,약 6.6두신 / 다리÷몸통 1.49
+t8_sia_sit_vlow_crop.png,1,통과,무릎이 굽어(약 34도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.41
+t8_sia_sit_vlow_full.png,1,통과,무릎이 굽어(약 12도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.25
+t8_sia_squat_eye_crop.png,1,통과,무릎이 굽어(약 9도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.62
+t8_sia_squat_eye_full.png,1,통과,무릎이 굽어(약 61도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.61
+t8_sia_squat_high_crop.png,1,통과,약 11.9두신 / 다리÷몸통 1.36
+t8_sia_squat_high_full.png,1,통과,약 6.8두신 / 다리÷몸통 1.46
+t8_sia_squat_low_crop.png,1,통과,무릎이 굽어(약 26도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.42
+t8_sia_squat_low_full.png,1,통과,무릎이 굽어(약 37도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.57
+t8_sia_squat_vlow_crop.png,1,통과,무릎이 굽어(약 13도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.51
+t8_sia_squat_vlow_full.png,1,통과,무릎이 굽어(약 21도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.50
+t8_sia_stand_eye_crop.png,1,통과,약 7.2두신 / 다리÷몸통 1.48
+t8_sia_stand_eye_full.png,1,통과,약 7.7두신 / 다리÷몸통 1.56
+t8_sia_stand_high_crop.png,1,사람 확인,약 5.4두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.00
+t8_sia_stand_high_full.png,1,통과,약 6.1두신 / 다리÷몸통 1.28
+t8_sia_stand_low_crop.png,1,통과,약 7.4두신 / 다리÷몸통 1.53
+t8_sia_stand_low_full.png,1,통과,약 7.8두신 / 다리÷몸통 1.68
+t8_sia_stand_vlow_crop.png,1,통과,약 7.2두신 / 다리÷몸통 1.60
+t8_sia_stand_vlow_full.png,1,통과,약 8.1두신 / 다리÷몸통 1.69
+t8_sia_walk_eye_crop.png,1,통과,약 6.5두신 / 다리÷몸통 1.44
+t8_sia_walk_eye_full.png,1,통과,약 7.4두신 / 다리÷몸통 1.53
+t8_sia_walk_high_crop.png,1,통과,약 6.1두신 / 다리÷몸통 1.15
+t8_sia_walk_high_full.png,1,통과,약 7.3두신 / 다리÷몸통 1.25
+t8_sia_walk_low_crop.png,1,통과,약 7.7두신 / 다리÷몸통 1.54
+t8_sia_walk_low_full.png,1,통과,약 7.2두신 / 다리÷몸통 1.57
+t8_sia_walk_vlow_crop.png,1,사람 확인,약 9.7두신 / 구도: 얼굴 없이 화면 중심이 허리 아래 / 다리÷몸통 1.79
+t8_sia_walk_vlow_full.png,1,통과,약 8.1두신 / 다리÷몸통 1.70
+t8_teacher_jump_eye_crop.png,1,사람 확인,약 6.0두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 0.96
+t8_teacher_jump_eye_full.png,1,통과,무릎이 굽어(약 123도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.04
+t8_teacher_jump_high_crop.png,1,통과,무릎이 굽어(약 51도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.65
+t8_teacher_jump_high_full.png,1,통과,무릎이 굽어(약 115도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.80
+t8_teacher_jump_low_crop.png,1,통과,무릎이 굽어(약 115도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.33
+t8_teacher_jump_low_full.png,1,통과,무릎이 굽어(약 74도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.01
+t8_teacher_jump_vlow_crop.png,1,통과,무릎이 굽어(약 66도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.55
+t8_teacher_jump_vlow_full.png,1,통과,무릎이 굽어(약 56도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.18
+t8_teacher_lean_eye_crop.png,1,통과,약 6.2두신 / 다리÷몸통 1.50
+t8_teacher_lean_eye_full.png,1,통과,약 6.5두신 / 다리÷몸통 1.59
+t8_teacher_lean_high_crop.png,1,다시 뽑기,약 4.7두신 / 규칙 2: 꼬마 비율 / 다리÷몸통 0.63
+t8_teacher_lean_high_full.png,1,다시 뽑기,약 4.6두신 / 규칙 2: 꼬마 비율 / 다리÷몸통 0.73
+t8_teacher_lean_low_crop.png,1,통과,약 6.8두신 / 다리÷몸통 1.93
+t8_teacher_lean_low_full.png,1,사람 확인,약 8.3두신 / 다리÷몸통 2.01 / 구도: 아주 낮은 앵글
+t8_teacher_lean_vlow_crop.png,1,사람 확인,약 7.5두신 / 다리÷몸통 2.41 / 구도: 아주 낮은 앵글
+t8_teacher_lean_vlow_full.png,1,통과,약 7.2두신 / 다리÷몸통 1.94
+t8_teacher_sit_eye_crop.png,1,다시 뽑기,약 4.8두신 / 규칙 2: 꼬마 비율 / 다리÷몸통 1.19
+t8_teacher_sit_eye_full.png,1,통과,무릎이 굽어(약 135도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.33
+t8_teacher_sit_high_crop.png,1,통과,약 6.0두신 / 다리÷몸통 1.07
+t8_teacher_sit_high_full.png,1,사람 확인,약 5.3두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.08
+t8_teacher_sit_low_crop.png,1,통과,무릎이 굽어(약 79도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.24
+t8_teacher_sit_low_full.png,1,통과,무릎이 굽어(약 89도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.39
+t8_teacher_sit_vlow_crop.png,1,통과,무릎이 굽어(약 16도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.46
+t8_teacher_sit_vlow_full.png,1,통과,무릎이 굽어(약 54도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 1.25
+t8_teacher_squat_eye_crop.png,1,통과,무릎이 굽어(약 50도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.43
+t8_teacher_squat_eye_full.png,1,통과,무릎이 굽어(약 118도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.44
+t8_teacher_squat_high_crop.png,1,통과,약 10.5두신 / 다리÷몸통 0.91
+t8_teacher_squat_high_full.png,1,통과,무릎이 굽어(약 26도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.68
+t8_teacher_squat_low_crop.png,1,통과,무릎이 굽어(약 44도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.69
+t8_teacher_squat_low_full.png,1,통과,무릎이 굽어(약 16도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.50
+t8_teacher_squat_vlow_crop.png,1,통과,무릎이 굽어(약 11도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.57
+t8_teacher_squat_vlow_full.png,1,통과,무릎이 굽어(약 19도) 앉거나 뛴 자세라 비율 판정 생략 / 다리÷몸통 0.25
+t8_teacher_stand_eye_crop.png,1,통과,약 6.5두신 / 다리÷몸통 1.66
+t8_teacher_stand_eye_full.png,1,통과,약 6.1두신 / 다리÷몸통 1.61
+t8_teacher_stand_high_crop.png,1,다시 뽑기,약 5.0두신 / 규칙 2: 꼬마 비율 / 다리÷몸통 1.09
+t8_teacher_stand_high_full.png,1,사람 확인,약 5.0두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.03
+t8_teacher_stand_low_crop.png,1,통과,약 6.5두신 / 다리÷몸통 1.86
+t8_teacher_stand_low_full.png,1,통과,약 6.4두신 / 다리÷몸통 1.81
+t8_teacher_stand_vlow_crop.png,1,사람 확인,약 6.4두신 / 다리÷몸통 2.12 / 구도: 아주 낮은 앵글
+t8_teacher_stand_vlow_full.png,1,통과,약 6.9두신 / 다리÷몸통 1.90
+t8_teacher_walk_eye_crop.png,1,통과,약 6.1두신 / 다리÷몸통 1.52
+t8_teacher_walk_eye_full.png,1,통과,약 6.3두신 / 다리÷몸통 1.49
+t8_teacher_walk_high_crop.png,1,사람 확인,약 5.6두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.10
+t8_teacher_walk_high_full.png,1,사람 확인,약 5.3두신 / 규칙 2: 성인 비율 경계 / 다리÷몸통 1.12
+t8_teacher_walk_low_crop.png,1,통과,약 6.5두신 / 다리÷몸통 1.71
+t8_teacher_walk_low_full.png,1,통과,약 6.3두신 / 다리÷몸통 1.69
+t8_teacher_walk_vlow_crop.png,1,사람 확인,약 7.6두신 / 구도: 얼굴 없이 화면 중심이 허리 아래 / 다리÷몸통 2.88 / 구도: 아주 낮은 앵글
+t8_teacher_walk_vlow_full.png,1,통과,약 6.7두신 / 다리÷몸통 1.99

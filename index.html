@@ -78,6 +78,11 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .card .ko{font-weight:500;font-size:13px}
 .card .id{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
 .card .marks{position:absolute;top:6px;left:6px;display:flex;gap:4px;flex-wrap:wrap}
+.genmark{display:inline-block;margin:10px 0 4px;font-size:13px;background:#1d1b20;color:#f1e9d2;border-radius:999px;padding:5px 14px}
+.genmark b{color:#f1b646}
+.qtag{position:absolute;top:6px;right:6px;font-family:var(--mono);font-size:9.5px;background:rgba(29,27,32,.78);color:#f1e9d2;padding:1px 6px;border-radius:4px;pointer-events:none}
+.dview .qtag{top:8px;right:8px;font-size:11px}
+.dlg .stage .qtag{top:8px;right:8px;font-size:11px}
 .badge{font-family:var(--mono);font-size:10px;color:var(--accent);background:var(--accent-soft);padding:1px 6px;border-radius:4px;white-space:nowrap}
 .badge.redo{color:#fff;background:#d64545}
 .badge.look{color:#7a5200;background:#fbe7b5}
@@ -115,6 +120,29 @@ dialog::backdrop{background:rgba(20,18,22,.55)}
 .close{position:absolute;top:12px;right:12px;z-index:2;border:0;background:rgba(255,255,255,.9);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
 .nav2{display:flex;gap:8px;margin-top:18px}
 .nav2 button{flex:1;border:1px solid var(--line);background:var(--panel);font:inherit;padding:8px;border-radius:8px;cursor:pointer}
+
+/* 대시보드 */
+.dash{margin:26px 0 6px}
+.dhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dgrid{display:grid;grid-template-columns:1.45fr .9fr .85fr;gap:16px;align-items:start}
+.dbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stage2{width:100%;display:block;background:linear-gradient(#fbfaf8,#f4f2ee)}
+.topv{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.topv svg{width:100%;height:70px;display:block}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g{background:#f8f7f5;border-radius:8px;padding:8px 10px}
+.gk{font-size:12px;color:var(--mute)}
+.gv{font-family:var(--mono);font-size:18px;font-weight:600}
+.dial{width:100%;max-width:240px;display:block;margin:10px auto 0}
+.dcode{display:block;font-family:var(--mono);font-size:12.5px;background:#1d1b20;color:#eae6ee;padding:10px 12px;border-radius:8px;line-height:1.5}
+.dchars{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.dchars .tab{padding:3px 9px;font-size:12px}
+.dchars .tab img{width:20px;height:20px}
+.dview{position:relative;cursor:zoom-in}
+.dview img{width:100%;display:block;border-radius:8px;aspect-ratio:832/1216;object-fit:cover;background:#f8f7f5}
+.dview svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:1100px){.dgrid{grid-template-columns:1fr 1fr}.stagebox{grid-column:1/-1}}
+@media (max-width:600px){.dgrid{grid-template-columns:1fr}}
 footer{max-width:1360px;margin:0 auto;padding:0 32px 40px;color:var(--mute);font-size:13px}
 @media (max-width:900px){
   .pp{grid-template-columns:1fr}
@@ -134,7 +162,8 @@ footer{max-width:1360px;margin:0 auto;padding:0 32px 40px;color:var(--mute);font
 </head>
 <body>
 <header class="top">
-  <div class="eyebrow">Fruit Fly Lab · Pose Prompt Library v1.1</div>
+  <div class="eyebrow">Fruit Fly Lab · Pose Prompt Library v1.2</div>
+  <div class="genmark">🖥️ 이 라이브러리의 그림 192장은 모두 <b>로컬 Qwen-Image 2.1</b>(회원님 서버 · RTX 5060 Ti · ComfyUI)로 생성했습니다</div>
   <h1>초파리 연구실 포즈 프롬프트 라이브러리</h1>
   <p class="lede">포즈를 그림으로 요청할 때 참고하는 곳입니다. 포즈 6종마다 <b>그대로 복사해 쓰는 포즈 문장</b>과 카메라 문장 4종을 두었고, 그 문장으로 실제로 나온 그림을 하루·시아·모아·작화선생 네 명 기준으로 나란히 보여 줍니다. 포즈를 고르고, 카메라를 고르고, 복사하면 됩니다.</p>
   <div class="stats" id="stats"></div>
@@ -156,7 +185,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 32px 40px;color:var(--mute);font
 
 <main id="main"></main>
 
-<footer>포즈·카메라·컷 문장 원본은 <a href="data/pose_prompts.json">data/pose_prompts.json</a>, ID 체계는 <a href="specs/POSES.md">specs/POSES.md</a>, 그림 목록은 <a href="data/library.json">data/library.json</a>, 뼈대는 <a href="data/skeletons.json">data/skeletons.json</a>, 판정표는 <a href="data/pose_check.csv">data/pose_check.csv</a>에 있습니다. 표정은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a>를 참고하세요.</footer>
+<footer>모든 그림은 로컬 Qwen-Image 2.1로 생성했습니다(API·외부 서비스 사용 없음). 포즈·카메라·컷 문장 원본은 <a href="data/pose_prompts.json">data/pose_prompts.json</a>, ID 체계는 <a href="specs/POSES.md">specs/POSES.md</a>, 그림 목록은 <a href="data/library.json">data/library.json</a>, 뼈대는 <a href="data/skeletons.json">data/skeletons.json</a>, 판정표는 <a href="data/pose_check.csv">data/pose_check.csv</a>에 있습니다. 표정은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a>를 참고하세요.</footer>
 
 <dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="닫기">×</button><div class="dlg" id="dlgBody"></div></dialog>
 
@@ -237,7 +266,7 @@ function save(){ store.set('pp_view',view); store.set('pp_pose',pose); store.set
 function card(d, label){
   const i = list.indexOf(d);
   const marks = (d.check && d.check!=='통과' ? `<span class="badge ${chkClass(d.check)}">${esc(d.check)}</span>` : '') + (d.frame_actual==='crop' ? '<span class="badge cut">얼굴 잘림</span>' : '');
-  return `<button class="card" data-i="${i}">${marks?`<span class="marks">${marks}</span>`:''}<img loading="lazy" src="${d.thumb}" alt="${esc(CHARS[d.char].name+' · '+P[d.pose].ko+' · '+C[d.camera].ko)}">
+  return `<button class="card" data-i="${i}"><span class="qtag">local Qwen 2.1</span>${marks?`<span class="marks">${marks}</span>`:''}<img loading="lazy" src="${d.thumb}" alt="${esc(CHARS[d.char].name+' · '+P[d.pose].ko+' · '+C[d.camera].ko)}">
     <div class="cap"><span class="ko">${esc(label)}</span><span class="id">${d.pose_id}-${d.camera_id}-${d.cut}</span></div></button>`;
 }
 
@@ -263,6 +292,7 @@ function renderPose(){
     </div>
   </section>`;
   list = ITEMS.filter(d => d.pose===pose && d.cut===cut);
+  html += '<div id="dashSlot"></div>';
   html += `<h3><span>${p.id}</span><span class="k">${esc(p.ko)} — 카메라 4 × 식구 4 참고 그림</span></h3><div class="mx"><div></div>`
     + Object.entries(CHARS).map(([k,c]) => `<div class="ch"><img src="refs/${k}_avatar.webp" alt="">${esc(c.name)}</div>`).join('');
   Object.values(C).forEach(c => {
@@ -294,9 +324,197 @@ function renderChar(){
   $('#main').innerHTML = html;
 }
 
+/* ───── 카메라·모델 위치 대시보드 ───── */
+const DASH_POSES = {
+  stand:{head:[0,1.58],sh:[0,1.38],elN:[-.02,1.1],wrN:[-.02,.84],elF:[.02,1.1],wrF:[.02,.84],hip:[0,.9],knN:[-.01,.49],anN:[0,.07],toN:[-.14,.02],knF:[.01,.49],anF:[.02,.07],toF:[-.12,.02],wall:0,stool:0,
+    where:'복도 가운데 바닥에 선다'},
+  walk:{head:[-.03,1.57],sh:[-.02,1.37],elN:[.12,1.12],wrN:[.2,.9],elF:[-.14,1.13],wrF:[-.24,.92],hip:[0,.9],knN:[-.16,.52],anN:[-.3,.1],toN:[-.44,.06],knF:[.08,.5],anF:[.24,.14],toF:[.14,.02],wall:0,stool:0,
+    where:'카메라 쪽으로 걸어온다'},
+  sit:{head:[.04,1.12],sh:[.04,.93],elN:[-.12,.7],wrN:[-.32,.55],elF:[-.1,.7],wrF:[-.3,.55],hip:[.06,.5],knN:[-.36,.52],anN:[-.38,.07],toN:[-.52,.02],knF:[-.34,.52],anF:[-.36,.07],toF:[-.5,.02],wall:0,stool:1,
+    where:'스툴(높이 약 0.48 m)에 앉는다'},
+  jump:{head:[0,1.9],sh:[0,1.7],elN:[-.06,1.98],wrN:[-.1,2.22],elF:[.06,1.98],wrF:[.1,2.22],hip:[0,1.22],knN:[-.14,.86],anN:[.08,.6],toN:[-.04,.52],knF:[-.1,.88],anF:[.12,.62],toF:[0,.54],wall:0,stool:0,
+    where:'바닥에서 약 0.4 m 떠 있다'},
+  lean:{head:[.08,1.56],sh:[.1,1.36],elN:[-.12,1.16],wrN:[.04,1.2],elF:[-.1,1.2],wrF:[.06,1.16],hip:[.02,.88],knN:[-.12,.48],anN:[-.26,.07],toN:[-.4,.02],knF:[-.1,.48],anF:[-.22,.07],toF:[-.36,.02],wall:1,stool:0,
+    where:'등 뒤 벽에 기대 선다'},
+  squat:{head:[-.12,1.0],sh:[-.06,.82],elN:[-.3,.62],wrN:[-.36,.45],elF:[-.28,.62],wrF:[-.34,.45],hip:[.12,.36],knN:[-.26,.52],anN:[-.08,.1],toN:[-.24,.02],knF:[-.22,.54],anF:[-.04,.1],toF:[-.2,.02],wall:0,stool:0,
+    where:'발 앞쪽으로 낮게 쪼그려 앉는다'}
+};
+const DASH_CAMS = {
+  eye:{x:-2.5,y:1.5,tx:0,ty:1.5,ghost:0},
+  high:{x:-1.7,y:3.3,tx:0,ty:.8,ghost:0},
+  low:{x:-2.3,y:.35,tx:0,ty:1.0,ghost:0},
+  vlow:{x:-1.0,y:.06,tx:0,ty:1.1,ghost:1}
+};
+const GHOST = {x:-2.0,y:.16,tx:0,ty:1.0};
+const JN = ['head','sh','elN','wrN','elF','wrF','hip','knN','anN','toN','knF','anF','toF'];
+const SX = x => (x+3.15)*115, SY = y => 420-y*115;
+let dashEl = null, dashState = null, dashAnim = 0, dashChar = 'haru', dashTimer = 0;
+
+function dashTarget(){
+  const p = DASH_POSES[pose], c = DASH_CAMS[cam], s = {wall:p.wall, stool:p.stool, ghost:c.ghost, cx:c.x, cy:c.y, tx:c.tx, ty:c.ty};
+  JN.forEach(j => { s[j+'x'] = p[j][0]; s[j+'y'] = p[j][1]; });
+  return s;
+}
+function dashBuild(){
+  dashEl = document.createElement('section');
+  dashEl.className = 'dash';
+  dashEl.innerHTML = `
+  <div class="dhead"><h3 style="margin:0;flex:1"><span>DASH</span><span class="k">카메라 위치 · 모델 위치</span></h3>
+    <button class="copy" id="dPlay">▶ 카메라 C1→C4 돌려 보기</button></div>
+  <div class="dgrid">
+    <div class="dbox stagebox">
+      <div class="lbl"><span>옆에서 본 모습 (개념도 · 실제 치수 아님)</span><span id="dWhere"></span></div>
+      <svg viewBox="0 0 500 440" class="stage2" id="dSvg">
+        <defs><clipPath id="dClip"><rect x="0" y="0" width="500" height="440"/></clipPath>
+          <linearGradient id="dFr" x1="0" x2="1"><stop offset="0" stop-color="#f1b646" stop-opacity=".45"/><stop offset="1" stop-color="#f1b646" stop-opacity=".05"/></linearGradient></defs>
+        <g id="dGridG"></g>
+        <rect id="dWall" x="${SX(.2)}" y="${SY(2.6)}" width="16" height="${2.6*115}" fill="#e7e3dc" stroke="#cfc9bf"/>
+        <g id="dStool"><rect x="${SX(-.12)}" y="${SY(.48)}" width="${.3*115}" height="8" rx="3" fill="#b9a88f"/><line x1="${SX(-.08)}" y1="${SY(.45)}" x2="${SX(-.1)}" y2="${SY(0)}" stroke="#b9a88f" stroke-width="4"/><line x1="${SX(.14)}" y1="${SY(.45)}" x2="${SX(.16)}" y2="${SY(0)}" stroke="#b9a88f" stroke-width="4"/></g>
+        <line x1="0" y1="${SY(0)}" x2="500" y2="${SY(0)}" stroke="#8a847a" stroke-width="2"/>
+        <g clip-path="url(#dClip)">
+          <polygon id="dGhostFr" fill="none" stroke="#7a7480" stroke-dasharray="5 5" stroke-width="1.2"/>
+          <polygon id="dFrus" fill="url(#dFr)" stroke="#e0a23a" stroke-width="1"/>
+          <line id="dAxis" stroke="#d64545" stroke-width="1.5" stroke-dasharray="6 4"/>
+        </g>
+        <g id="dFig" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+        <g id="dGhostCam" opacity="0"><g id="dGhostCamR"><rect x="-17" y="-10" width="26" height="20" rx="4" fill="none" stroke="#7a7480" stroke-dasharray="3 3"/><rect x="9" y="-6" width="9" height="12" rx="2" fill="none" stroke="#7a7480" stroke-dasharray="3 3"/></g>
+          <text id="dGhostTx" x="10" y="-16" text-anchor="middle" font-size="11" fill="#7a7480">실제 그림에 가까운 위치</text></g>
+        <g id="dCam"><g id="dCamR"><rect x="-17" y="-10" width="26" height="20" rx="4" fill="#1d1b20"/><rect x="9" y="-6" width="9" height="12" rx="2" fill="#1d1b20"/><circle cx="-4" cy="0" r="5" fill="#f1b646"/></g>
+          <text id="dCamTx" y="-18" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1b20"></text></g>
+        <g id="dHeight"><line id="dHl" stroke="#205c8a" stroke-width="1.2" stroke-dasharray="3 3"/><text id="dHt" font-size="11" fill="#205c8a"></text></g>
+        <text x="${SX(0)}" y="${SY(0)+16}" text-anchor="middle" font-size="11" fill="#77727b">모델 위치</text>
+      </svg>
+      <div class="topv"><div class="lbl" style="margin:0 0 4px"><span>위에서 본 모습</span><span>항상 정면</span></div>
+        <svg viewBox="0 0 220 70" id="dTop"><line x1="0" y1="35" x2="220" y2="35" stroke="#eee"/><polygon id="dTopFr" fill="#f1b646" fill-opacity=".25"/>
+          <circle cx="190" cy="35" r="9" fill="#ff3d7f"/><text x="190" y="62" text-anchor="middle" font-size="10" fill="#77727b">모델</text>
+          <circle id="dTopCam" cy="35" r="6" fill="#1d1b20"/><text id="dTopTx" y="62" text-anchor="middle" font-size="10" fill="#77727b"></text></svg></div>
+    </div>
+    <div class="dbox">
+      <div class="lbl"><span>계기판</span></div>
+      <div class="gauges">
+        <div class="g"><div class="gk">카메라 높이</div><div class="gv" id="gH"></div></div>
+        <div class="g"><div class="gk">모델까지 거리</div><div class="gv" id="gD"></div></div>
+      </div>
+      <svg viewBox="0 0 200 120" class="dial">
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#e2ded8" stroke-width="12"/>
+        <path d="M20 100 A80 80 0 0 1 100 20" fill="none" stroke="#dcecf8" stroke-width="12"/>
+        <path d="M100 20 A80 80 0 0 1 180 100" fill="none" stroke="#fbe7b5" stroke-width="12"/>
+        <text x="16" y="116" font-size="10" fill="#77727b">아래 90°</text><text x="184" y="116" font-size="10" text-anchor="end" fill="#77727b">위 90°</text><text x="100" y="12" font-size="10" text-anchor="middle" fill="#77727b">수평</text>
+        <line id="dNeedle" x1="100" y1="100" x2="100" y2="30" stroke="#d64545" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#1d1b20"/>
+      </svg>
+      <div class="gv" style="text-align:center" id="gA"></div>
+      <div class="lbl" style="margin-top:10px"><span>지금 카메라 문장</span><button class="copy" id="dCopy">복사</button></div>
+      <code class="dcode" id="dSentence"></code>
+      <div class="hint" id="dNote"></div>
+    </div>
+    <div class="dbox">
+      <div class="lbl"><span>이 카메라로 실제로 나온 그림</span><span id="dId"></span></div>
+      <div class="dchars" id="dChars"></div>
+      <div class="stage dview"><img id="dImg" alt=""><svg id="dSk" preserveAspectRatio="none"></svg><span class="qtag">local Qwen-Image 2.1</span></div>
+    </div>
+  </div>`;
+  // 바닥 눈금
+  let g = '';
+  for(let m=-3; m<=1; m++) g += `<line x1="${SX(m)}" y1="${SY(0)}" x2="${SX(m)}" y2="${SY(0)+6}" stroke="#8a847a"/><text x="${SX(m)}" y="${SY(0)+30}" font-size="10" text-anchor="middle" fill="#b0aab3">${m===0?'':Math.abs(m)+' m'}</text>`;
+  for(let h=1; h<=3; h++) g += `<line x1="0" y1="${SY(h)}" x2="500" y2="${SY(h)}" stroke="#f0ede8"/><text x="4" y="${SY(h)-3}" font-size="10" fill="#c3bdc6">${h} m</text>`;
+  dashEl.querySelector('#dGridG').innerHTML = g;
+  dashEl.querySelector('#dPlay').onclick = dashPlay;
+  dashEl.querySelector('#dCopy').onclick = e => copyBtn(e.target, C[cam].prompt);
+  dashState = dashTarget();
+}
+function dashPlay(){
+  const b = dashEl.querySelector('#dPlay');
+  if(dashTimer){ clearInterval(dashTimer); dashTimer = 0; b.textContent = '▶ 카메라 C1→C4 돌려 보기'; return; }
+  const order = ['eye','high','low','vlow'];
+  b.textContent = '■ 멈추기';
+  const step = () => { cam = order[(order.indexOf(cam)+1) % 4]; save(); render(); };
+  step(); dashTimer = setInterval(step, 2200);
+}
+function dashDraw(s){
+  const $d = q => dashEl.querySelector(q);
+  // 인물
+  const P2 = j => `${SX(s[j+'x'])},${SY(s[j+'y'])}`;
+  const neck = [s.shx + (s.headx-s.shx)*.35, s.shy + (s.heady-s.shy)*.35];
+  const far = '#d9a3b8', near = '#ff3d7f', w = 7;
+  $d('#dFig').innerHTML =
+    `<polyline points="${P2('sh')} ${P2('elF')} ${P2('wrF')}" stroke="${far}" stroke-width="${w}"/>` +
+    `<polyline points="${P2('hip')} ${P2('knF')} ${P2('anF')} ${P2('toF')}" stroke="${far}" stroke-width="${w}"/>` +
+    `<polyline points="${SX(neck[0])},${SY(neck[1])} ${P2('sh')} ${P2('hip')}" stroke="${near}" stroke-width="${w+3}"/>` +
+    `<polyline points="${P2('hip')} ${P2('knN')} ${P2('anN')} ${P2('toN')}" stroke="${near}" stroke-width="${w}"/>` +
+    `<polyline points="${P2('sh')} ${P2('elN')} ${P2('wrN')}" stroke="${near}" stroke-width="${w}"/>` +
+    `<circle cx="${SX(s.headx)}" cy="${SY(s.heady)}" r="${.12*115}" fill="#fff" stroke="${near}" stroke-width="4"/>` +
+    `<circle cx="${SX(s.headx)-8}" cy="${SY(s.heady)-2}" r="2.5" fill="${near}" stroke="none"/>`;
+  $d('#dWall').setAttribute('opacity', s.wall);
+  $d('#dStool').setAttribute('opacity', s.stool);
+  // 카메라
+  const ang = Math.atan2(s.ty - s.cy, s.tx - s.cx);
+  const fov = 22 * Math.PI/180, L = 6;
+  const fr = (x,y,a) => [[x,y],[x+L*Math.cos(a+fov),y+L*Math.sin(a+fov)],[x+L*Math.cos(a-fov),y+L*Math.sin(a-fov)]].map(([a1,b1]) => `${SX(a1)},${SY(b1)}`).join(' ');
+  $d('#dFrus').setAttribute('points', fr(s.cx,s.cy,ang));
+  $d('#dAxis').setAttribute('x1', SX(s.cx)); $d('#dAxis').setAttribute('y1', SY(s.cy));
+  $d('#dAxis').setAttribute('x2', SX(s.cx + L*Math.cos(ang))); $d('#dAxis').setAttribute('y2', SY(s.cy + L*Math.sin(ang)));
+  $d('#dCam').setAttribute('transform', `translate(${SX(s.cx)},${SY(s.cy)})`);
+  $d('#dCamR').setAttribute('transform', `rotate(${-ang*180/Math.PI})`);
+  $d('#dCamTx').textContent = C[cam].id;
+  const ga = Math.atan2(GHOST.ty-GHOST.y, GHOST.tx-GHOST.x);
+  $d('#dGhostCam').setAttribute('opacity', s.ghost);
+  $d('#dGhostFr').setAttribute('opacity', s.ghost);
+  $d('#dGhostFr').setAttribute('points', fr(GHOST.x,GHOST.y,ga));
+  $d('#dGhostCam').setAttribute('transform', `translate(${SX(GHOST.x)},${SY(GHOST.y)})`);
+  $d('#dGhostCamR').setAttribute('transform', `rotate(${-ga*180/Math.PI})`);
+  // 높이 표시
+  $d('#dHl').setAttribute('x1', SX(s.cx)+22); $d('#dHl').setAttribute('x2', SX(s.cx)+22);
+  $d('#dHl').setAttribute('y1', SY(s.cy)); $d('#dHl').setAttribute('y2', SY(0));
+  $d('#dHt').setAttribute('x', SX(s.cx)+26); $d('#dHt').setAttribute('y', (SY(s.cy)+SY(0))/2);
+  $d('#dHt').textContent = s.cy.toFixed(1)+' m';
+  // 위에서 본 모습
+  const tx = 190 - (-s.cx)*55;
+  $d('#dTopCam').setAttribute('cx', tx); $d('#dTopTx').setAttribute('x', tx); $d('#dTopTx').textContent = C[cam].id;
+  $d('#dTopFr').setAttribute('points', `${tx},35 220,${35-(220-tx)*.4} 220,${35+(220-tx)*.4}`);
+  // 계기판
+  const deg = ang*180/Math.PI;
+  dashEl.querySelector('#gH').textContent = `약 ${s.cy.toFixed(1)} m`;
+  dashEl.querySelector('#gD').textContent = `약 ${Math.abs(s.cx).toFixed(1)} m`;
+  dashEl.querySelector('#gA').textContent = Math.abs(deg) < 2 ? '수평 (0°)' : deg < 0 ? `아래로 ${Math.round(-deg)}°` : `위로 ${Math.round(deg)}°`;
+  const nd = (deg) * Math.PI/180;
+  $d('#dNeedle').setAttribute('x2', 100 + 70*Math.sin(nd)); $d('#dNeedle').setAttribute('y2', 100 - 70*Math.cos(nd));
+}
+function dashUpdate(){
+  if(!dashEl) dashBuild();
+  const slot = document.getElementById('dashSlot');
+  if(slot) slot.replaceWith(dashEl);
+  const p = DASH_POSES[pose];
+  dashEl.querySelector('#dWhere').textContent = `${P[pose].id} ${P[pose].ko} — ${p.where}`;
+  dashEl.querySelector('#dSentence').textContent = C[cam].prompt;
+  dashEl.querySelector('#dNote').textContent = cam==='vlow' ? '요청은 "발 바로 앞 바닥"이었지만, 실제 그림은 점선 카메라 정도(C3보다 조금 낮음)에서 찍은 모습으로 나왔습니다.' : C[cam].ko_desc;
+  // 실제 그림
+  dashEl.querySelector('#dChars').innerHTML = Object.entries(CHARS).map(([k,c]) => `<button class="tab ${k===dashChar?'on':''}" data-dc="${k}"><img src="refs/${k}_avatar.webp" alt="">${esc(c.name)}</button>`).join('');
+  dashEl.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => { dashChar = b.dataset.dc; dashUpdate(); });
+  const d = ITEMS.find(x => x.char===dashChar && x.pose===pose && x.camera===cam && x.cut===cut);
+  if(d){
+    dashEl.querySelector('#dImg').src = d.thumb;
+    dashEl.querySelector('#dId').textContent = d.id;
+    const sk = dashEl.querySelector('#dSk'); sk.setAttribute('viewBox', `0 0 ${d.w} ${d.h}`);
+    sk.innerHTML = skelSvg(d).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+    dashEl.querySelector('.dview').onclick = () => { const i = list.indexOf(d); if(i>=0) openDlg(i); };
+  }
+  // 애니메이션
+  const from = Object.assign({}, dashState), to = dashTarget();
+  cancelAnimationFrame(dashAnim);
+  const t0 = performance.now(), dur = 700;
+  const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const tick = now => {
+    const t = Math.min(1, (now-t0)/dur), e = ease(t);
+    const s = {}; for(const k in to) s[k] = from[k] + (to[k]-from[k])*e;
+    dashState = s; dashDraw(s);
+    if(t < 1) dashAnim = requestAnimationFrame(tick);
+  };
+  dashAnim = requestAnimationFrame(tick);
+}
+
 function render(){
   drawNav();
-  if(view==='pose') renderPose(); else renderChar();
+  if(view==='pose'){ renderPose(); dashUpdate(); } else { renderChar(); if(dashTimer){ clearInterval(dashTimer); dashTimer=0; dashEl.querySelector('#dPlay').textContent='▶ 카메라 C1→C4 돌려 보기'; } }
   $('#main').querySelectorAll('.card').forEach(b => b.onclick = e => { e.stopPropagation(); openDlg(+b.dataset.i); });
 }
 
@@ -318,7 +536,7 @@ function openDlg(i){
   const d = list[idx], c = CHARS[d.char], p = P[d.pose], m = C[d.camera];
   const hasSkel = !!(SKEL && SKEL[d.src_key]);
   $('#dlgBody').innerHTML = `
-    <div class="pic"><div class="stage"><img src="${d.image}" alt="${esc(c.name+' · '+p.ko)}">${showSkel && hasSkel ? skelSvg(d) : ''}</div></div>
+    <div class="pic"><div class="stage"><img src="${d.image}" alt="${esc(c.name+' · '+p.ko)}">${showSkel && hasSkel ? skelSvg(d) : ''}<span class="qtag">local Qwen-Image 2.1</span></div></div>
     <div class="info">
       <h4>${p.id} ${esc(p.ko)} <span style="color:var(--mute);font-weight:400;font-size:16px">· ${m.id} ${esc(m.ko)} · 컷 ${d.cut}</span></h4>
       <div class="meta">${esc(c.name)} · ${d.id}</div>
@@ -328,7 +546,7 @@ function openDlg(i){
         <dt>판정</dt><dd>${d.check ? `<span class="badge ${chkClass(d.check)}" style="margin-right:6px">${esc(d.check)}</span>${esc(d.check_note||'')}` : '-'}</dd>
         <dt>컷 결과</dt><dd>${d.frame_actual==='crop' ? '얼굴이 화면 밖 (요청대로)' : '전신'}</dd>
         <dt>뼈대</dt><dd><button class="copy tog" id="skel" ${hasSkel?'':'disabled'}>${hasSkel ? (showSkel?'뼈대 끄기':'뼈대 켜기') : '데이터 없음'}</button></dd>
-        <dt>만든 방법</dt><dd>${esc(d.engine||'')} · 시드 ${d.seed ?? '-'} · ${d.seconds ?? '-'}초 · <code>${esc(d.src_key)}</code></dd>
+        <dt>만든 방법</dt><dd>로컬 Qwen-Image 2.1 (${esc(d.engine||'')}) · 시드 ${d.seed ?? '-'} · ${d.seconds ?? '-'}초 · <code>${esc(d.src_key)}</code></dd>
         <dt>그림</dt><dd><a href="${d.image}">${d.image}</a></dd>
       </dl>
       <details><summary>원본 전체 프롬프트 (식구 설명·공통 문장 포함)</summary>

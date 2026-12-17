@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>초파리 연구실 · 여성 식구 포즈 라이브러리</title>
+<title>초파리 연구실 · 포즈 프롬프트 라이브러리 (여성 식구)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -16,56 +16,86 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.5}
 a{color:inherit}
-header.top{padding:40px 32px 20px;max-width:1360px;margin:0 auto}
+header.top{padding:36px 32px 16px;max-width:1360px;margin:0 auto}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
-h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700;letter-spacing:-.01em}
-.lede{color:var(--mute);max-width:760px;margin:0;text-wrap:pretty}
-.stats{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--mute)}
+h1{font-size:32px;line-height:1.15;margin:8px 0 10px;font-weight:700;letter-spacing:-.01em}
+.lede{color:var(--mute);max-width:780px;margin:0;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--mute)}
 .stats b{color:var(--fg);font-size:18px;display:block;font-weight:600}
-.note{margin-top:18px;max-width:860px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:14px;text-wrap:pretty}
-.note b{color:var(--accent)}
 
 nav.bar{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .in{max-width:1360px;margin:0 auto;padding:12px 32px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:6px 14px 6px 6px;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;color:var(--fg)}
-.chip img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#eee}
-.chip.on{background:var(--fg);color:#fff;border-color:var(--fg)}
-.chip.cmp{padding:6px 14px;border-style:dashed}
-.chip.cmp.on{border-style:solid}
+nav .in{max-width:1360px;margin:0 auto;padding:10px 32px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;color:var(--fg)}
+.tab .pid{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.tab.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.tab.on .pid{color:#cfcad6}
+.tab img{width:26px;height:26px;border-radius:50%;object-fit:cover;margin-left:-6px}
+.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
 .spacer{flex:1}
 .filters{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
 .filters button{border:0;background:none;font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--mute)}
 .filters button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
 
 main{max-width:1360px;margin:0 auto;padding:8px 32px 80px}
-.charhead{display:grid;grid-template-columns:140px 1fr auto;gap:24px;align-items:center;padding:28px 0 8px}
-.charhead img{width:140px;height:140px;object-fit:cover;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.charhead h2{margin:0 0 4px;font-size:26px}
-.charhead .alias{color:var(--mute);font-size:14px}
-.charhead p{margin:8px 0 0;max-width:680px;text-wrap:pretty}
-.links{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px}
-.links a{color:var(--mute);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:6px}
-.links a:hover{color:var(--fg)}
 
-h3{font-size:13px;font-family:var(--mono);color:var(--mute);font-weight:600;letter-spacing:.06em;margin:32px 0 12px;display:flex;gap:10px;align-items:center}
+/* 포즈 프롬프트 패널 */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 8px}
+.ppbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.pp h2{margin:0;font-size:26px;display:flex;align-items:baseline;gap:10px}
+.pp h2 .pid{font-family:var(--mono);font-size:14px;color:var(--accent)}
+.pp .ko{color:var(--mute);margin:4px 0 14px}
+.line{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
+.line:first-of-type{border-top:0}
+.line .k{font-family:var(--mono);font-size:11px;color:var(--mute);padding-top:3px}
+.line code{font-family:var(--mono);font-size:13px;line-height:1.5;word-break:break-word}
+.line.sel{background:var(--accent-soft);margin:0 -10px;padding:8px 10px;border-radius:8px;border-top-color:transparent}
+.line .pick{cursor:pointer}
+.lbl{font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+pre.out{margin:0;background:#1d1b20;color:#eae6ee;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.opts label{font-size:13px;display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;background:var(--panel)}
+.copy{border:1px solid var(--line);background:var(--panel);font:inherit;font-size:11px;padding:3px 9px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.copy.big{font-size:13px;padding:6px 14px;background:var(--fg);color:#fff;border-color:var(--fg)}
+.hint{font-size:13px;color:var(--mute);margin-top:10px;text-wrap:pretty}
+
+/* 카메라 × 식구 표 */
+h3{font-size:13px;font-family:var(--mono);color:var(--mute);font-weight:600;letter-spacing:.06em;margin:28px 0 12px;display:flex;gap:10px;align-items:center}
 h3 .k{color:var(--fg);font-family:"IBM Plex Sans KR",sans-serif;font-size:15px;letter-spacing:0}
 h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.mx{display:grid;grid-template-columns:118px repeat(4,1fr);gap:10px;align-items:stretch}
+.mx .ch{font-weight:500;font-size:14px;display:flex;align-items:center;gap:8px}
+.mx .ch img{width:28px;height:28px;border-radius:50%}
+.mx .rl{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;cursor:pointer;border-radius:10px;padding:8px;border:1px solid transparent}
+.mx .rl .cid{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.mx .rl.sel{background:var(--accent-soft);border-color:color-mix(in oklab,var(--accent) 30%,transparent)}
+.mx .rl.sel .cid{color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;padding:0;font:inherit;color:inherit}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;padding:0;font:inherit;color:inherit}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#f8f7f5}
-.card .cap{padding:8px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.card .ko{font-weight:500;font-size:14px}
+.card .cap{padding:7px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.card .ko{font-weight:500;font-size:13px}
 .card .id{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
-.badge{font-family:var(--mono);font-size:10px;color:var(--accent);background:var(--accent-soft);padding:1px 6px;border-radius:4px;margin-left:4px;white-space:nowrap}
+.card .marks{position:absolute;top:6px;left:6px;display:flex;gap:4px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;color:var(--accent);background:var(--accent-soft);padding:1px 6px;border-radius:4px;white-space:nowrap}
 .badge.redo{color:#fff;background:#d64545}
 .badge.look{color:#7a5200;background:#fbe7b5}
 .badge.cut{color:#205c8a;background:#dcecf8}
-.card .marks{position:absolute;top:6px;left:6px;display:flex;gap:4px;flex-wrap:wrap}
-.card .marks .badge{margin:0}
-.card{position:relative}
+.badge.ok{color:#1f6b3a;background:#d9f2e1}
 
-dialog{border:0;border-radius:14px;padding:0;max-width:1040px;width:calc(100% - 40px);max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.charhead{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;padding:24px 0 4px}
+.charhead img{width:120px;height:120px;object-fit:cover;border:1px solid var(--line);border-radius:12px}
+.charhead h2{margin:0 0 4px;font-size:24px}
+.charhead .alias{color:var(--mute);font-size:14px}
+.charhead p{margin:6px 0 0;max-width:720px;text-wrap:pretty}
+.charhead code{font-family:var(--mono);font-size:12px;color:var(--mute)}
+
+details.notes{margin-top:14px;max-width:900px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px}
+details.notes summary{cursor:pointer;color:var(--mute)}
+details.notes p{margin:8px 0;text-wrap:pretty}
+
+dialog{border:0;border-radius:14px;padding:0;max-width:1060px;width:calc(100% - 40px);max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(20,18,22,.55)}
 .dlg{display:grid;grid-template-columns:400px 1fr;min-height:0}
 .dlg .pic{background:#f8f7f5;display:flex;align-items:center;justify-content:center;padding:20px;border-right:1px solid var(--line)}
@@ -74,149 +104,205 @@ dialog::backdrop{background:rgba(20,18,22,.55)}
 .dlg .stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dlg .info{padding:24px 26px;overflow:auto;max-height:calc(100vh - 40px)}
 .dlg h4{margin:0;font-size:22px}
-.dlg .meta{font-family:var(--mono);font-size:12px;color:var(--mute);margin:4px 0 16px}
-.dlg dl{display:grid;grid-template-columns:96px 1fr;gap:6px 14px;margin:0 0 16px;font-size:14px}
+.dlg .meta{font-family:var(--mono);font-size:12px;color:var(--mute);margin:4px 0 14px}
+.dlg dl{display:grid;grid-template-columns:86px 1fr;gap:5px 14px;margin:14px 0 0;font-size:13px}
 .dlg dt{color:var(--mute)}
 .dlg dd{margin:0;word-break:break-word}
-.dlg .lbl{font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px;display:flex;justify-content:space-between;align-items:center}
-.dlg pre{margin:0;background:#1d1b20;color:#eae6ee;font-family:var(--mono);font-size:12px;line-height:1.55;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
-.copy,.tog{border:1px solid var(--line);background:var(--panel);font:inherit;font-size:11px;padding:3px 9px;border-radius:5px;cursor:pointer}
+.dlg details{margin-top:14px}
+.dlg details summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.dlg details pre{margin-top:8px;font-size:12px}
 .tog[disabled]{opacity:.5;cursor:default}
 .close{position:absolute;top:12px;right:12px;z-index:2;border:0;background:rgba(255,255,255,.9);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
 .nav2{display:flex;gap:8px;margin-top:18px}
 .nav2 button{flex:1;border:1px solid var(--line);background:var(--panel);font:inherit;padding:8px;border-radius:8px;cursor:pointer}
 footer{max-width:1360px;margin:0 auto;padding:0 32px 40px;color:var(--mute);font-size:13px}
-@media (max-width:760px){
-  .charhead{grid-template-columns:96px 1fr}.charhead img{width:96px;height:96px}.links{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+@media (max-width:900px){
+  .pp{grid-template-columns:1fr}
+  .mx{grid-template-columns:64px repeat(4,1fr);gap:6px}
+  .mx .rl{padding:4px;font-size:12px}
+  .card .cap{display:none}
   .dlg{grid-template-columns:1fr}.dlg .pic{border-right:0;border-bottom:1px solid var(--line)}
-  header.top,nav .in,main{padding-left:18px;padding-right:18px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  header.top,nav .in,main{padding-left:16px;padding-right:16px}
+  nav.bar{position:static}
+  nav .in{flex-direction:column;align-items:stretch}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .tab{flex:none}
+  .sep,.spacer{display:none}
+  .filters{align-self:flex-start}
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="eyebrow">Fruit Fly Lab · Pose Library (Female Members) v1.0</div>
-  <h1>초파리 연구실 여성 식구 포즈 라이브러리</h1>
-  <p class="lede">하루·시아·모아·작화선생 네 명이 같은 포즈 6종을 카메라 높이 4가지로 취한 그림 <b>192장</b>입니다. 그림마다 포즈 ID(P01~P06)·카메라 ID(C1~C4)·컷(A·B)이 붙어 있고, 만들 때 쓴 프롬프트와 시드가 함께 들어 있습니다. 카드를 누르면 큰 그림과 프롬프트를 볼 수 있습니다. 표정은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a>에 있습니다.</p>
+  <div class="eyebrow">Fruit Fly Lab · Pose Prompt Library v1.1</div>
+  <h1>초파리 연구실 포즈 프롬프트 라이브러리</h1>
+  <p class="lede">포즈를 그림으로 요청할 때 참고하는 곳입니다. 포즈 6종마다 <b>그대로 복사해 쓰는 포즈 문장</b>과 카메라 문장 4종을 두었고, 그 문장으로 실제로 나온 그림을 하루·시아·모아·작화선생 네 명 기준으로 나란히 보여 줍니다. 포즈를 고르고, 카메라를 고르고, 복사하면 됩니다.</p>
   <div class="stats" id="stats"></div>
-  <div class="note"><b>컷 B 읽는 법</b> — 컷 B는 "어깨 아래부터 신발까지만 보이게"라고 요청했습니다. 뼈대로 확인하니 96장 중 <b>2장</b>(시아·작화선생의 걷기 C4)만 얼굴이 화면 밖으로 나갔고, 나머지 94장은 얼굴까지 나온 전신입니다. 그래서 컷 B는 대부분 같은 포즈·같은 카메라의 <b>다른 시드 한 장</b>으로 쓰면 됩니다. 카메라 C4(바닥에서 올려다봄)도 실제로는 C3보다 조금 더 낮은 정도로 나왔습니다.<br><b>판정 읽는 법</b> — 뼈대 검사기(lab_check.py pose)가 머리 크기 대비 키(두신)와 다리 길이를 재서 붙인 표시입니다. <span class="badge redo">다시 뽑기</span>는 비율이 아이처럼 나온 그림, <span class="badge look">사람 확인</span>은 경계에 있거나 앵글이 극단적인 그림입니다. 높은 곳에서 내려다본 C2는 원근 때문에 머리가 크게 잡혀 이 표시가 많이 붙습니다.</div>
+  <details class="notes">
+    <summary>그림을 볼 때 알아 둘 점 (컷 B · 카메라 C4 · 판정 표시)</summary>
+    <p><b>컷 B</b> — "어깨 아래부터 신발까지만 보이게"라고 요청했지만, 96장 중 2장(시아·작화선생의 걷기 C4)만 얼굴이 화면 밖으로 나갔고 94장은 전신입니다. 그래서 컷 B는 대부분 같은 포즈·카메라의 다른 시드 한 장입니다. 얼굴을 빼는 그림이 필요하면 전신 그림을 잘라 쓰는 편이 빠릅니다.</p>
+    <p><b>카메라 C4</b> — "바닥에서 가파르게 올려다봄"을 요청했지만 실제로는 C3보다 조금 더 낮은 정도로 나왔습니다.</p>
+    <p><b>판정 표시</b> — 뼈대 검사기가 붙인 표시입니다. <span class="badge redo">다시 뽑기</span>는 비율이 아이처럼 잡힌 그림, <span class="badge look">사람 확인</span>은 경계에 있거나 앵글이 극단적인 그림입니다. 내려다본 C2는 원근 때문에 머리가 크게 잡혀 표시가 많이 붙습니다.</p>
+  </details>
 </header>
 
 <nav class="bar"><div class="in">
-  <div id="chars" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <div class="tabs" id="poseTabs"></div>
+  <span class="sep"></span>
+  <div class="tabs" id="charTabs"></div>
   <div class="spacer"></div>
-  <div class="filters" id="camf"></div>
   <div class="filters" id="cutf"></div>
-  <div class="filters" id="chkf"></div>
 </div></nav>
 
 <main id="main"></main>
 
-<footer>포즈·카메라·컷 ID 체계는 <a href="specs/POSES.md">specs/POSES.md</a>, 그림 목록 데이터는 <a href="data/library.json">data/library.json</a>, 생성 작업 꾸러미(프롬프트·기록)는 <a href="https://github.com/adminmrobo/fruitfly-lab-pose-female-member/tree/main/gen">gen/</a>, 다음 묶음을 넣는 방법은 <a href="README.md">README.md</a>에 있습니다. 뼈대(관절 17점) 데이터 <code>data/skeletons.json</code>을 넣으면 큰 그림 위에 뼈대를 겹쳐 볼 수 있습니다.</footer>
+<footer>포즈·카메라·컷 문장 원본은 <a href="data/pose_prompts.json">data/pose_prompts.json</a>, ID 체계는 <a href="specs/POSES.md">specs/POSES.md</a>, 그림 목록은 <a href="data/library.json">data/library.json</a>, 뼈대는 <a href="data/skeletons.json">data/skeletons.json</a>, 판정표는 <a href="data/pose_check.csv">data/pose_check.csv</a>에 있습니다. 표정은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a>를 참고하세요.</footer>
 
 <dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="닫기">×</button><div class="dlg" id="dlgBody"></div></dialog>
 
 <script>
 const CHARS = {
-  haru:{name:'하루',alias:'Haru · 조수 (실험 진행·기록)',desc:'20대 중반. 분홍 장발에 정수리 번 2개, 가운데 앞머리에 남색 줄. 라벤더 후드 위에 흰 랩코트, 걷어 올린 청바지, 라벤더 운동화.'},
-  sia:{name:'시아',alias:'Sia · No.005 · 메이드 인턴',desc:'20대 중반. 머리 장식 없는 검은 생머리, 차분한 어두운 눈. 흰 프릴 소매·깃이 달린 검은 메이드 원피스, 긴 흰 앞치마, 검은 구두.'},
-  moa:{name:'모아',alias:'Moa · No.006 · 메이드 인턴',desc:'20대 중반. 밝은 갈색 장발, 흰 프릴 머리띠와 왼쪽 귀 리본, 호박색 눈. 흰 블라우스 위 카멜 카디건과 체크 리본, 무릎 길이 치마 위 긴 흰 앞치마, 갈색 로퍼.'},
-  teacher:{name:'작화선생',alias:'Drawing Teacher · 교사 겸 모델',desc:'30대 후반. 남색에 가까운 검은 단발, 왼쪽 귀에 꽂은 노란 연필. 소매 걷은 회색 셔츠, 검은 벨트, 짙은 슬림 바지, 검은 구두.'}
+  haru:{name:'하루',alias:'Haru · 조수',desc:'20대 중반. 분홍 장발에 정수리 번 2개, 라벤더 후드 위 흰 랩코트, 걷어 올린 청바지.'},
+  sia:{name:'시아',alias:'Sia · No.005 · 메이드 인턴',desc:'20대 중반. 검은 생머리, 검은 메이드 원피스에 긴 흰 앞치마.'},
+  moa:{name:'모아',alias:'Moa · No.006 · 메이드 인턴',desc:'20대 중반. 밝은 갈색 장발과 흰 프릴 머리띠, 카멜 카디건에 긴 흰 앞치마.'},
+  teacher:{name:'작화선생',alias:'Drawing Teacher · 교사 겸 모델',desc:'30대 후반. 남색에 가까운 검은 단발에 노란 연필, 소매 걷은 회색 셔츠와 짙은 슬림 바지.'}
 };
-const POSE = {
-  stand:{id:'P01',ko:'서 있기',en:'Standing',desc:'똑바로 편하게 서서 두 팔을 옆에 내린다.'},
-  walk:{id:'P02',ko:'걷기',en:'Walking',desc:'앞으로 걸어가며 한 발을 내딛는 중간.'},
-  sit:{id:'P03',ko:'의자에 앉기',en:'Sitting',desc:'단순한 스툴에 앉아 두 손을 무릎에 올린다.'},
-  jump:{id:'P04',ko:'점프',en:'Jumping',desc:'두 팔을 위로 들고 무릎을 굽혀 공중에 뜬다.'},
-  lean:{id:'P05',ko:'벽에 기대기',en:'Leaning',desc:'등을 벽에 기대고 팔짱을 낀다.'},
-  squat:{id:'P06',ko:'쪼그려 앉기',en:'Crouching',desc:'발 앞쪽으로 균형을 잡으며 낮게 쪼그려 앉는다.'}
-};
-const CAM = {
-  eye:{id:'C1',ko:'눈높이',desc:'눈높이에서 정면으로 본다.'},
-  high:{id:'C2',ko:'내려다봄',desc:'높은 곳에서 가파르게 내려다본다.'},
-  low:{id:'C3',ko:'올려다봄',desc:'바닥 가까이에서 올려다본다.'},
-  vlow:{id:'C4',ko:'바닥에서',desc:'발 바로 앞 바닥에서 가파르게 올려다본다(요청). 실제 그림은 C3보다 조금 더 낮은 정도.'}
-};
-const CUT = {A:{ko:'컷 A',desc:'전신 요청 — 머리부터 신발까지'},B:{ko:'컷 B',desc:'어깨 아래 자르기 요청'}};
-const CHK = {all:'판정 전체',ok:'통과',look:'사람 확인',redo:'다시 뽑기'};
-const CHKV = {ok:'통과',look:'사람 확인',redo:'다시 뽑기'};
-const chkClass = v => v==='다시 뽑기' ? 'redo' : v==='사람 확인' ? 'look' : '';
 const EDGES = [[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[0,1],[0,2],[1,3],[2,4]];
-
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = { get(k,d){ try{ return localStorage.getItem(k) ?? d }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
+const chkClass = v => v==='다시 뽑기' ? 'redo' : v==='사람 확인' ? 'look' : 'ok';
 
-let ITEMS = [], SKEL = null, showSkel = true;
-let cur = store.get('pose_char','haru'); if(cur!=='compare' && !CHARS[cur]) cur='haru';
-let cam = store.get('pose_cam','all'); if(cam!=='all' && !CAM[cam]) cam='all';
-let cut = store.get('pose_cut','A'); if(!['A','B','all'].includes(cut)) cut='A';
-let chk = store.get('pose_chk','all'); if(!CHK[chk]) chk='all';
+let ITEMS = [], PP = null, SKEL = null, showSkel = true;
+let P = {}, C = {}, F = {};
+let view = 'pose';            // 'pose' 또는 식구 키
+let pose = 'stand', cam = 'eye', cut = 'A';
+let withFrame = true, withCommon = false;
 let list = [], idx = 0;
 
+function copyBtn(btn, text){
+  const done = () => { const t = btn.textContent; btn.textContent = '복사됨'; setTimeout(() => btn.textContent = t, 1200); };
+  try{ navigator.clipboard.writeText(text).then(done, () => fallback()); }catch(e){ fallback(); }
+  function fallback(){ const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} ta.remove(); }
+}
+
+function readHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(!h) return;
+  const [a,b] = h.split('/');
+  const pk = Object.keys(P).find(k => k===a || P[k].id===a);
+  if(pk){ view='pose'; pose=pk; const ck = Object.keys(C).find(k => k===b || C[k].id===b); if(ck) cam=ck; }
+  else if(CHARS[a]) view=a;
+}
+function writeHash(){
+  const h = view==='pose' ? `${P[pose].id}/${C[cam].id}` : view;
+  history.replaceState(null,'','#'+h);
+}
+
 async function boot(){
-  ITEMS = (await (await fetch('data/library.json')).json()).items;
+  const [lib, pp] = await Promise.all([fetch('data/library.json').then(r=>r.json()), fetch('data/pose_prompts.json').then(r=>r.json())]);
+  ITEMS = lib.items; PP = pp;
+  pp.poses.forEach(x => P[x.key]=x); pp.cameras.forEach(x => C[x.key]=x); pp.frames.forEach(x => F[x.cut]=x);
   try{ const r = await fetch('data/skeletons.json'); if(r.ok){ const j = await r.json(); SKEL = {}; (j.images||[]).forEach(im => SKEL[im.name.replace(/\.[^.]+$/,'')] = im); } }catch(e){}
-  const n = ITEMS.length, chars = new Set(ITEMS.map(i=>i.char)).size;
+  view = store.get('pp_view','pose'); if(view!=='pose' && !CHARS[view]) view='pose';
+  pose = store.get('pp_pose','stand'); if(!P[pose]) pose='stand';
+  cam = store.get('pp_cam','eye'); if(!C[cam]) cam='eye';
+  cut = store.get('pp_cut','A'); if(!['A','B'].includes(cut)) cut='A';
+  readHash();
   const cnt = v => ITEMS.filter(i => i.check===v).length;
-  $('#stats').innerHTML = `<div><b>${chars}</b>식구</div><div><b>6</b>포즈 (P01~P06)</div><div><b>4</b>카메라 높이 (C1~C4)</div><div><b>2</b>컷 (A·B)</div><div><b>${n}</b>그림</div><div><b>${SKEL?Object.keys(SKEL).length:0}</b>뼈대 데이터</div><div><b>${cnt('통과')} · ${cnt('사람 확인')} · ${cnt('다시 뽑기')}</b>통과 · 사람 확인 · 다시 뽑기</div>`;
+  $('#stats').innerHTML = `<div><b>6</b>포즈 문장</div><div><b>4</b>카메라 문장</div><div><b>2</b>컷 문장</div><div><b>${ITEMS.length}</b>참고 그림 (식구 4명)</div><div><b>${cnt('통과')} · ${cnt('사람 확인')} · ${cnt('다시 뽑기')}</b>통과 · 사람 확인 · 다시 뽑기</div>`;
+  window.addEventListener('hashchange', () => { readHash(); render(); });
   render();
 }
 
-function drawNav(){
-  $('#chars').innerHTML = Object.entries(CHARS).map(([k,c]) =>
-    `<button class="chip ${k===cur?'on':''}" data-k="${k}"><img src="refs/${k}_avatar.webp" alt="">${c.name}</button>`).join('')
-    + `<button class="chip cmp ${cur==='compare'?'on':''}" data-k="compare">네 명 나란히 보기</button>`;
-  $('#chars').querySelectorAll('button').forEach(b => b.onclick = () => { cur=b.dataset.k; store.set('pose_char',cur); if(cur==='compare' && cam==='all'){ cam='eye'; } render(); });
-  const camOpts = (cur==='compare' ? [] : [['all','카메라 전체']]).concat(Object.entries(CAM).map(([k,v])=>[k,`${v.id} ${v.ko}`]));
-  $('#camf').innerHTML = camOpts.map(([k,v]) => `<button class="${k===cam?'on':''}" data-k="${k}">${v}</button>`).join('');
-  $('#camf').querySelectorAll('button').forEach(b => b.onclick = () => { cam=b.dataset.k; store.set('pose_cam',cam); render(); });
-  $('#cutf').innerHTML = [['A','컷 A'],['B','컷 B'],['all','A+B']].map(([k,v]) => `<button class="${k===cut?'on':''}" data-k="${k}">${v}</button>`).join('');
-  $('#cutf').querySelectorAll('button').forEach(b => b.onclick = () => { cut=b.dataset.k; store.set('pose_cut',cut); render(); });
-  $('#chkf').innerHTML = Object.entries(CHK).map(([k,v]) => `<button class="${k===chk?'on':''}" data-k="${k}">${v}</button>`).join('');
-  $('#chkf').querySelectorAll('button').forEach(b => b.onclick = () => { chk=b.dataset.k; store.set('pose_chk',chk); render(); });
+function composed(){
+  const lines = [P[pose].prompt, C[cam].prompt];
+  if(withFrame) lines.push(F[cut].prompt);
+  if(withCommon) lines.push(...PP.common);
+  return lines.join('\n');
 }
 
-function card(d){
+function drawNav(){
+  $('#poseTabs').innerHTML = Object.values(P).map(p =>
+    `<button class="tab ${view==='pose'&&p.key===pose?'on':''}" data-p="${p.key}"><span class="pid">${p.id}</span>${esc(p.ko)}</button>`).join('');
+  $('#poseTabs').querySelectorAll('button').forEach(b => b.onclick = () => { view='pose'; pose=b.dataset.p; save(); render(); });
+  $('#charTabs').innerHTML = Object.entries(CHARS).map(([k,c]) =>
+    `<button class="tab ${view===k?'on':''}" data-c="${k}"><img src="refs/${k}_avatar.webp" alt="">${esc(c.name)}</button>`).join('');
+  $('#charTabs').querySelectorAll('button').forEach(b => b.onclick = () => { view=b.dataset.c; save(); render(); });
+  $('#cutf').innerHTML = ['A','B'].map(k => `<button class="${k===cut?'on':''}" data-k="${k}">컷 ${k} · ${esc(F[k].ko)}</button>`).join('');
+  $('#cutf').querySelectorAll('button').forEach(b => b.onclick = () => { cut=b.dataset.k; save(); render(); });
+}
+function save(){ store.set('pp_view',view); store.set('pp_pose',pose); store.set('pp_cam',cam); store.set('pp_cut',cut); writeHash(); }
+
+function card(d, label){
   const i = list.indexOf(d);
-  const who = cur==='compare' ? CHARS[d.char].name : CAM[d.camera].ko;
   const marks = (d.check && d.check!=='통과' ? `<span class="badge ${chkClass(d.check)}">${esc(d.check)}</span>` : '') + (d.frame_actual==='crop' ? '<span class="badge cut">얼굴 잘림</span>' : '');
-  return `<button class="card" data-i="${i}">${marks?`<span class="marks">${marks}</span>`:''}<img loading="lazy" src="${d.thumb}" alt="${esc(CHARS[d.char].name+' · '+POSE[d.pose].ko+' · '+CAM[d.camera].ko)}">
-    <div class="cap"><span class="ko">${esc(who)}</span><span class="id">${d.pose_id}-${d.camera_id}-${d.cut}</span></div></button>`;
+  return `<button class="card" data-i="${i}">${marks?`<span class="marks">${marks}</span>`:''}<img loading="lazy" src="${d.thumb}" alt="${esc(CHARS[d.char].name+' · '+P[d.pose].ko+' · '+C[d.camera].ko)}">
+    <div class="cap"><span class="ko">${esc(label)}</span><span class="id">${d.pose_id}-${d.camera_id}-${d.cut}</span></div></button>`;
+}
+
+function renderPose(){
+  const p = P[pose];
+  let html = `<section class="pp">
+    <div class="ppbox">
+      <h2><span class="pid">${p.id}</span>${esc(p.ko)}</h2>
+      <div class="ko">${esc(p.ko_desc)}</div>
+      <div class="line"><span class="k">포즈</span><code>${esc(p.prompt)}</code><button class="copy" data-t="pose">복사</button></div>
+      ${Object.values(C).map(c => `<div class="line ${c.key===cam?'sel':''}"><span class="k pick" data-c="${c.key}">${c.id} ${esc(c.ko)}</span><code class="pick" data-c="${c.key}">${esc(c.prompt)}</code><button class="copy" data-t="cam:${c.key}">복사</button></div>`).join('')}
+      <div class="line"><span class="k">컷 ${cut}</span><code>${esc(F[cut].prompt)}</code><button class="copy" data-t="frame">복사</button></div>
+      <div class="hint">카메라 줄이나 아래 표의 왼쪽 칸을 누르면 그 카메라로 바뀝니다. 컷은 위쪽 단추로 바꿉니다.</div>
+    </div>
+    <div class="ppbox">
+      <div class="lbl"><span>바로 쓰는 포즈 프롬프트 — ${p.id} · ${C[cam].id} ${esc(C[cam].ko)} · 컷 ${cut}</span><button class="copy big" data-t="all">전체 복사</button></div>
+      <pre class="out" id="outPre">${esc(composed())}</pre>
+      <div class="opts">
+        <label><input type="checkbox" id="oFrame" ${withFrame?'checked':''}> 컷 문장 넣기</label>
+        <label><input type="checkbox" id="oCommon" ${withCommon?'checked':''}> 공통 문장 넣기 (배경·화풍·수위)</label>
+      </div>
+      <div class="hint">포즈 문장은 "she"로 써 두어 어느 여성 식구에게나 붙일 수 있습니다. 식구 설명 문장은 그림을 눌러 연 창의 "원본 전체 프롬프트"에 있습니다.</div>
+    </div>
+  </section>`;
+  list = ITEMS.filter(d => d.pose===pose && d.cut===cut);
+  html += `<h3><span>${p.id}</span><span class="k">${esc(p.ko)} — 카메라 4 × 식구 4 참고 그림</span></h3><div class="mx"><div></div>`
+    + Object.entries(CHARS).map(([k,c]) => `<div class="ch"><img src="refs/${k}_avatar.webp" alt="">${esc(c.name)}</div>`).join('');
+  Object.values(C).forEach(c => {
+    html += `<div class="rl ${c.key===cam?'sel':''}" data-c="${c.key}"><span class="cid">${c.id}</span>${esc(c.ko)}</div>`;
+    Object.keys(CHARS).forEach(k => { const d = list.find(x => x.char===k && x.camera===c.key); html += d ? card(d, CHARS[k].name) : '<div></div>'; });
+  });
+  html += '</div>';
+  $('#main').innerHTML = html;
+  $('#main').querySelectorAll('[data-c]').forEach(el => el.onclick = () => { cam = el.dataset.c; save(); render(); });
+  $('#main').querySelectorAll('.copy').forEach(b => b.onclick = () => {
+    const t = b.dataset.t;
+    const text = t==='pose' ? p.prompt : t==='frame' ? F[cut].prompt : t==='all' ? composed() : C[t.split(':')[1]].prompt;
+    copyBtn(b, text);
+  });
+  $('#oFrame').onchange = e => { withFrame = e.target.checked; $('#outPre').textContent = composed(); };
+  $('#oCommon').onchange = e => { withCommon = e.target.checked; $('#outPre').textContent = composed(); };
+}
+
+function renderChar(){
+  const c = CHARS[view];
+  const ch = PP.characters.find(x => x.key===view);
+  list = ITEMS.filter(d => d.char===view && d.cut===cut);
+  let html = `<section class="charhead"><img src="refs/${view}_avatar.webp" alt="${esc(c.name)}">
+    <div><h2>${esc(c.name)}</h2><div class="alias">${esc(c.alias)}</div><p>${esc(c.desc)}</p>${ch?`<p><code>${esc(ch.prompt)}</code></p>`:''}</div></section>`;
+  Object.values(P).forEach(p => {
+    const g = list.filter(d => d.pose===p.key); if(!g.length) return;
+    html += `<h3><span>${p.id}</span><span class="k">${esc(p.ko)}</span><span>${esc(p.prompt)}</span></h3><div class="grid">${g.map(d => card(d, C[d.camera].id+' '+C[d.camera].ko)).join('')}</div>`;
+  });
+  $('#main').innerHTML = html;
 }
 
 function render(){
-  if(cur==='compare' && cam==='all') cam='eye';
   drawNav();
-  const keep = d => (cam==='all' || d.camera===cam) && (cut==='all' || d.cut===cut) && (chk==='all' || d.check===CHKV[chk]);
-  let html = '';
-  if(cur==='compare'){
-    list = ITEMS.filter(d => keep(d));
-    html += `<section class="charhead"><div style="grid-column:1/-1"><h2>네 명 나란히 보기</h2><div class="alias">같은 포즈·같은 카메라(${CAM[cam].id} ${CAM[cam].ko})에서 체형·의상이 어떻게 달라지는지 비교합니다.</div></div></section>`;
-    for(const p of Object.keys(POSE)){
-      const g = list.filter(d => d.pose===p); if(!g.length) continue;
-      html += `<h3><span>${POSE[p].id}</span><span class="k">${POSE[p].ko}</span></h3><div class="grid">${g.map(card).join('')}</div>`;
-    }
-  } else {
-    const c = CHARS[cur];
-    list = ITEMS.filter(d => d.char===cur && keep(d));
-    html += `<section class="charhead"><img src="refs/${cur}_avatar.webp" alt="${esc(c.name)}">
-      <div><h2>${esc(c.name)}</h2><div class="alias">${esc(c.alias)}</div><p>${esc(c.desc)}</p></div>
-      <div class="links"><a href="refs/${cur}_face.png">참고 그림 (얼굴)</a><a href="https://github.com/adminmrobo/fruitfly-lab-pose-female-member/tree/main/images/${cur}">images/${cur}/</a><a href="data/library.json">library.json</a></div></section>`;
-    for(const p of Object.keys(POSE)){
-      const g = list.filter(d => d.pose===p); if(!g.length) continue;
-      html += `<h3><span>${POSE[p].id}</span><span class="k">${POSE[p].ko}</span><span>${esc(POSE[p].desc)}</span></h3><div class="grid">${g.map(card).join('')}</div>`;
-    }
-  }
-  $('#main').innerHTML = html || '<p>조건에 맞는 그림이 없습니다.</p>';
-  $('#main').querySelectorAll('.card').forEach(b => b.onclick = () => openDlg(+b.dataset.i));
+  if(view==='pose') renderPose(); else renderChar();
+  $('#main').querySelectorAll('.card').forEach(b => b.onclick = e => { e.stopPropagation(); openDlg(+b.dataset.i); });
 }
 
 function skelSvg(d){
   const s = SKEL && SKEL[d.src_key]; if(!s || !s.people) return '';
-  const sx = d.w / s.w, sy = d.h / s.h;
-  let g = '';
+  const sx = d.w / s.w, sy = d.h / s.h; let g = '';
   s.people.forEach(p => {
     const k = p.kp.map(([x,y,c]) => [x*sx, y*sy, c]);
     EDGES.forEach(([a,b]) => { if(k[a][2]>.3 && k[b][2]>.3) g += `<line x1="${k[a][0]}" y1="${k[a][1]}" x2="${k[b][0]}" y2="${k[b][1]}" stroke="#ff3d7f" stroke-width="${d.w/160}" stroke-linecap="round"/>`; });
@@ -225,31 +311,33 @@ function skelSvg(d){
   return `<svg viewBox="0 0 ${d.w} ${d.h}" preserveAspectRatio="none">${g}</svg>`;
 }
 
+function poseLines(d){ return [P[d.pose].prompt, C[d.camera].prompt, F[d.cut].prompt].join('\n'); }
+
 function openDlg(i){
   idx = (i + list.length) % list.length;
-  const d = list[idx], c = CHARS[d.char], p = POSE[d.pose], m = CAM[d.camera];
+  const d = list[idx], c = CHARS[d.char], p = P[d.pose], m = C[d.camera];
   const hasSkel = !!(SKEL && SKEL[d.src_key]);
   $('#dlgBody').innerHTML = `
     <div class="pic"><div class="stage"><img src="${d.image}" alt="${esc(c.name+' · '+p.ko)}">${showSkel && hasSkel ? skelSvg(d) : ''}</div></div>
     <div class="info">
-      <h4>${esc(p.ko)} <span style="color:var(--mute);font-weight:400;font-size:16px">${esc(p.en)} · ${esc(m.ko)}</span></h4>
+      <h4>${p.id} ${esc(p.ko)} <span style="color:var(--mute);font-weight:400;font-size:16px">· ${m.id} ${esc(m.ko)} · 컷 ${d.cut}</span></h4>
       <div class="meta">${esc(c.name)} · ${d.id}</div>
+      <div class="lbl"><span>포즈 프롬프트</span><button class="copy big" id="cpPose">복사</button></div>
+      <pre class="out">${esc(poseLines(d))}</pre>
       <dl>
-        <dt>포즈</dt><dd>${p.id} — ${esc(p.desc)}</dd>
-        <dt>카메라</dt><dd>${m.id} — ${esc(m.desc)}</dd>
-        <dt>컷</dt><dd>${d.cut} — ${esc(CUT[d.cut].desc)}${d.frame_actual ? ` → 실제: ${d.frame_actual==='crop'?'얼굴이 화면 밖 (요청대로)':'전신'}` : ''}</dd>
-        ${d.check ? `<dt>판정</dt><dd><span class="badge ${chkClass(d.check)||''}" style="margin:0 6px 0 0">${esc(d.check)}</span>${esc(d.check_note||'')}</dd>` : ''}
-        <dt>그림</dt><dd><a href="${d.image}">${d.image}</a> (${d.w}×${d.h})</dd>
-        <dt>만든 방법</dt><dd>${esc(d.engine||'')} · ${esc(d.quality||'')} · 시드 ${d.seed ?? '-'} · ${d.seconds ?? '-'}초</dd>
-        <dt>작업 키</dt><dd><code>${esc(d.src_key)}</code> · 묶음 ${esc(d.batch)}</dd>
-        <dt>참고 그림</dt><dd>${(d.refs||[]).map(r => `<a href="refs/${r.split('/').pop()}">${esc(r.split('/').pop())}</a>`).join(', ')}</dd>
+        <dt>판정</dt><dd>${d.check ? `<span class="badge ${chkClass(d.check)}" style="margin-right:6px">${esc(d.check)}</span>${esc(d.check_note||'')}` : '-'}</dd>
+        <dt>컷 결과</dt><dd>${d.frame_actual==='crop' ? '얼굴이 화면 밖 (요청대로)' : '전신'}</dd>
+        <dt>뼈대</dt><dd><button class="copy tog" id="skel" ${hasSkel?'':'disabled'}>${hasSkel ? (showSkel?'뼈대 끄기':'뼈대 켜기') : '데이터 없음'}</button></dd>
+        <dt>만든 방법</dt><dd>${esc(d.engine||'')} · 시드 ${d.seed ?? '-'} · ${d.seconds ?? '-'}초 · <code>${esc(d.src_key)}</code></dd>
+        <dt>그림</dt><dd><a href="${d.image}">${d.image}</a></dd>
       </dl>
-      <div class="lbl">뼈대 겹쳐 보기<button class="tog" id="skel" ${hasSkel?'':'disabled'}>${hasSkel ? (showSkel?'끄기':'켜기') : '데이터 없음'}</button></div>
-      <div class="lbl">생성 프롬프트 (EN)<button class="copy">복사</button></div>
-      <pre>${esc(d.prompt)}</pre>
+      <details><summary>원본 전체 프롬프트 (식구 설명·공통 문장 포함)</summary>
+        <div class="lbl" style="margin-top:8px"><span></span><button class="copy" id="cpFull">전체 복사</button></div>
+        <pre class="out">${esc(d.prompt)}</pre></details>
       <div class="nav2"><button id="prev">← 이전</button><button id="next">다음 →</button></div>
     </div>`;
-  $('#dlgBody .copy').onclick = e => { navigator.clipboard.writeText(d.prompt); e.target.textContent='복사됨'; setTimeout(()=>e.target.textContent='복사',1200); };
+  $('#cpPose').onclick = e => copyBtn(e.target, poseLines(d));
+  $('#cpFull').onclick = e => copyBtn(e.target, d.prompt);
   if(hasSkel) $('#skel').onclick = () => { showSkel = !showSkel; openDlg(idx); };
   $('#prev').onclick = () => openDlg(idx-1);
   $('#next').onclick = () => openDlg(idx+1);

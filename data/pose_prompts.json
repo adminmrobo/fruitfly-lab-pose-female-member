@@ -1,0 +1,120 @@
+{
+ "note": "jobs_7-8.jsonl에서 뽑은 문장. 포즈·카메라·컷 문장을 이어 붙이면 포즈 프롬프트가 된다.",
+ "poses": [
+  {
+   "key": "stand",
+   "id": "P01",
+   "ko": "서 있기",
+   "ko_desc": "똑바로 편하게 서서 두 팔을 옆에 내린다.",
+   "prompt": "Pose: she is standing straight and relaxed, arms at her sides."
+  },
+  {
+   "key": "walk",
+   "id": "P02",
+   "ko": "걷기",
+   "ko_desc": "앞으로 걸어가며 한 발을 내딛는 중간.",
+   "prompt": "Pose: she is walking forward in mid-stride."
+  },
+  {
+   "key": "sit",
+   "id": "P03",
+   "ko": "의자에 앉기",
+   "ko_desc": "단순한 스툴에 앉아 두 손을 무릎에 올린다.",
+   "prompt": "Pose: she is sitting on a simple stool, hands on her knees."
+  },
+  {
+   "key": "jump",
+   "id": "P04",
+   "ko": "점프",
+   "ko_desc": "두 팔을 위로 들고 무릎을 굽혀 공중에 뜬다.",
+   "prompt": "Pose: she is jumping in the air with both arms raised, knees bent."
+  },
+  {
+   "key": "lean",
+   "id": "P05",
+   "ko": "벽에 기대기",
+   "ko_desc": "등을 벽에 기대고 팔짱을 낀다.",
+   "prompt": "Pose: she is leaning her back against a wall, arms crossed."
+  },
+  {
+   "key": "squat",
+   "id": "P06",
+   "ko": "쪼그려 앉기",
+   "ko_desc": "발 앞쪽으로 균형을 잡으며 낮게 쪼그려 앉는다.",
+   "prompt": "Pose: she is crouching down low, balancing on the balls of her feet."
+  }
+ ],
+ "cameras": [
+  {
+   "key": "eye",
+   "id": "C1",
+   "ko": "눈높이",
+   "ko_desc": "눈높이에서 정면으로 본다.",
+   "prompt": "Camera at eye level, straight on."
+  },
+  {
+   "key": "high",
+   "id": "C2",
+   "ko": "내려다봄",
+   "ko_desc": "높은 곳에서 가파르게 내려다본다.",
+   "prompt": "Camera high above, looking down at her at a steep angle."
+  },
+  {
+   "key": "low",
+   "id": "C3",
+   "ko": "올려다봄",
+   "ko_desc": "바닥 가까이에서 올려다본다.",
+   "prompt": "Camera low near the floor, looking up at her."
+  },
+  {
+   "key": "vlow",
+   "id": "C4",
+   "ko": "바닥에서",
+   "ko_desc": "발 바로 앞 바닥에서 가파르게 올려다본다(요청). 실제는 C3보다 조금 더 낮은 정도.",
+   "prompt": "Camera on the floor right at her feet, looking steeply up at her (extreme worm's-eye view)."
+  }
+ ],
+ "frames": [
+  {
+   "key": "full",
+   "cut": "A",
+   "ko": "전신",
+   "ko_desc": "머리부터 신발까지",
+   "prompt": "Framing: her whole body from head to shoes is inside the image."
+  },
+  {
+   "key": "crop",
+   "cut": "B",
+   "ko": "어깨 아래",
+   "ko_desc": "어깨 아래 자르기 요청 — 96장 중 2장만 반영(나머지는 전신)",
+   "prompt": "Framing: the top edge cuts her off at the shoulders, so her face and head are outside the image; the picture shows her from the shoulders down to her shoes, and the center of the image is at her waist."
+  }
+ ],
+ "characters": [
+  {
+   "key": "haru",
+   "prompt": "Haru: woman in her mid twenties, long pink hair with two round buns on top and a navy-blue streak in the center bangs, blue eyes. She wears a lavender hoodie under a white lab coat, rolled-up blue jeans and lavender sneakers."
+  },
+  {
+   "key": "sia",
+   "prompt": "Sia: woman in her mid twenties, long straight black hair, no hair ornaments, calm dark eyes. She wears her black maid dress with white frilled cuffs and collar, a long white apron and black shoes."
+  },
+  {
+   "key": "moa",
+   "prompt": "Moa: woman in her mid twenties, long light-brown hair with a white frilled headband and a ribbon at her left ear, amber eyes. She wears a camel cardigan over a white blouse with a plaid ribbon, a long white apron over a knee-length skirt and brown loafers."
+  },
+  {
+   "key": "teacher",
+   "prompt": "The drawing teacher: woman in her late thirties with a mature face, navy-black chin-length bob, a yellow pencil tucked behind her LEFT ear. She wears a gray shirt with rolled-up sleeves, a black belt, dark slim trousers and black shoes."
+  }
+ ],
+ "common": [
+  "Illustration, tall 2:3.",
+  "Setting: a plain bright laboratory corridor with a light gray floor and plain white walls; no posters, no screens, no signs.",
+  "Style: clean modern anime illustration, soft cel shading, delicate line art, soft daylight.",
+  "All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.",
+  "Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.",
+  "No school uniforms or school clothing.",
+  "Not resembling any real person or famous character; no text, letters, numbers or logos in the image."
+ ]
+}

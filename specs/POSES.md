@@ -1,7 +1,7 @@
 # 포즈 ID 체계
 
 그림 한 장의 ID는 `식구-포즈ID-카메라ID-컷` 꼴입니다. 예: `haru-P04-C2-A` = 하루 · 점프 · 내려다봄 · 컷 A.
-같은 칸을 여러 장 뽑았으면 끝에 `-v2`, `-v3`가 붙습니다.
+같은 조합을 여러 장 뽑았으면 끝에 `-v2`, `-v3`가 붙습니다.
 
 파일 이름은 `images/<식구>/<포즈ID>_<포즈>__<카메라ID>_<카메라>__<컷>.webp`입니다.
 예: `images/haru/P04_jump__C2_high__A.webp` (작은 그림은 같은 이름으로 `thumb/` 안에).
@@ -40,7 +40,7 @@
 | 컷 | 키 | 프롬프트 문장 | 실제 결과 |
 |---|---|---|---|
 | A | `full` | Framing: her whole body from head to shoes is inside the image. | 요청대로 전신 |
-| B | `crop` | Framing: the top edge cuts her off at the shoulders, so her face and head are outside the image; … | **대부분 반영되지 않음.** 96장 중 2장(`sia-P02-C4-B`, `teacher-P02-C4-B`)만 얼굴이 화면 밖으로 나갔고, 94장은 얼굴까지 나온 전신. 나머지는 같은 칸의 다른 시드 한 장으로 쓴다 |
+| B | `crop` | Framing: the top edge cuts her off at the shoulders, so her face and head are outside the image; … | **대부분 반영되지 않음.** 96장 중 2장(`sia-P02-C4-B`, `teacher-P02-C4-B`)만 얼굴이 화면 밖으로 나갔고, 94장은 얼굴까지 나온 전신. 나머지는 같은 포즈 · 카메라의 다른 시드 한 장으로 쓴다 |
 
 컷 B처럼 "얼굴을 화면 밖으로 빼라"는 지시는 로컬 Qwen-Image 2.1이 거의 따르지 않았습니다(아주 낮은 앵글 C4에서만 2장 성공). 목 아래 그림이 꼭 필요하면 전신 그림을 잘라 쓰는 편이 빠릅니다.
 

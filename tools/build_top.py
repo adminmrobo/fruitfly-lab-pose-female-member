@@ -84,6 +84,7 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&i<0){
 def process():
     return ('<section class="tp"><h2 class="sh"><span class="no">3</span>포즈 그림 한 장이 만들어지는 과정</h2>'
             '<p class="small mute">식구 · 포즈 · 카메라 · 컷을 고르고 ▶ 실행을 누르면, 위쪽에는 GPU 안에서 일어나는 일이, 아래쪽에는 문장 → 프롬프트 → 그림 → 뼈대 검사 순서가 같은 시계로 켜집니다. 처음 보이는 예는 하루 · 점프 · 내려다봄입니다.</p>'
+            '<div class="refmore"><b>로컬로 그림을 만드는 과정을 더 자세히 보려면</b><a href="https://adminmrobo.github.io/ai_series_03/">그림 한 장은 GPU 안에서 어떻게 만들어질까? (생성형 AI 시리즈 03)</a> — 잡음 걷기 · VAE · 그래픽 메모리 등 GPU 안의 원리를 처음부터 설명<a href="https://adminmrobo.github.io/drawing_lab_local_qwen21/">내 컴퓨터로 캐릭터 그리기 (드로잉 연구실 · 로컬 그림편)</a> — 설치, 명령 창에서 그리기, Qwen-Image-Edit-2511과 2.1 비교, 로컬의 한계</div>'
             '<iframe id="poseSim" src="process.html?embed=full#haru-P04-C2-A" title="포즈 그림 과정 시뮬레이터" loading="lazy" style="width:100%;height:1300px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>'
             '<script>addEventListener("message",e=>{if(e.data&&e.data.poseSimHeight)document.getElementById("poseSim").style.height=(e.data.poseSimHeight+4)+"px"})</script></section>')
 
@@ -137,6 +138,7 @@ CSS = """<style>
 .exr4,.exr6{display:grid;gap:10px;margin-top:8px}.exr4{grid-template-columns:repeat(4,1fr)}.exr6{grid-template-columns:repeat(6,1fr)}
 .exb figure{margin:0;text-align:center}.exb img{width:100%;border-radius:8px;background:#f6f5f2}.exb figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .vb{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:999px;color:#fff;font-size:11px}.v-통과{background:#2f9e44}.v-사람확인{background:#e67700}.v-다시뽑기{background:#c92a2a}
+.refmore{margin:10px 0 12px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #2b6cb0;border-radius:10px;background:var(--panel,#fff);font-size:13.5px;line-height:1.6}.refmore b{display:block;margin-bottom:2px}.refmore a{display:block;color:#1971c2;font-weight:600}
 .rtp{border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:14px;margin:6px 0 10px}.rtp th,.rtp td{padding:6px 14px;border-bottom:1px solid var(--line);text-align:left}.rtp tfoot th,.rtp tfoot td{font-weight:700}
 @media(max-width:720px){nav .tabs{max-width:100%;min-width:0}nav .in{min-width:0}.tp,.libh{padding:0 14px}.exr4{grid-template-columns:1fr 1fr}.exr6{grid-template-columns:repeat(3,1fr)}.rtp{font-size:12px}.rtp th,.rtp td{padding:5px 6px}}
 </style>"""

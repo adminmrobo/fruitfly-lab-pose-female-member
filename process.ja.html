@@ -1,0 +1,190 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "process.html", "en": "process.en.html", "zh": "process.zh.html", "ja": "process.ja.html", "uz": "process.uz.html", "ru": "process.ru.html", "vi": "process.vi.html"}, "cur": "ja", "auto": true, "key": "fruitfly-lab-pose-female-member_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ポーズ絵一枚ができるまで — ローカルGPUシミュレーター</title>
+<style>
+:root{--bg:#fff;--fg:#1d1b20;--mute:#77727b;--line:#e2ded8;--loc:#2b6cb0;--warn:#c92a2a;--ok:#2f9e44;--look:#e67700;--mono:ui-monospace,"JetBrains Mono",monospace;--cur:#2b6cb0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"IBM Plex Sans KR",sans-serif;font-size:15px;line-height:1.55}
+a{color:#1971c2}.mute{color:var(--mute)}.small{font-size:13px}
+.wrap{max-width:1360px;margin:0 auto;padding:20px 28px}
+h1{font-size:26px;margin:6px 0}.lede{color:var(--mute);max-width:900px;margin:0}
+.ctl .in{max-width:1360px;margin:0 auto;padding:10px 28px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;border-bottom:1px solid var(--line)}
+button,select{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;color:var(--fg)}select{border-radius:8px;max-width:46vw}
+button.on{background:var(--fg);color:#fff;border-color:var(--fg)}button.run{background:var(--ok);color:#fff;border-color:var(--ok);font-weight:600}
+.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-width:100%}.lab{font-size:12px;color:var(--mute);margin-right:2px}
+.chip img{width:22px;height:22px;border-radius:50%;vertical-align:middle;margin:-3px 5px -3px -6px;object-fit:cover}
+.bar{height:6px;background:#eee;border-radius:3px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;width:0;background:var(--fg)}
+.status{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:13px;color:var(--mute)}.status b{color:var(--fg)}
+.part{font-size:19px;margin:22px 0 4px}.part small{font-size:13px;color:var(--mute);font-weight:400;margin-left:8px}
+.fac{border:1.5px solid color-mix(in oklab,var(--loc) 45%,#fff);border-radius:14px;padding:12px 14px;background:#fff;margin-top:8px}
+.fac h3{margin:0;font-size:16px}.fac .who{font-size:12px;color:var(--mute);margin-bottom:8px}
+.ph{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.ph span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.ph span.on{background:var(--cur);color:#fff;border-color:var(--cur)}.ph span.ok{color:var(--fg);border-color:#bbb}
+.row2{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px}
+.disk,.vram{border:1px solid #ddd;border-radius:8px;padding:6px 8px}.disk b,.vram b{font-size:12px}
+.files{display:flex;flex-direction:column;gap:4px;margin-top:4px}.file{font-family:var(--mono);font-size:11px;border-radius:5px;padding:3px 6px;background:#f1f0ee;transition:all .3s}.file.up{opacity:.35}
+.vbar{position:relative;height:26px;background:#f1f0ee;border-radius:6px;overflow:hidden;margin-top:6px;border:1px solid #ddd}
+.vbar i{position:absolute;top:0;bottom:0;transition:all .4s;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-family:var(--mono);white-space:nowrap;overflow:hidden}
+.vmeta{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:3px;display:flex;justify-content:space-between}
+.smw{font-size:12px;color:var(--mute)}.sm{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:4px}.sm i{height:14px;border-radius:2px;background:#e9e7e3;transition:background .12s}.sm i.h{background:var(--cur)}
+.gauge{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:8px}.gauge b{color:var(--fg)}
+.line{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:10px}
+.stn{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:10px 10px 12px;background:#fff;min-height:290px;transition:all .25s;display:flex;flex-direction:column}
+.stn .n{font-family:var(--mono);font-size:12px;color:var(--mute)}.stn h3{font-size:15px;margin:2px 0}.stn .sub{font-size:12px;color:var(--mute);min-height:34px}
+.stn .vis{flex:1;display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:160px;position:relative}
+.stn .vis img,.stn canvas{max-width:100%;max-height:220px;border-radius:8px;display:block}
+.stn.act{border-color:var(--cur);box-shadow:0 0 0 4px color-mix(in oklab,var(--cur) 22%,transparent);transform:translateY(-3px)}
+.stn.done{border-color:color-mix(in oklab,var(--cur) 55%,#fff)}.stn.done::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--cur);font-weight:700}
+.txt{font-family:var(--mono);font-size:11px;line-height:1.4;background:#faf9f7;border:1px solid #eee;border-radius:6px;padding:6px;width:100%;max-height:210px;overflow:auto;white-space:pre-wrap}
+.txt .ko{font-family:system-ui;color:var(--mute);display:block;margin-bottom:4px}
+.verd{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;display:inline-block;margin-top:6px}
+.v-통과{background:var(--ok)}.v-사람확인{background:var(--look)}.v-다시뽑기{background:var(--warn)}
+.lower{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:18px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.box h2{font-size:16px;margin:0 0 8px}
+#log{font-family:var(--mono);font-size:12.5px;max-height:300px;overflow:auto}
+#log div{padding:4px 6px;border-radius:6px;cursor:pointer;display:flex;gap:8px}#log div:hover{background:#f3f1ee}#log div.sel{background:#fff4e6}
+#log .t{color:var(--mute);flex:0 0 46px}#log .w{color:var(--warn);font-weight:600}#log .g{color:var(--ok)}
+#exp h3{margin:0 0 6px;font-size:15px}#exp p{margin:6px 0}
+footer{max-width:1360px;margin:16px auto 30px;padding:0 28px;font-size:13px;color:var(--mute)}
+body.efull .intro,body.efull footer{display:none}body.efull .wrap{padding-top:4px;padding-bottom:8px}
+@media(max-width:1100px){.line{grid-template-columns:repeat(4,1fr)}.row2{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.wrap,.ctl .in,footer{padding-left:14px;padding-right:14px}.line{grid-template-columns:1fr 1fr}.lower,.row2{grid-template-columns:1fr}.stn{min-height:240px}}
+</style><link rel="alternate" hreflang="ko" href="process.html"><link rel="alternate" hreflang="en" href="process.en.html"><link rel="alternate" hreflang="zh-CN" href="process.zh.html"><link rel="alternate" hreflang="ja" href="process.ja.html"><link rel="alternate" hreflang="uz" href="process.uz.html"><link rel="alternate" hreflang="ru" href="process.ru.html"><link rel="alternate" hreflang="vi" href="process.vi.html"><link rel="alternate" hreflang="x-default" href="process.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div class="wrap intro"><div class="mute small">Fruit Fly Lab · Pose Prompt Library · Process Simulator</div>
+<h1>ポーズ絵一枚ができるまで</h1>
+<p class="lede">家族・ポーズ・カメラ・カットを選んで <b>▶ 実行</b> を押すと、文が一つのプロンプトにまとめられ、ローカルGPUが絵を作り、骨格チェックまで進む順番どおりに段階が点灯します。 <a href="index.html">← ライブラリへ</a></p></div>
+<div class="ctl"><div class="in">
+<button class="run" id="run">▶ 実行</button><button id="pause">⏸ 一時停止</button><button id="reset">⟲ 最初から</button><button id="end">⏭ 最後まで</button>
+<span class="grp"><span class="lab">速度</span><span id="spd"><button data-s=".5">×0.5</button><button data-s="1" class="on">×1</button><button data-s="2">×2</button><button data-s="4">×4</button></span></span>
+<span class="grp" id="chips"></span>
+<span class="grp"><span class="lab">ポーズ</span><select id="psel"></select><span class="lab">カメラ</span><select id="csel"></select><span class="lab">カット</span><select id="ksel"><option value="A">A 全身</option><option value="B">B 肩から下 リクエスト</option></select><button id="rnd">ランダム</button></span>
+</div></div>
+<div class="wrap">
+<div class="bar"><i id="prog"></i></div>
+<div class="status"><span>今の段階 <b id="cur">待機</b></span><span>絵 <b id="slot">–</b></span><span>実際の生成時間 <b id="sec">–</b></span><span>経過（説明用） <b id="clk">0.0秒</b></span></div>
+<h2 class="part">第1部 · GPUの中で起きること<small>下の第2部と同じ時計で動く</small></h2>
+<div class="fac"><h3>私の机の上のGPU — ローカル</h3><div class="who">NVIDIA GeForce RTX 5060 Ti 16GB · ComfyUI · Qwen-Image-2.1 · 設定 high（25ステップ）</div>
+<div class="ph" id="phL"><span data-p="load">① ファイルを読み込む</span><span data-p="enc">② 文・顔の絵を数字に</span><span data-p="swap">③ メモリを入れ替え</span><span data-p="den">④ ノイズを取り除く</span><span data-p="vae">⑤ 絵に戻す</span><span data-p="save">⑥ 保存</span></div>
+<div class="row2"><div class="disk"><b>ディスク（モデルファイル）</b><div class="files"><div class="file" id="fTE">文章理解モデル Qwen3-VL 8B · 9.35GB</div><div class="file" id="fDM">絵のモデル Qwen-Image-2.1 · 7.26GB</div><div class="file" id="fVA">VAE（絵に戻す） · 0.68GB</div></div></div>
+<div class="vram"><b>グラフィックメモリ（VRAM）16GB</b><div class="vbar" id="vbar"></div><div class="vmeta"><span id="vuse">モデルファイル 0.0 / 16 GB</span><span id="vnote">空き</span></div></div>
+<div class="smw">作業台 — SM（演算ブロック）36個 <span class="small">· 点滅は忙しさを示す説明用</span><div class="sm" id="sm"></div></div></div>
+<div class="gauge"><span>ステップ <b id="gStep">–</b></span><span>要求サイズ <b>1024×1536</b></span><span>保存サイズ <b id="gSize">–</b></span><span>実際の生成時間 <b id="gSec">–</b></span><span>シード <b id="gSeed">–</b></span></div></div>
+<h2 class="part">第2部 · どの文がどの順番で入ったか<small>文4つ → プロンプト → 絵 → 骨格チェック</small></h2>
+<div class="line" id="line"></div>
+<div class="lower"><div class="box"><h2>できごとのログ</h2><div id="log"><div class="mute" style="cursor:default">▶ 実行を押すと、できごとが時間順に積み上がります。行を押すと解説が開きます。</div></div></div>
+<div class="box" id="exp"><h2>解説</h2><p class="mute">左のログの行を押してください。値は data/library.json · pose_prompts.json · skeletons.json · pose_check.csv から読みます。</p></div></div>
+</div>
+<footer>文 · アン・サンソン（株式会社M-Robo 代表） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 実際の値：モデルファイルのサイズ · SM 36個 · 25ステップ · 絵のサイズ · 生成時間 · シード · 判定。説明用：段階の間の時間の割合 · SMの点滅 · ノイズ除去の絵（完成画にノイズを混ぜてから取り除いたもの）。</footer>
+<script>
+const EFULL=new URLSearchParams(location.search).get("embed")==="full";
+if(EFULL){document.body.classList.add("efull");const send=()=>{const e=document.querySelector(".lower");parent.postMessage({poseSimHeight:Math.ceil(e.getBoundingClientRect().bottom+scrollY+16)},"*")};new ResizeObserver(send).observe(document.body);addEventListener("load",send);document.querySelectorAll("a").forEach(a=>a.target="_top")}
+const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const CH=[["haru","ハル"],["sia","シア"],["moa","モア"],["teacher","作画先生"]];
+const STN=[{id:"pose",t:"ポーズ文",s:"P01〜P06 のどれか"},{id:"cam",t:"カメラ文",s:"C1〜C4 のどれか"},{id:"cut",t:"カット文",s:"A 全身 · B 肩から下 リクエスト"},{id:"face",t:"家族の顔の絵",s:"参考画像1枚 + 家族の説明"},{id:"prompt",t:"組み立てたプロンプト",s:"実際に入れた文全体"},{id:"draw",t:"描く",s:"ノイズから絵へ（説明用）"},{id:"check",t:"骨格チェック",s:"関節17点で比率・姿勢を判定"}];
+const DUR={pose:1.4,cam:1.4,cut:1.4,face:1.4,prompt:2.2,draw:5,check:2.2};
+const EXP={pose:["ポーズ文","ポーズ6種を英語の一文ずつ「she」で書いてあります。そのため、どの女性の家族にも付けられます。元ファイルは data/pose_prompts.json です。"],
+cam:["カメラ文","カメラは目の高さ（C1）・見下ろし（C2）・見上げ（C3）・床からの見上げ（C4）の4つです。C4は要求ほど低くならず、C3より少しだけ低い程度に出ました。"],
+cut:["カット文","カットAは頭から靴まで、カットBは「肩の下から靴まで」を要求しました。ところがカットB 96枚のうち、顔が切れた絵は2枚だけで、94枚は全身で出ました。"],
+face:["家族の顔の絵","家族ごとに顔の絵1枚（refs/*_face.png）と家族の説明文（髪・服）を一緒に入れました。顔の絵は顔立ちだけに従わせ、服・ポーズは文に従わせています。"],
+prompt:["組み立てたプロンプト","共通文（画風・背景・露出の基準）＋家族の説明＋ポーズ＋カメラ＋カット文をつなげたものが、実際に入れたプロンプトです。画面の文は data/library.json に保存されたそのままです。"],
+draw:["描く","拡散モデルはノイズから始め、25ステップかけてノイズを取り除きながら絵を作ります。画面の絵は完成画にノイズを混ぜてから取り除く説明用で、実際の途中段階ではありません。"],
+check:["骨格チェック","完成画から関節17点を探し、頭の大きさに対する身長（頭身）と脚の長さの比率を測ります。子どもに見えたら「描き直し」、境界にあったりアングルが極端なら「人が確認」、それ以外は「通過」です。192枚のうち、通過159・人が確認27・描き直し6枚でした。"],
+m_load:["ファイルを読み込む","モデルファイル3つを合わせると約17.3GBで、16GBのグラフィックメモリには一度に全部は載りません。まず文章理解モデルから読み込みます。"],
+m_enc:["文・顔の絵を数字に","文章理解モデル（Qwen3-VL 8B）がプロンプトと顔の絵を読み、絵のモデルが使う数字のまとまりに変えます。"],
+m_swap:["メモリを入れ替え","仕事を終えた文章理解モデルを降ろし、絵のモデルを載せます。ComfyUIが自動で担当します。順番と時間の割合は説明用です。"],
+m_den:["ノイズを取り除く","絵のモデルが25ステップ（設定 high-steps25）でノイズを取り除いていきます。かかった時間のほとんどがここです。RTX 5060 TiはSMが36個あります。"],
+m_vae:["絵に戻す","VAE（0.68GB）が数字のまとまりをピクセルの絵に戻します。1024×1536で要求し、832×1216で保存しました。"],
+m_save:["保存","絵と生成ログ（かかった秒数・シード）を保存します。上の「実際の生成時間」がこのログの値です（192枚の中央値 42.5秒）。"]};
+let LIB=[],PP=null,SK={},VD={},ch="haru",spd=1,t=0,run=false,last=0,timeline=[],logged=new Set(),noise=null,img=new Image(),cur=null;
+const psel=$("#psel"),csel=$("#csel"),ksel=$("#ksel");
+function csvParse(tx){const L=tx.replace(/^\ufeff/,"").trim().split(/\r?\n/);const H=L[0].split(",");return L.slice(1).map(l=>{const p=l.split(",");const o={};H.forEach((h,i)=>o[h]=i===H.length-1?p.slice(i).join(","):p[i]);return o})}
+Promise.all([fetch("data/library.json").then(r=>r.json()),fetch("data/pose_prompts.json").then(r=>r.json()),fetch("data/skeletons.json").then(r=>r.json()),fetch("data/pose_check.csv").then(r=>r.text())]).then(([L,P,S,C])=>{
+ LIB=L.items;PP=P;S.images.forEach(x=>SK[x.name]=x);csvParse(C).forEach(r=>{if(!VD[r.image])VD[r.image]=r});
+ psel.innerHTML=P.poses.map(p=>`<option value="${p.id}">${p.id} ${p.ko}</option>`).join("");csel.innerHTML=P.cameras.map(c=>`<option value="${c.id}">${c.id} ${c.ko}</option>`).join("");
+ $("#chips").innerHTML=CH.map(([c,k])=>`<button class="chip${c===ch?" on":""}" data-c="${c}"><img src="refs/${c}_avatar.webp" alt="">${k}</button>`).join("");
+ const m=location.hash.match(/#(\w+)-(P\d\d)-(C\d)-([AB])/);if(m){ch=m[1];psel.value=m[2];csel.value=m[3];ksel.value=m[4]}else{psel.value="P04";csel.value="C2";ksel.value="A";ch="haru"}
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c===ch));setup()});
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;ch=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));setup()};
+psel.onchange=csel.onchange=ksel.onchange=setup;
+$("#rnd").onclick=()=>{ch=CH[Math.floor(Math.random()*4)][0];psel.selectedIndex=Math.floor(Math.random()*6);csel.selectedIndex=Math.floor(Math.random()*4);ksel.selectedIndex=Math.floor(Math.random()*2);document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c===ch));setup()};
+$("#spd").onclick=e=>{const b=e.target.closest("button");if(!b)return;spd=+b.dataset.s;document.querySelectorAll("#spd button").forEach(x=>x.classList.toggle("on",x===b))};
+$("#run").onclick=()=>{if(t>=total())reset();run=true;last=performance.now();requestAnimationFrame(tick)};$("#pause").onclick=()=>run=false;$("#reset").onclick=()=>{run=false;reset()};$("#end").onclick=()=>{t=total();run=false;render()};
+function total(){return timeline.length?timeline[timeline.length-1].end:0}
+function setup(){if(!LIB.length)return;run=false;
+ cur=LIB.find(x=>x.char===ch&&x.pose_id===psel.value&&x.camera_id===csel.value&&x.cut===ksel.value);
+ history.replaceState(null,"",`#${ch}-${psel.value}-${csel.value}-${ksel.value}`);
+ timeline=[];let s=0;for(const st of STN){timeline.push({id:st.id,start:s,end:s+DUR[st.id]});s+=DUR[st.id]}
+ $("#line").innerHTML=STN.map((st,i)=>`<div class="stn" id="s_${st.id}"><div class="n">${i+1}</div><h3>${st.t}</h3><div class="sub">${st.s}</div><div class="vis"></div></div>`).join("");
+ img=new Image();img.src=cur.image;noise=null;
+ $("#slot").textContent=cur.id;$("#sec").textContent=cur.seconds.toFixed(1)+"蝿";$("#gSec").textContent=cur.seconds.toFixed(1)+"秒（ログ）";$("#gSize").textContent=cur.w+"×"+cur.h;$("#gSeed").textContent=cur.seed;
+ if(!$("#sm").children.length)$("#sm").innerHTML="<i></i>".repeat(36);reset()}
+function reset(){t=0;logged=new Set();$("#log").innerHTML="";document.querySelectorAll(".stn").forEach(e=>{e.classList.remove("act","done");const v=e.querySelector(".vis");v.innerHTML="";delete v.dataset.done});$("#exp").innerHTML='<h2>解説</h2><p class="mute">▶ 実行を押すと段階ごとにできごとが積み上がります。行を押すと解説が開きます。</p>';render()}
+function tick(now){if(!run)return;t+=(now-last)/1000*spd;last=now;if(t>=total()){t=total();run=false}render();if(run)requestAnimationFrame(tick)}
+function log(key,txt,kind,exp){if(logged.has(key))return;logged.add(key);const el=document.createElement("div");el.innerHTML=`<span class="t">${t.toFixed(1)}s</span><span class="${kind||""}">${txt}</span>`;el.onclick=()=>{document.querySelectorAll("#log div").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");const e=EXP[exp];if(e)$("#exp").innerHTML=`<h2>解説</h2><h3>${e[0]}</h3><p>${e[1]}</p>`};$("#log").appendChild(el);$("#log").scrollTop=1e6;if(kind==="w"||!$("#log .sel"))el.click()}
+function paint(id,p){const v=$("#s_"+id+" .vis");if(v.dataset.done&&id!=="draw")return;
+ const P=PP.poses.find(x=>x.id===cur.pose_id),C=PP.cameras.find(x=>x.id===cur.camera_id),F=PP.frames.find(x=>x.cut===cur.cut);
+ if(id==="pose"){v.innerHTML=`<div class="txt"><span class="ko">${P.id} ${P.ko} — ${P.ko_desc}</span>${esc(P.prompt)}</div>`;v.dataset.done=1;log("pose",`ポーズ文 ${P.id} ${P.ko}`,"","pose")}
+ if(id==="cam"){v.innerHTML=`<div class="txt"><span class="ko">${C.id} ${C.ko} — ${C.ko_desc}</span>${esc(C.prompt)}</div>`;v.dataset.done=1;log("cam",`カメラ文 ${C.id} ${C.ko}`,C.id==="C4"?"w":"","cam")}
+ if(id==="cut"){v.innerHTML=`<div class="txt"><span class="ko">カット ${F.cut} ${F.ko} — ${F.ko_desc}</span>${esc(F.prompt)}</div>`;v.dataset.done=1;log("cut",`カット文 ${F.cut} ${F.ko}`,F.cut==="B"?"w":"","cut")}
+ if(id==="face"){v.innerHTML=`<img src="refs/${cur.char}_face.png" alt="顔の絵">`;v.dataset.done=1;log("face",`顔の絵 refs/${cur.char}_face.png を添付`,"","face")}
+ if(id==="prompt"){v.innerHTML=`<div class="txt">${esc(cur.prompt)}</div>`;v.dataset.done=1;log("prompt",`プロンプト入力 · ${cur.prompt.split("\n").length}行 · 参考画像 ${cur.refs.length}枚`,"","prompt")}
+ if(id==="draw"){if(!v.querySelector("canvas")){v.innerHTML='<canvas width="180" height="263"></canvas>';log("draw",`Qwen-Image-2.1 描画開始 · 実際 ${cur.seconds.toFixed(1)}秒 · シード ${cur.seed}`,"","draw")}denoise(v.querySelector("canvas"),p)}
+ if(id==="check"){const r=VD[cur.src_file]||{};const vd=r["판정"]||"記録なし";v.innerHTML=`<div style="text-align:center;width:100%"><canvas width="160" height="234" id="skc"></canvas><div><span class="verd v-${vd.replace(/ /g,"")}">${vd}</span></div><div class="small mute" style="margin-top:4px">${esc(r["근거"]||"")}</div></div>`;drawSkel(v.querySelector("canvas"));v.dataset.done=1;log("check",`骨格チェック · ${vd} · ${esc(r["근거"]||"")}`,vd==="通過"?"g":"w","check")}}
+function drawSkel(c){const g=c.getContext("2d"),W=c.width,H=c.height,im=new Image();im.onload=()=>{g.drawImage(im,0,0,W,H);const s=SK[cur.src_file];if(!s)return;const E=[[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[0,1],[0,2],[1,3],[2,4]];
+ s.people.forEach(pp=>{const k=pp.kp,sx=W/s.w,sy=H/s.h;g.strokeStyle="#ff6b00";g.lineWidth=2.2;E.forEach(([a,b])=>{if(k[a][2]>.3&&k[b][2]>.3){g.beginPath();g.moveTo(k[a][0]*sx,k[a][1]*sy);g.lineTo(k[b][0]*sx,k[b][1]*sy);g.stroke()}});g.fillStyle="#1971c2";k.forEach(p=>{if(p[2]>.3){g.beginPath();g.arc(p[0]*sx,p[1]*sy,2.6,0,7);g.fill()}})})};im.src=cur.thumb}
+function denoise(c,p){const g=c.getContext("2d"),W=c.width,H=c.height;if(!img.complete||!img.naturalWidth)return;
+ if(!noise){noise=g.createImageData(W,H);for(let i=0;i<noise.data.length;i+=4){const v=Math.random()*255;noise.data[i]=v;noise.data[i+1]=v;noise.data[i+2]=v;noise.data[i+3]=255}}
+ const s=Math.floor(Math.min(1,Math.max(0,p))*25)/25,r=Math.max(1,Math.round(30*(1-s)**2)),o=document.createElement("canvas");o.width=Math.max(2,Math.round(W/r));o.height=Math.max(2,Math.round(H/r));o.getContext("2d").drawImage(img,0,0,o.width,o.height);
+ g.imageSmoothingEnabled=false;g.drawImage(o,0,0,W,H);const n=document.createElement("canvas");n.width=W;n.height=H;n.getContext("2d").putImageData(noise,0,0);g.globalAlpha=(1-s)**1.3;g.drawImage(n,0,0);g.globalAlpha=1;
+ g.fillStyle="rgba(0,0,0,.55)";g.fillRect(0,H-18,W,18);g.fillStyle="#fff";g.font="11px monospace";g.fillText(`ステップ ${Math.round(s*25)}/25（説明用）`,5,H-5)}
+const ORDER={load:0,enc:1,swap:2,den:3,vae:4,save:5};
+function seg(id){return timeline.find(s=>s.id===id)}
+function mPhase(){const pr=seg("prompt"),dr=seg("draw");if(t<pr.start)return["load",t/pr.start];if(t<pr.end)return["enc",(t-pr.start)/(pr.end-pr.start)];const k=(t-dr.start)/(dr.end-dr.start);if(t<dr.end){if(k<.15)return["swap",k/.15];if(k<.9)return["den",(k-.15)/.75];return["vae",(k-.9)/.1]}return["save",1]}
+function mRender(){const [ph,k]=mPhase();document.querySelectorAll("#phL span").forEach(e=>{e.classList.toggle("on",e.dataset.p===ph);e.classList.toggle("ok",ORDER[e.dataset.p]<ORDER[ph])});
+ let te=0,dm=0,va=0;if(ph==="load")te=9.35*Math.min(1,k*1.2);else if(ph==="enc")te=9.35;else if(ph==="swap"){te=9.35*(1-k);dm=7.26*k}else if(ph==="den")dm=7.26;else{dm=7.26;va=.68}
+ let x0=0,B=[];const add=(v,c,l)=>{if(v>.01){B.push(`<i style="left:${x0/16*100}%;width:${v/16*100}%;background:${c}">${v>2?l:""}</i>`);x0+=v}};add(te,"#868e96","文章理解 "+te.toFixed(1)+"GB");add(dm,"#2b6cb0","絵のモデル "+dm.toFixed(1)+"GB");add(va,"#2f9e44","VAE");
+ $("#vbar").innerHTML=B.join("");$("#vuse").textContent="モデルファイル "+(te+dm+va).toFixed(1)+" / 16 GB";$("#vnote").textContent={load:"文章理解モデルを読み込み中",enc:"文・絵を読み取り中",swap:"文章理解モデルを降ろし絵のモデルを載せる",den:"ノイズを取り除き中",vae:"絵に戻し中",save:"保存完了"}[ph];
+ $("#fTE").classList.toggle("up",te>.01);$("#fDM").classList.toggle("up",dm>.01);$("#fVA").classList.toggle("up",va>.01);
+ const busy=ph==="den"?.85:ph==="enc"?.45:ph==="vae"?.3:0;document.querySelectorAll("#sm i").forEach(e=>e.classList.toggle("h",Math.random()<busy));
+ $("#gStep").textContent=ph==="den"?`${Math.min(25,Math.floor(k*25)+1)} / 25`:(ph==="vae"||ph==="save")?"25 / 25":"–";
+ if(t>0)log("m_"+ph,{load:"VRAM · 文章理解モデル 9.35GB を載せる（3ファイル合計 17.3GB > 16GB）",enc:"文章理解モデルがプロンプトと顔の絵を数字に変換",swap:"VRAM · 文章理解モデルを降ろし絵のモデル 7.26GB を載せる",den:"ノイズ除去 · 25ステップ · SM 36個で作業",vae:`VAEで絵に戻す · 保存 ${cur.w}×${cur.h}`,save:`保存 · 生成ログ ${cur.seconds.toFixed(1)}秒`}[ph],"","m_"+ph)}
+function render(){$("#prog").style.width=(total()?t/total()*100:0)+"%";$("#clk").textContent=t.toFixed(1)+"蝿";let c="待機";
+ for(const sg of timeline){const el=$("#s_"+sg.id);if(t>=sg.start&&t<sg.end){el.classList.add("act");el.classList.remove("done");c=STN.find(x=>x.id===sg.id).t;paint(sg.id,(t-sg.start)/(sg.end-sg.start))}else if(t>=sg.end){el.classList.remove("act");el.classList.add("done");paint(sg.id,1)}}
+ if(t>=total()&&total())c="完了";$("#cur").textContent=c;mRender()}
+</script></body></html>

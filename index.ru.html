@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "fruitfly-lab-pose-female-member_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаборатория дрозофил · библиотека промптов поз (женские персонажи)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --panel:#ffffff; --fg:#1d1b20; --mute:#77727b; --line:#e2ded8;
+  --accent:oklch(0.62 0.15 30); --accent-soft:oklch(0.95 0.03 30);
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:inherit}
+header.top{padding:36px 32px 16px;max-width:1360px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+h1{font-size:32px;line-height:1.15;margin:8px 0 10px;font-weight:700;letter-spacing:-.01em}
+.lede{color:var(--mute);max-width:780px;margin:0;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.stats b{color:var(--fg);font-size:18px;display:block;font-weight:600}
+
+nav.bar{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1360px;margin:0 auto;padding:10px 32px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;color:var(--fg)}
+.tab .pid{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.tab.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.tab.on .pid{color:#cfcad6}
+.tab img{width:26px;height:26px;border-radius:50%;object-fit:cover;margin-left:-6px}
+.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+.spacer{flex:1}
+.filters{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.filters button{border:0;background:none;font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--mute)}
+.filters button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+main{max-width:1360px;margin:0 auto;padding:8px 32px 80px}
+
+/* 포즈 프롬프트 패널 */
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 8px}
+.ppbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.pp h2{margin:0;font-size:26px;display:flex;align-items:baseline;gap:10px}
+.pp h2 .pid{font-family:var(--mono);font-size:14px;color:var(--accent)}
+.pp .ko{color:var(--mute);margin:4px 0 14px}
+.line{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
+.line:first-of-type{border-top:0}
+.line .k{font-family:var(--mono);font-size:11px;color:var(--mute);padding-top:3px}
+.line code{font-family:var(--mono);font-size:13px;line-height:1.5;word-break:break-word}
+.line.sel{background:var(--accent-soft);margin:0 -10px;padding:8px 10px;border-radius:8px;border-top-color:transparent}
+.line .pick{cursor:pointer}
+.lbl{font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+pre.out{margin:0;background:#1d1b20;color:#eae6ee;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.opts label{font-size:13px;display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;background:var(--panel)}
+.copy{border:1px solid var(--line);background:var(--panel);font:inherit;font-size:11px;padding:3px 9px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.copy.big{font-size:13px;padding:6px 14px;background:var(--fg);color:#fff;border-color:var(--fg)}
+.hint{font-size:13px;color:var(--mute);margin-top:10px;text-wrap:pretty}
+
+/* 카메라 × 식구 표 */
+h3{font-size:13px;font-family:var(--mono);color:var(--mute);font-weight:600;letter-spacing:.06em;margin:28px 0 12px;display:flex;gap:10px;align-items:center}
+h3 .k{color:var(--fg);font-family:"IBM Plex Sans KR",sans-serif;font-size:15px;letter-spacing:0}
+h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.mx{display:grid;grid-template-columns:118px repeat(4,1fr);gap:10px;align-items:stretch}
+.mx .ch{font-weight:500;font-size:14px;display:flex;align-items:center;gap:8px}
+.mx .ch img{width:28px;height:28px;border-radius:50%}
+.mx .rl{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;cursor:pointer;border-radius:10px;padding:8px;border:1px solid transparent}
+.mx .rl .cid{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.mx .rl.sel{background:var(--accent-soft);border-color:color-mix(in oklab,var(--accent) 30%,transparent)}
+.mx .rl.sel .cid{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;padding:0;font:inherit;color:inherit}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#f8f7f5}
+.card .cap{padding:7px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.card .ko{font-weight:500;font-size:13px}
+.card .id{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+.card .marks{position:absolute;top:6px;left:6px;display:flex;gap:4px;flex-wrap:wrap}
+.genmark{display:inline-block;margin:10px 0 4px;font-size:13px;background:#1d1b20;color:#f1e9d2;border-radius:999px;padding:5px 14px}
+.genmark b{color:#f1b646}
+.qtag{position:absolute;top:6px;right:6px;font-family:var(--mono);font-size:9.5px;background:rgba(29,27,32,.78);color:#f1e9d2;padding:1px 6px;border-radius:4px;pointer-events:none}
+.dview .qtag{top:8px;right:8px;font-size:11px}
+.dlg .stage .qtag{top:8px;right:8px;font-size:11px}
+.badge{font-family:var(--mono);font-size:10px;color:var(--accent);background:var(--accent-soft);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.badge.redo{color:#fff;background:#d64545}
+.badge.look{color:#7a5200;background:#fbe7b5}
+.badge.cut{color:#205c8a;background:#dcecf8}
+.badge.ok{color:#1f6b3a;background:#d9f2e1}
+
+.charhead{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;padding:24px 0 4px}
+.charhead img{width:120px;height:120px;object-fit:cover;border:1px solid var(--line);border-radius:12px}
+.charhead h2{margin:0 0 4px;font-size:24px}
+.charhead .alias{color:var(--mute);font-size:14px}
+.charhead p{margin:6px 0 0;max-width:720px;text-wrap:pretty}
+.charhead code{font-family:var(--mono);font-size:12px;color:var(--mute)}
+
+details.notes{margin-top:14px;max-width:900px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px}
+details.notes summary{cursor:pointer;color:var(--mute)}
+details.notes p{margin:8px 0;text-wrap:pretty}
+
+dialog{border:0;border-radius:14px;padding:0;max-width:1060px;width:calc(100% - 40px);max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,18,22,.55)}
+.dlg{display:grid;grid-template-columns:400px 1fr;min-height:0}
+.dlg .pic{background:#f8f7f5;display:flex;align-items:center;justify-content:center;padding:20px;border-right:1px solid var(--line)}
+.dlg .stage{position:relative;width:100%}
+.dlg .stage img{width:100%;display:block;border-radius:6px}
+.dlg .stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dlg .info{padding:24px 26px;overflow:auto;max-height:calc(100vh - 40px)}
+.dlg h4{margin:0;font-size:22px}
+.dlg .meta{font-family:var(--mono);font-size:12px;color:var(--mute);margin:4px 0 14px}
+.dlg dl{display:grid;grid-template-columns:86px 1fr;gap:5px 14px;margin:14px 0 0;font-size:13px}
+.dlg dt{color:var(--mute)}
+.dlg dd{margin:0;word-break:break-word}
+.dlg details{margin-top:14px}
+.dlg details summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.dlg details pre{margin-top:8px;font-size:12px}
+.tog[disabled]{opacity:.5;cursor:default}
+.close{position:absolute;top:12px;right:12px;z-index:2;border:0;background:rgba(255,255,255,.9);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+.nav2{display:flex;gap:8px;margin-top:18px}
+.nav2 button{flex:1;border:1px solid var(--line);background:var(--panel);font:inherit;padding:8px;border-radius:8px;cursor:pointer}
+
+/* 대시보드 */
+.dash{margin:26px 0 6px}
+.dhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dgrid{display:grid;grid-template-columns:1.45fr .9fr .85fr;gap:16px;align-items:start}
+.dbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stage2{width:100%;display:block;background:linear-gradient(#fbfaf8,#f4f2ee)}
+.topv{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.topv svg{width:100%;height:70px;display:block}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g{background:#f8f7f5;border-radius:8px;padding:8px 10px}
+.gk{font-size:12px;color:var(--mute)}
+.gv{font-family:var(--mono);font-size:18px;font-weight:600}
+.dial{width:100%;max-width:240px;display:block;margin:10px auto 0}
+.dcode{display:block;font-family:var(--mono);font-size:12.5px;background:#1d1b20;color:#eae6ee;padding:10px 12px;border-radius:8px;line-height:1.5}
+.dchars{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.dchars .tab{padding:3px 9px;font-size:12px}
+.dchars .tab img{width:20px;height:20px}
+.dview{position:relative;cursor:zoom-in}
+.dview img{width:100%;display:block;border-radius:8px;aspect-ratio:832/1216;object-fit:cover;background:#f8f7f5}
+.dview svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:1100px){.dgrid{grid-template-columns:1fr 1fr}.stagebox{grid-column:1/-1}}
+@media (max-width:600px){.dgrid{grid-template-columns:1fr}}
+footer{max-width:1360px;margin:0 auto;padding:0 32px 40px;color:var(--mute);font-size:13px}
+@media (max-width:900px){
+  .pp{grid-template-columns:1fr}
+  .mx{grid-template-columns:64px repeat(4,1fr);gap:6px}
+  .mx .rl{padding:4px;font-size:12px}
+  .card .cap{display:none}
+  .dlg{grid-template-columns:1fr}.dlg .pic{border-right:0;border-bottom:1px solid var(--line)}
+  header.top,nav .in,main{padding-left:16px;padding-right:16px}
+  nav.bar{position:static}
+  nav .in{flex-direction:column;align-items:stretch}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .tab{flex:none}
+  .sep,.spacer{display:none}
+  .filters{align-self:flex-start}
+}
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top">
+  <div class="eyebrow">Fruit Fly Lab · Pose Prompt Library v1.2</div>
+  <div class="genmark">🖥️ Все 192 изображения этой библиотеки созданы <b>локально на Qwen-Image 2.1</b> (ваш сервер · RTX 5060 Ti · ComfyUI).</div>
+  <h1>Библиотека промптов поз лаборатории дрозофилы</h1>
+  <p class="lede">Справочник для запроса поз у генератора изображений. Для каждой из 6 поз есть <b>готовое предложение позы для копирования</b>, а также 4 предложения камеры. Ниже показано, что получается с этими предложениями, для четырёх персонажей — Хару, Сии, Моа и Учителя рисования. Выберите позу, камеру и скопируйте.</p>
+  <div class="stats" id="stats"></div>
+  <details class="notes">
+    <summary>На что обратить внимание (кадр B · камера C4 · метки проверки)</summary>
+    <p><b>Кадр B</b> — запрос был «только от плеч до обуви», но из 96 изображений у 2 (Сия и Учитель рисования, ходьба, C4) лицо вышло за кадр; 94 — полный рост. Поэтому кадр B в основном — другой сид той же позы и камеры. Если нужны изображения без лица, быстрее обрезать полноростовое.</p>
+    <p><b>Камера C4</b> — запрос был «резко снизу вверх», но получилось лишь немного ниже, чем C3.</p>
+    <p><b>Метки проверки</b> — ставит детектор скелета. <span class="badge redo">Переделать</span> — пропорции похожи на ребёнка, <span class="badge look">Проверить человеком</span> — пограничный случай или экстремальный ракурс. Сверху (C2) из-за перспективы голова крупнее, поэтому меток больше.</p>
+  </details>
+</header>
+<!--TOP--><style>
+.tp{max-width:1360px;margin:18px auto 8px;padding:0 32px}.libh{max-width:1360px;margin:26px auto 0;padding:0 32px}
+.sh{font-size:20px;margin:26px 0 10px}.sh .no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--fg);color:#fff;font-size:15px;margin-right:9px;vertical-align:2px}
+.talk{display:flex;flex-direction:column;gap:8px;max-width:960px}.say{display:flex;gap:10px;align-items:flex-start}
+.say img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);background:#fff}
+.say div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 12px}.nm{font-size:12px;color:var(--mute)}.say p{margin:2px 0 0}
+.dgp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.dgp svg{width:100%;height:auto}
+.tour{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.tbub{display:flex;gap:10px;align-items:flex-start;min-height:74px}
+.tbub img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}.tbub p{margin:2px 0 0;font-size:15px}
+.tctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}.tctl button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}.tctl button.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.tdots{display:flex;gap:5px;margin-left:8px}.tdots i{width:9px;height:9px;border-radius:50%;background:#d9d5cf;cursor:pointer}.tdots i.on{background:var(--fg)}
+.fadein{animation:tfade .45s ease}@keyframes tfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#ovp .nd,#ovp .ed{transition:opacity .35s}#ovp.touring .nd{opacity:.28}#ovp.touring .nd.on{opacity:1}#ovp .nd.on rect{stroke-width:3;filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
+#ovp.touring .ed{opacity:.2}#ovp.touring .ed.flow{opacity:1;stroke-dasharray:7 6;animation:edflow 1s linear infinite;stroke-width:2.6}@keyframes edflow{to{stroke-dashoffset:-26}}#avp{transition:transform .5s ease,opacity .3s}
+.exb{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.exh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.exh span{color:var(--mute);font-size:13px}
+.exr4,.exr6{display:grid;gap:10px;margin-top:8px}.exr4{grid-template-columns:repeat(4,1fr)}.exr6{grid-template-columns:repeat(6,1fr)}
+.exb figure{margin:0;text-align:center}.exb img{width:100%;border-radius:8px;background:#f6f5f2}.exb figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.vb{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:999px;color:#fff;font-size:11px}.v-통과{background:#2f9e44}.v-사람확인{background:#e67700}.v-다시뽑기{background:#c92a2a}
+.refmore{margin:10px 0 12px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #2b6cb0;border-radius:10px;background:var(--panel,#fff);font-size:13.5px;line-height:1.6}.refmore b{display:block;margin-bottom:2px}.refmore a{display:block;color:#1971c2;font-weight:600}
+.rtp{border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:14px;margin:6px 0 10px}.rtp th,.rtp td{padding:6px 14px;border-bottom:1px solid var(--line);text-align:left}.rtp tfoot th,.rtp tfoot td{font-weight:700}
+@media(max-width:720px){nav .tabs{max-width:100%;min-width:0}nav .in{min-width:0}.tp,.libh{padding:0 14px}.exr4{grid-template-columns:1fr 1fr}.exr6{grid-template-columns:repeat(3,1fr)}.rtp{font-size:12px}.rtp th,.rtp td{padding:5px 6px}}
+</style><section class="tp"><h2 class="sh"><span class="no">1</span>Просто для лаборатории — что делает эта библиотека</h2><div class="talk"><div class="say"><img src="refs/lab/haru.webp" alt="Ассистент Хару"><div><b class="nm">Ассистент Хару</b><p>Доктор, что это за библиотека?</p></div></div><div class="say"><img src="refs/lab/doctor.webp" alt="Доктор"><div><b class="nm">Доктор</b><p>Это набор <b>предложений, которые можно просто скопировать</b> для запроса поз у генератора. Есть 6 поз, 4 камеры и 2 кадра. Я нарисовала, что получается с этими предложениями, на четырёх персонажах: Хару, Сии, Моа и Учителе рисования.</p></div></div><div class="say"><img src="refs/lab/jupanbot.webp" alt="АбаБот"><div><b class="nm">АбаБот</b><p>6 × 4 × 2 × 4 персонажа — значит 192 картинки! Всё вышло хорошо, наверное?</p></div></div><div class="say"><img src="refs/lab/fruitfly.webp" alt="Дрозофила"><div><b class="nm">Дрозофила</b><p>Это надо проверить. На каждом изображении я нашла 17 точек суставов и измерила пропорции. <b>Прошло 159</b> · <b>Проверить человеком 27</b> · <b>Переделать 6</b>. И не всё вышло по запросу: кадр B просили «только ниже плеч», но у 2 из 96 получилось именно так.</p></div></div><div class="say"><img src="refs/lab/haru.webp" alt="Ассистент Хару"><div><b class="nm">Ассистент Хару</b><p>Где вы это рисовали?</p></div></div><div class="say"><img src="refs/lab/doctor.webp" alt="Доктор"><div><b class="nm">Доктор</b><p>Всё на моём компьютере (RTX 5060 Ti, локально Qwen-Image-2.1). Одно изображение в среднем 42,5 с, все 192 — примерно 136 минут.</p></div></div><div class="say"><img src="refs/lab/fruitfly.webp" alt="Дрозофила"><div><b class="nm">Дрозофила</b><p>Смотрите по порядку: 2 схема → 3 как это запускается → 4 что вышло → 5 результаты анализа → 6 библиотека, выбрать и скопировать.</p></div></div></div></section><section class="tp"><h2 class="sh"><span class="no">2</span>Схема — от предложения до библиотеки</h2><div class="dgp"><svg id="ovp" viewBox="0 -24 810 516" role="img" aria-label="Схема библиотеки поз" font-family="IBM Plex Sans KR, system-ui, sans-serif"><defs><marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.8"/></marker><clipPath id="avcp"><circle cx="22" cy="22" r="21"/></clipPath></defs><g class="nd" data-n="pose" data-x="10" data-y="10" data-w="185"><rect x="10" y="10" width="185" height="58" rx="12" fill="#fff" stroke="#8a8580" stroke-width="1.5"/><text x="102.5" y="34" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b20">Предложение позы 6</text><text x="102.5" y="54" font-size="12.5" text-anchor="middle" fill="#1d1b20" opacity=".85">P01 стоит ~ P06 сидит на корточках</text></g><g class="nd" data-n="cam" data-x="210" data-y="10" data-w="185"><rect x="210" y="10" width="185" height="58" rx="12" fill="#fff" stroke="#8a8580" stroke-width="1.5"/><text x="302.5" y="34" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b20">Предложение камеры 4</text><text x="302.5" y="54" font-size="12.5" text-anchor="middle" fill="#1d1b20" opacity=".85">C1 уровень глаз ~ C4 снизу</text></g><g class="nd" data-n="cut" data-x="410" data-y="10" data-w="185"><rect x="410" y="10" width="185" height="58" rx="12" fill="#fff" stroke="#8a8580" stroke-width="1.5"/><text x="502.5" y="34" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b20">Предложение кадра 2</text><text x="502.5" y="54" font-size="12.5" text-anchor="middle" fill="#1d1b20" opacity=".85">A — в полный рост · B — от плеч вниз</text></g><g class="nd" data-n="face" data-x="610" data-y="10" data-w="190"><rect x="610" y="10" width="190" height="58" rx="12" fill="#fff" stroke="#8a8580" stroke-width="1.5"/><text x="705.0" y="34" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b20">Лица персонажей 4</text><text x="705.0" y="54" font-size="12.5" text-anchor="middle" fill="#1d1b20" opacity=".85">Хару · Сия · Моа · Учитель рисования</text></g><path class="ed" data-e="pose-prompt" d="M102 68 L300 116" fill="none" stroke="#8a8580" stroke-width="2" marker-end="url(#ahp)"/><path class="ed" data-e="cam-prompt" d="M302 68 L360 116" fill="none" stroke="#8a8580" stroke-width="2" marker-end="url(#ahp)"/><path class="ed" data-e="cut-prompt" d="M502 68 L450 116" fill="none" stroke="#8a8580" stroke-width="2" marker-end="url(#ahp)"/><path class="ed" data-e="face-prompt" d="M705 68 L510 116" fill="none" stroke="#8a8580" stroke-width="2" marker-end="url(#ahp)"/><g class="nd" data-n="prompt" data-x="255" data-y="120" data-w="300"><rect x="255" y="120" width="300" height="58" rx="12" fill="#fff" stroke="#1d1b20" stroke-width="1.5"/><text x="405.0" y="144" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b20">Сборка промпта</text><text x="405.0" y="164" font-size="12.5" text-anchor="middle" fill="#1d1b20" opacity=".85">Общее предложение + персонаж + поза + камера + кадр</text></g><path class="ed" data-e="prompt-qwen" d="M405 178 L405 216" fill="none" stroke="#2b6cb0" stroke-width="2" marker-end="url(#ahp)"/><g class="nd" data-n="qwen" data-x="225" data-y="220" data-w="360"><rect x="225" y="220" width="360" height="58" rx="12" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="1.5"/><text x="405.0" y="244" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">Локальный Qwen-Image-2.1</text><text x="405.0" y="264" font-size="12.5" text-anchor="middle" fill="#fff" opacity=".85">RTX 5060 Ti 16GB · 25 шагов · медиана 42,5 с на изображение</text></g><path class="ed" data-e="qwen-img" d="M330 278 L210 316" fill="none" stroke="#2b6cb0" stroke-width="2" marker-end="url(#ahp)"/><g class="nd" data-n="img" data-x="40" data-y="320" data-w="300"><rect x="40" y="320" width="300" height="58" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/><text x="190.0" y="344" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b20">192 изображения</text><text x="190.0" y="364" font-size="12.5" text-anchor="middle" fill="#1d1b20" opacity=".85">6 поз × 4 камеры × 2 кадра × 4 персонажа</text></g><path class="ed" data-e="img-check" d="M340 349 L466 349" fill="none" stroke="#e67700" stroke-width="2" marker-end="url(#ahp)"/><g class="nd" data-n="check" data-x="470" data-y="320" data-w="300"><rect x="470" y="320" width="300" height="58" rx="12" fill="#fff" stroke="#e67700" stroke-width="1.5"/><text x="620.0" y="344" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b20">Проверка скелета</text><text x="620.0" y="364" font-size="12.5" text-anchor="middle" fill="#1d1b20" opacity=".85">Прошло 159 · проверить человеком 27 · переделать 6</text></g><path class="ed" data-e="check-lib" d="M620 378 L520 416" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ahp)"/><g class="nd" data-n="lib" data-x="255" data-y="420" data-w="300"><rect x="255" y="420" width="300" height="58" rx="12" fill="#2f9e44" stroke="#2f9e44" stroke-width="1.5"/><text x="405.0" y="444" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">Библиотека поз</text><text x="405.0" y="464" font-size="12.5" text-anchor="middle" fill="#fff" opacity=".85">Выбрать и скопировать предложение</text></g><g id="avp" style="opacity:0"><circle cx="22" cy="22" r="23" fill="#fff" stroke="#1d1b20" stroke-width="1.5"/><image id="avpimg" href="refs/lab/doctor.webp" x="0" y="0" width="44" height="44" clip-path="url(#avcp)"/></g></svg><div class="tour"><div class="tbub"><img id="pface" src="refs/lab/doctor.webp" alt=""><div><b id="pwho" class="nm">Доктор</b><p id="ptxt">Нажмите «▶ Послушать», и персонажи лаборатории по очереди объяснят схему. Можно нажимать и на блоки.</p></div></div><div class="tctl"><button id="pprev">◀ Назад</button><button id="pplay" class="on">▶ Послушать</button><button id="pnext">Далее ▶</button><span id="pdots" class="tdots"></span></div></div></div><script>(function(){const T=[{"n": "pose", "e": [], "c": "doctor", "who": "Доктор", "t": "Я записала 6 поз по одному английскому предложению. Подлежащее — «she», поэтому любой из женских персонажей подходит."}, {"n": "cam", "e": [], "c": "fruitfly", "who": "Дрозофила", "t": "Камер четыре: уровень глаз · сверху · снизу вверх · снизу. Но C4 вышла не так низко, как просили — немного ниже C3."}, {"n": "cut", "e": [], "c": "jupanbot", "who": "АбаБот", "t": "Кадр A — полный рост, кадр B — «от плеч до обуви»! …так просили, но из 96 изображений у 2 лицо вышло за кадр, остальные — полный рост."}, {"n": "face", "e": [], "c": "haru", "who": "Ассистент Хару", "t": "Для каждого персонажа есть одно изображение лица и предложение с описанием причёски и одежды. Лицо следует картинке, поза и одежда — тексту."}, {"n": "prompt", "e": ["pose-prompt", "cam-prompt", "cut-prompt", "face-prompt"], "c": "doctor", "who": "Доктор", "t": "К общему предложению (стиль · фон · рамки контента) добавляются персонаж · поза · камера · кадр, и промпт готов. Итоговый текст — в пункте 3 ниже."}, {"n": "qwen", "e": ["prompt-qwen"], "c": "jupanbot", "who": "АбаБот", "t": "Картинки рисует Qwen-Image-2.1 на моём RTX 5060 Ti за 25 шагов. Одна в среднем 42,5 с, все 192 — примерно 136 минут!"}, {"n": "img", "e": ["qwen-img"], "c": "haru", "who": "Ассистент Хару", "t": "Получилось <b>192 изображения</b>: поза 6 × камера 4 × кадр 2 × персонаж 4, по одному на комбинацию. Кадр B в основном вышел в полный рост, поэтому его можно использовать как другой сид той же позы и камеры. У каждой картинки записан сид и время."}, {"n": "check", "e": ["img-check"], "c": "fruitfly", "who": "Дрозофила", "t": "Готовые изображения измеряю по 17 точкам суставов. Если пропорции детские — переделать, если пограничные — проверить человеком. Сильнее всего меток у C2 сверху (из-за перспективы голова кажется больше)."}, {"n": "lib", "e": ["check-lib"], "c": "haru", "who": "Ассистент Хару", "t": "В конце в библиотеке внизу выберите позу и камеру и скопируйте предложение. Метки проверки тоже показаны!"}];const S=document.getElementById("ovp");let i=-1,timer=null;
+const dots=document.getElementById("pdots");dots.innerHTML=T.map((_,k)=>`<i data-k="${k}"></i>`).join("");const btn=document.getElementById("pplay");
+function stop(l){if(timer){clearInterval(timer);timer=null}btn.textContent=l}
+function show(k){i=(k+T.length)%T.length;const st=T[i];S.classList.add("touring");
+ S.querySelectorAll(".nd").forEach(g=>g.classList.toggle("on",g.dataset.n===st.n));S.querySelectorAll(".ed").forEach(p=>p.classList.toggle("flow",st.e.includes(p.dataset.e)));
+ const av=document.getElementById("avp");document.getElementById("avpimg").setAttribute("href","refs/lab/"+st.c+".webp");
+ const g=S.querySelector(`.nd[data-n="${st.n}"]`);av.style.opacity=1;av.setAttribute("transform",`translate(${+g.dataset.x + +g.dataset.w-26},${+g.dataset.y-24})`);
+ document.getElementById("pface").src="refs/lab/"+st.c+".webp";document.getElementById("pwho").textContent=st.who;
+ const tx=document.getElementById("ptxt");tx.innerHTML=st.t;tx.classList.remove("fadein");void tx.offsetWidth;tx.classList.add("fadein");
+ dots.querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k===i))}
+function play(){if(timer){stop("▶ Продолжить");return}if(i<0||i===T.length-1)i=-1;show(i+1);btn.textContent="⏸ Пауза";timer=setInterval(()=>{if(i>=T.length-1){stop("▶ Послушать снова");return}show(i+1)},7000)}
+btn.onclick=play;document.getElementById("pnext").onclick=()=>{stop("▶ Продолжить");show(i+1)};document.getElementById("pprev").onclick=()=>{stop("▶ Продолжить");show(i<=0?0:i-1)};
+dots.onclick=e=>{const d=e.target.closest("i");if(d){stop("▶ Продолжить");show(+d.dataset.k)}};
+S.querySelectorAll(".nd").forEach(g=>{g.style.cursor="pointer";g.onclick=()=>{const k=T.findIndex(t=>t.n===g.dataset.n);if(k>=0){stop("▶ Продолжить");show(k)}}});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&i<0){play();io.disconnect()}})},{threshold:.5});io.observe(S)})();</script></section><section class="tp"><h2 class="sh"><span class="no">3</span>Как создаётся одно изображение позы</h2><p class="small mute">Выберите персонажа, позу, камеру и кадр и нажмите ▶ Запустить: сверху — что происходит внутри GPU, снизу — предложение → промпт → изображение → проверка скелета. Первый пример: Хару · прыжок · сверху.</p><div class="refmore"><b>Чтобы подробнее разобраться, как локально создаётся изображение</b><a href="https://adminmrobo.github.io/ai_series_03/">Как изображение рождается внутри GPU? (Генеративный ИИ, часть 03)</a> — шаги шума, VAE, видеопамять и др., с нуля<a href="https://adminmrobo.github.io/drawing_lab_local_qwen21/">Рисуем персонажей на своём компьютере (лаборатория рисования · локальная часть)</a> — установка, рисование в терминале, сравнение Qwen-Image-Edit-2511 и 2.1, ограничения локального запуска</div><iframe id="poseSim" src="process.html?embed=full#haru-P04-C2-A" title="Симулятор процесса создания позы" loading="lazy" style="width:100%;height:1300px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe><script>addEventListener("message",e=>{if(e.data&&e.data.poseSimHeight)document.getElementById("poseSim").style.height=(e.data.poseSimHeight+4)+"px"})</script></section><section class="tp"><h2 class="sh"><span class="no">4</span>Что вышло по этому процессу</h2><div class="exb"><div class="exh"><b>Одно предложение, меняем только камеру</b><span>Хару · P04 прыжок · кадр A</span></div><div class="exr4"><figure><img src="images/haru/thumb/P04_jump__C1_eye__A.webp" alt="haru-P04-C1-A" loading="lazy"><figcaption>C1 уровень глаз<br><span class="vb v-통과">Прошло</span></figcaption></figure><figure><img src="images/haru/thumb/P04_jump__C2_high__A.webp" alt="haru-P04-C2-A" loading="lazy"><figcaption>C2 сверху<br><span class="vb v-통과">Прошло</span></figcaption></figure><figure><img src="images/haru/thumb/P04_jump__C3_low__A.webp" alt="haru-P04-C3-A" loading="lazy"><figcaption>C3 снизу вверх<br><span class="vb v-통과">Прошло</span></figcaption></figure><figure><img src="images/haru/thumb/P04_jump__C4_vlow__A.webp" alt="haru-P04-C4-A" loading="lazy"><figcaption>C4 снизу<br><span class="vb v-통과">Прошло</span></figcaption></figure></div></div><div class="exb"><div class="exh"><b>Одно предложение, меняем только персонажа</b><span>P04 прыжок · C1 уровень глаз · кадр A</span></div><div class="exr4"><figure><img src="images/haru/thumb/P04_jump__C1_eye__A.webp" alt="haru-P04-C1-A" loading="lazy"><figcaption>Хару<br><span class="vb v-통과">Прошло</span></figcaption></figure><figure><img src="images/sia/thumb/P04_jump__C1_eye__A.webp" alt="sia-P04-C1-A" loading="lazy"><figcaption>Сия<br><span class="vb v-통과">Прошло</span></figcaption></figure><figure><img src="images/moa/thumb/P04_jump__C1_eye__A.webp" alt="moa-P04-C1-A" loading="lazy"><figcaption>Моа<br><span class="vb v-통과">Прошло</span></figcaption></figure><figure><img src="images/teacher/thumb/P04_jump__C1_eye__A.webp" alt="teacher-P04-C1-A" loading="lazy"><figcaption>Учитель рисования<br><span class="vb v-통과">Прошло</span></figcaption></figure></div></div></section><section class="tp"><h2 class="sh"><span class="no">5</span>Результаты анализа — что подтверждено</h2>
+<table class="rtp"><thead><tr><th>Камера (по 48 изображений)</th><th>Прошло</th><th>Переделать</th><th>Проверить человеком</th><th>Доля прошедших</th></tr></thead><tbody><tr><th>C1 уровень глаз</th><td>43</td><td>4</td><td>1</td><td>90%</td></tr><tr><th>C2 сверху</th><td>31</td><td>12</td><td>5</td><td>65%</td></tr><tr><th>C3 снизу вверх</th><td>46</td><td>2</td><td>0</td><td>96%</td></tr><tr><th>C4 снизу</th><td>39</td><td>9</td><td>0</td><td>81%</td></tr></tbody>
+<tfoot><tr><th>Всего 192</th><td>159</td><td>27</td><td>6</td><td>83%</td></tr></tfoot></table>
+<ul class="small">
+<li><b>Сверху (C2)</b> — больше всего меток (проверить человеком 12 · переделать 5). С высоты из-за перспективы голова крупнее, и детектор легко читает её как детскую.</li>
+<li><b>Из 6 переделок</b> 4 — поза у стены (P05), 4 — Учитель рисования. Такие комбинации лучше перегенерировать с другим сидом.</li>
+<li><b>Кадр B</b> — запрос «только ниже плеч», но у 2 из 96 лицо вышло за кадр. Если нужны изображения без лица, быстрее обрезать полноростовое.</li>
+<li><b>Камера C4</b> (резко снизу) вышла лишь немного ниже C3. Экстремальные ракурсы по одному тексту получаются плохо.</li>
+<li><b>Время:</b> медиана на изображение 42,5 с (минимум 30,4 · максимум 95,4), все 192 — 136 минут на локальном RTX 5060 Ti, без внешних сервисов.</li>
+</ul></section>
+<h2 class="sh libh"><span class="no">6</span>Библиотека поз — выбрать и скопировать</h2><!--/TOP-->
+
+<nav class="bar"><div class="in">
+  <div class="tabs" id="poseTabs"></div>
+  <span class="sep"></span>
+  <div class="tabs" id="charTabs"></div>
+  <div class="spacer"></div>
+  <div class="filters" id="cutf"></div>
+</div></nav>
+
+<main id="main"></main>
+
+<footer>Все изображения созданы локально на Qwen-Image 2.1 (без API и внешних сервисов). Исходные предложения поз, камер и кадров — <a href="data/pose_prompts.json">data/pose_prompts.json</a>, система ID — <a href="specs/POSES.md">specs/POSES.md</a>, список изображений — <a href="data/library.json">data/library.json</a>, скелеты — <a href="data/skeletons.json">data/skeletons.json</a>, таблица проверки — <a href="data/pose_check.csv">data/pose_check.csv</a>. Для выражений см. <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">библиотеку выражений</a>.</footer>
+
+<dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Закрыть">×</button><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+const CHARS = {
+  haru:{name:'Хару',alias:'Haru · ассистент',desc:'Середина 20-х. Длинные розовые волосы с двумя пучками на макушке, белый лабораторный халат поверх лавандового худи, джинсы с подвёрнутыми штанинами.'},
+  sia:{name:'Сия',alias:'Sia · No.005 · стажёр-горничная',desc:'Середина 20-х. Прямые чёрные волосы, чёрное платье горничной с длинным белым фартуком.'},
+  moa:{name:'Моа',alias:'Moa · No.006 · стажёр-горничная',desc:'Середина 20-х. Длинные светло-каштановые волосы и белый ободок с рюшами, кардиган цвета кэмел с длинным белым фартуком.'},
+  teacher:{name:'Учитель рисования',alias:'Drawing Teacher · учитель и модель',desc:'Конец 30-х. Чёрное каре с тёмно-синим отливом, жёлтый карандаш, серая рубашка с закатанными рукавами и тёмные зауженные брюки.'}
+};
+const EDGES = [[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[0,1],[0,2],[1,3],[2,4]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = { get(k,d){ try{ return localStorage.getItem(k) ?? d }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
+const chkClass = v => v==='Проверить человеком' ? 'redo' : v==='Переделать' ? 'look' : 'ok';
+
+let ITEMS = [], PP = null, SKEL = null, showSkel = true;
+let P = {}, C = {}, F = {};
+let view = 'pose';            // 'pose' 또는 식구 키
+let pose = 'stand', cam = 'eye', cut = 'A';
+let withFrame = true, withCommon = false;
+let list = [], idx = 0;
+
+function copyBtn(btn, text){
+  const done = () => { const t = btn.textContent; btn.textContent = 'Скопировано'; setTimeout(() => btn.textContent = t, 1200); };
+  try{ navigator.clipboard.writeText(text).then(done, () => fallback()); }catch(e){ fallback(); }
+  function fallback(){ const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} ta.remove(); }
+}
+
+function readHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(!h) return;
+  const [a,b] = h.split('/');
+  const pk = Object.keys(P).find(k => k===a || P[k].id===a);
+  if(pk){ view='pose'; pose=pk; const ck = Object.keys(C).find(k => k===b || C[k].id===b); if(ck) cam=ck; }
+  else if(CHARS[a]) view=a;
+}
+function writeHash(){
+  const h = view==='pose' ? `${P[pose].id}/${C[cam].id}` : view;
+  history.replaceState(null,'','#'+h);
+}
+
+async function boot(){
+  const [lib, pp] = await Promise.all([fetch('data/library.json').then(r=>r.json()), fetch('data/pose_prompts.json').then(r=>r.json())]);
+  ITEMS = lib.items; PP = pp;
+  pp.poses.forEach(x => P[x.key]=x); pp.cameras.forEach(x => C[x.key]=x); pp.frames.forEach(x => F[x.cut]=x);
+  try{ const r = await fetch('data/skeletons.json'); if(r.ok){ const j = await r.json(); SKEL = {}; (j.images||[]).forEach(im => SKEL[im.name.replace(/\.[^.]+$/,'')] = im); } }catch(e){}
+  view = store.get('pp_view','pose'); if(view!=='pose' && !CHARS[view]) view='pose';
+  pose = store.get('pp_pose','stand'); if(!P[pose]) pose='stand';
+  cam = store.get('pp_cam','eye'); if(!C[cam]) cam='eye';
+  cut = store.get('pp_cut','A'); if(!['A','B'].includes(cut)) cut='A';
+  readHash();
+  const cnt = v => ITEMS.filter(i => i.check===v).length;
+  $('#stats').innerHTML = `<div><b>6</b> предложений поз</div><div><b>4</b> предложения камер</div><div><b>2</b> предложения кадра</div><div><b>${ITEMS.length}</b> образцов (4 персонажа)</div><div><b>${cnt('통과')} · ${cnt('사람 확인')} · ${cnt('다시 뽑기')}</b> прошло · проверить человеком · переделать</div>`;
+  window.addEventListener('hashchange', () => { readHash(); render(); });
+  render();
+}
+
+function composed(){
+  const lines = [P[pose].prompt, C[cam].prompt];
+  if(withFrame) lines.push(F[cut].prompt);
+  if(withCommon) lines.push(...PP.common);
+  return lines.join('\n');
+}
+
+function drawNav(){
+  $('#poseTabs').innerHTML = Object.values(P).map(p =>
+    `<button class="tab ${view==='pose'&&p.key===pose?'on':''}" data-p="${p.key}"><span class="pid">${p.id}</span>${esc(p.ko)}</button>`).join('');
+  $('#poseTabs').querySelectorAll('button').forEach(b => b.onclick = () => { view='pose'; pose=b.dataset.p; save(); render(); });
+  $('#charTabs').innerHTML = Object.entries(CHARS).map(([k,c]) =>
+    `<button class="tab ${view===k?'on':''}" data-c="${k}"><img src="refs/${k}_avatar.webp" alt="">${esc(c.name)}</button>`).join('');
+  $('#charTabs').querySelectorAll('button').forEach(b => b.onclick = () => { view=b.dataset.c; save(); render(); });
+  $('#cutf').innerHTML = ['A','B'].map(k => `<button class="${k===cut?'on':''}" data-k="${k}">Кадр ${k} · ${esc(F[k].ko)}</button>`).join('');
+  $('#cutf').querySelectorAll('button').forEach(b => b.onclick = () => { cut=b.dataset.k; save(); render(); });
+}
+function save(){ store.set('pp_view',view); store.set('pp_pose',pose); store.set('pp_cam',cam); store.set('pp_cut',cut); writeHash(); }
+
+function card(d, label){
+  const i = list.indexOf(d);
+  const marks = (d.check && d.check!=='Прошло' ? `<span class="badge ${chkClass(d.check)}">${esc(d.check)}</span>` : '') + (d.frame_actual==='crop' ? '<span class="badge cut">Лицо обрезано</span>' : '');
+  return `<button class="card" data-i="${i}"><span class="qtag">local Qwen 2.1</span>${marks?`<span class="marks">${marks}</span>`:''}<img loading="lazy" src="${d.thumb}" alt="${esc(CHARS[d.char].name+' · '+P[d.pose].ko+' · '+C[d.camera].ko)}">
+    <div class="cap"><span class="ko">${esc(label)}</span><span class="id">${d.pose_id}-${d.camera_id}-${d.cut}</span></div></button>`;
+}
+
+function renderPose(){
+  const p = P[pose];
+  let html = `<section class="pp">
+    <div class="ppbox">
+      <h2><span class="pid">${p.id}</span>${esc(p.ko)}</h2>
+      <div class="ko">${esc(p.ko_desc)}</div>
+      <div class="line"><span class="k">Поза</span><code>${esc(p.prompt)}</code><button class="copy" data-t="pose">Копировать</button></div>
+      ${Object.values(C).map(c => `<div class="line ${c.key===cam?'sel':''}"><span class="k pick" data-c="${c.key}">${c.id} ${esc(c.ko)}</span><code class="pick" data-c="${c.key}">${esc(c.prompt)}</code><button class="copy" data-t="cam:${c.key}">복사</button></div>`).join('')}
+      <div class="line"><span class="k">Кадр ${cut}</span><code>${esc(F[cut].prompt)}</code><button class="copy" data-t="frame">Копировать</button></div>
+      <div class="hint">Нажмите строку камеры или левый столбец таблицы ниже — камера переключится. Кадр меняется кнопками сверху.</div>
+    </div>
+    <div class="ppbox">
+      <div class="lbl"><span>Готовый промпт позы — ${p.id} · ${C[cam].id} ${esc(C[cam].ko)} · кадр ${cut}</span><button class="copy big" data-t="all">Копировать всё</button></div>
+      <pre class="out" id="outPre">${esc(composed())}</pre>
+      <div class="opts">
+        <label><input type="checkbox" id="oFrame" ${withFrame?'checked':''}> Добавить предложение кадра</label>
+        <label><input type="checkbox" id="oCommon" ${withCommon?'checked':''}> Добавить общее предложение (фон · стиль · рамки)</label>
+      </div>
+      <div class="hint">Предложение позы написано с «she», поэтому подходит любому женскому персонажу. Описание персонажа — в полном промпте в окне, открывающемся по клику на изображение.</div>
+    </div>
+  </section>`;
+  list = ITEMS.filter(d => d.pose===pose && d.cut===cut);
+  html += '<div id="dashSlot"></div>';
+  html += `<h3><span>${p.id}</span><span class="k">${esc(p.ko)} — образцы 4 камер × 4 персонажа</span></h3><div class="mx"><div></div>`
+    + Object.entries(CHARS).map(([k,c]) => `<div class="ch"><img src="refs/${k}_avatar.webp" alt="">${esc(c.name)}</div>`).join('');
+  Object.values(C).forEach(c => {
+    html += `<div class="rl ${c.key===cam?'sel':''}" data-c="${c.key}"><span class="cid">${c.id}</span>${esc(c.ko)}</div>`;
+    Object.keys(CHARS).forEach(k => { const d = list.find(x => x.char===k && x.camera===c.key); html += d ? card(d, CHARS[k].name) : '<div></div>'; });
+  });
+  html += '</div>';
+  $('#main').innerHTML = html;
+  $('#main').querySelectorAll('[data-c]').forEach(el => el.onclick = () => { cam = el.dataset.c; save(); render(); });
+  $('#main').querySelectorAll('.copy').forEach(b => b.onclick = () => {
+    const t = b.dataset.t;
+    const text = t==='pose' ? p.prompt : t==='frame' ? F[cut].prompt : t==='all' ? composed() : C[t.split(':')[1]].prompt;
+    copyBtn(b, text);
+  });
+  $('#oFrame').onchange = e => { withFrame = e.target.checked; $('#outPre').textContent = composed(); };
+  $('#oCommon').onchange = e => { withCommon = e.target.checked; $('#outPre').textContent = composed(); };
+}
+
+function renderChar(){
+  const c = CHARS[view];
+  const ch = PP.characters.find(x => x.key===view);
+  list = ITEMS.filter(d => d.char===view && d.cut===cut);
+  let html = `<section class="charhead"><img src="refs/${view}_avatar.webp" alt="${esc(c.name)}">
+    <div><h2>${esc(c.name)}</h2><div class="alias">${esc(c.alias)}</div><p>${esc(c.desc)}</p>${ch?`<p><code>${esc(ch.prompt)}</code></p>`:''}</div></section>`;
+  Object.values(P).forEach(p => {
+    const g = list.filter(d => d.pose===p.key); if(!g.length) return;
+    html += `<h3><span>${p.id}</span><span class="k">${esc(p.ko)}</span><span>${esc(p.prompt)}</span></h3><div class="grid">${g.map(d => card(d, C[d.camera].id+' '+C[d.camera].ko)).join('')}</div>`;
+  });
+  $('#main').innerHTML = html;
+}
+
+/* ───── 카메라·모델 위치 대시보드 ───── */
+const DASH_POSES = {
+  stand:{head:[0,1.58],sh:[0,1.38],elN:[-.02,1.1],wrN:[-.02,.84],elF:[.02,1.1],wrF:[.02,.84],hip:[0,.9],knN:[-.01,.49],anN:[0,.07],toN:[-.14,.02],knF:[.01,.49],anF:[.02,.07],toF:[-.12,.02],wall:0,stool:0,
+    where:'Стоит в центре коридора на полу'},
+  walk:{head:[-.03,1.57],sh:[-.02,1.37],elN:[.12,1.12],wrN:[.2,.9],elF:[-.14,1.13],wrF:[-.24,.92],hip:[0,.9],knN:[-.16,.52],anN:[-.3,.1],toN:[-.44,.06],knF:[.08,.5],anF:[.24,.14],toF:[.14,.02],wall:0,stool:0,
+    where:'Идёт к камере'},
+  sit:{head:[.04,1.12],sh:[.04,.93],elN:[-.12,.7],wrN:[-.32,.55],elF:[-.1,.7],wrF:[-.3,.55],hip:[.06,.5],knN:[-.36,.52],anN:[-.38,.07],toN:[-.52,.02],knF:[-.34,.52],anF:[-.36,.07],toF:[-.5,.02],wall:0,stool:1,
+    where:'Сидит на табурете (высота около 0,48 м)'},
+  jump:{head:[0,1.9],sh:[0,1.7],elN:[-.06,1.98],wrN:[-.1,2.22],elF:[.06,1.98],wrF:[.1,2.22],hip:[0,1.22],knN:[-.14,.86],anN:[.08,.6],toN:[-.04,.52],knF:[-.1,.88],anF:[.12,.62],toF:[0,.54],wall:0,stool:0,
+    where:'Парит примерно в 0,4 м над полом'},
+  lean:{head:[.08,1.56],sh:[.1,1.36],elN:[-.12,1.16],wrN:[.04,1.2],elF:[-.1,1.2],wrF:[.06,1.16],hip:[.02,.88],knN:[-.12,.48],anN:[-.26,.07],toN:[-.4,.02],knF:[-.1,.48],anF:[-.22,.07],toF:[-.36,.02],wall:1,stool:0,
+    where:'Стоит, прислонившись спиной к стене'},
+  squat:{head:[-.12,1.0],sh:[-.06,.82],elN:[-.3,.62],wrN:[-.36,.45],elF:[-.28,.62],wrF:[-.34,.45],hip:[.12,.36],knN:[-.26,.52],anN:[-.08,.1],toN:[-.24,.02],knF:[-.22,.54],anF:[-.04,.1],toF:[-.2,.02],wall:0,stool:0,
+    where:'Низко присел на корточки перед ногами'}
+};
+const DASH_CAMS = {
+  eye:{x:-2.5,y:1.5,tx:0,ty:1.5,ghost:0},
+  high:{x:-1.7,y:3.3,tx:0,ty:.8,ghost:0},
+  low:{x:-2.3,y:.35,tx:0,ty:1.0,ghost:0},
+  vlow:{x:-1.0,y:.06,tx:0,ty:1.1,ghost:1}
+};
+const GHOST = {x:-2.0,y:.16,tx:0,ty:1.0};
+const JN = ['head','sh','elN','wrN','elF','wrF','hip','knN','anN','toN','knF','anF','toF'];
+const SX = x => (x+3.15)*115, SY = y => 420-y*115;
+let dashEl = null, dashState = null, dashAnim = 0, dashChar = 'haru', dashTimer = 0;
+
+function dashTarget(){
+  const p = DASH_POSES[pose], c = DASH_CAMS[cam], s = {wall:p.wall, stool:p.stool, ghost:c.ghost, cx:c.x, cy:c.y, tx:c.tx, ty:c.ty};
+  JN.forEach(j => { s[j+'x'] = p[j][0]; s[j+'y'] = p[j][1]; });
+  return s;
+}
+function dashBuild(){
+  dashEl = document.createElement('section');
+  dashEl.className = 'dash';
+  dashEl.innerHTML = `
+  <div class="dhead"><h3 style="margin:0;flex:1"><span>DASH</span><span class="k">Положение камеры · положение модели</span></h3>
+    <button class="copy" id="dPlay">▶ Прокрутить камеру C1→C4</button></div>
+  <div class="dgrid">
+    <div class="dbox stagebox">
+      <div class="lbl"><span>Вид сбоку (схема · не реальные размеры)</span><span id="dWhere"></span></div>
+      <svg viewBox="0 0 500 440" class="stage2" id="dSvg">
+        <defs><clipPath id="dClip"><rect x="0" y="0" width="500" height="440"/></clipPath>
+          <linearGradient id="dFr" x1="0" x2="1"><stop offset="0" stop-color="#f1b646" stop-opacity=".45"/><stop offset="1" stop-color="#f1b646" stop-opacity=".05"/></linearGradient></defs>
+        <g id="dGridG"></g>
+        <rect id="dWall" x="${SX(.2)}" y="${SY(2.6)}" width="16" height="${2.6*115}" fill="#e7e3dc" stroke="#cfc9bf"/>
+        <g id="dStool"><rect x="${SX(-.12)}" y="${SY(.48)}" width="${.3*115}" height="8" rx="3" fill="#b9a88f"/><line x1="${SX(-.08)}" y1="${SY(.45)}" x2="${SX(-.1)}" y2="${SY(0)}" stroke="#b9a88f" stroke-width="4"/><line x1="${SX(.14)}" y1="${SY(.45)}" x2="${SX(.16)}" y2="${SY(0)}" stroke="#b9a88f" stroke-width="4"/></g>
+        <line x1="0" y1="${SY(0)}" x2="500" y2="${SY(0)}" stroke="#8a847a" stroke-width="2"/>
+        <g clip-path="url(#dClip)">
+          <polygon id="dGhostFr" fill="none" stroke="#7a7480" stroke-dasharray="5 5" stroke-width="1.2"/>
+          <polygon id="dFrus" fill="url(#dFr)" stroke="#e0a23a" stroke-width="1"/>
+          <line id="dAxis" stroke="#d64545" stroke-width="1.5" stroke-dasharray="6 4"/>
+        </g>
+        <g id="dFig" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+        <g id="dGhostCam" opacity="0"><g id="dGhostCamR"><rect x="-17" y="-10" width="26" height="20" rx="4" fill="none" stroke="#7a7480" stroke-dasharray="3 3"/><rect x="9" y="-6" width="9" height="12" rx="2" fill="none" stroke="#7a7480" stroke-dasharray="3 3"/></g>
+          <text id="dGhostTx" x="10" y="-16" text-anchor="middle" font-size="11" fill="#7a7480">Ближе к реальной картинке</text></g>
+        <g id="dCam"><g id="dCamR"><rect x="-17" y="-10" width="26" height="20" rx="4" fill="#1d1b20"/><rect x="9" y="-6" width="9" height="12" rx="2" fill="#1d1b20"/><circle cx="-4" cy="0" r="5" fill="#f1b646"/></g>
+          <text id="dCamTx" y="-18" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1b20"></text></g>
+        <g id="dHeight"><line id="dHl" stroke="#205c8a" stroke-width="1.2" stroke-dasharray="3 3"/><text id="dHt" font-size="11" fill="#205c8a"></text></g>
+        <text x="${SX(0)}" y="${SY(0)+16}" text-anchor="middle" font-size="11" fill="#77727b">Позиция модели</text>
+      </svg>
+      <div class="topv"><div class="lbl" style="margin:0 0 4px"><span>Вид сверху</span><span>всегда анфас</span></div>
+        <svg viewBox="0 0 220 70" id="dTop"><line x1="0" y1="35" x2="220" y2="35" stroke="#eee"/><polygon id="dTopFr" fill="#f1b646" fill-opacity=".25"/>
+          <circle cx="190" cy="35" r="9" fill="#ff3d7f"/><text x="190" y="62" text-anchor="middle" font-size="10" fill="#77727b">Модель</text>
+          <circle id="dTopCam" cy="35" r="6" fill="#1d1b20"/><text id="dTopTx" y="62" text-anchor="middle" font-size="10" fill="#77727b"></text></svg></div>
+    </div>
+    <div class="dbox">
+      <div class="lbl"><span>Приборная панель</span></div>
+      <div class="gauges">
+        <div class="g"><div class="gk">Высота камеры</div><div class="gv" id="gH"></div></div>
+        <div class="g"><div class="gk">Расстояние до модели</div><div class="gv" id="gD"></div></div>
+      </div>
+      <svg viewBox="0 0 200 120" class="dial">
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#e2ded8" stroke-width="12"/>
+        <path d="M20 100 A80 80 0 0 1 100 20" fill="none" stroke="#dcecf8" stroke-width="12"/>
+        <path d="M100 20 A80 80 0 0 1 180 100" fill="none" stroke="#fbe7b5" stroke-width="12"/>
+        <text x="16" y="116" font-size="10" fill="#77727b">вниз 90°</text><text x="184" y="116" font-size="10" text-anchor="end" fill="#77727b">вверх 90°</text><text x="100" y="12" font-size="10" text-anchor="middle" fill="#77727b">горизонт</text>
+        <line id="dNeedle" x1="100" y1="100" x2="100" y2="30" stroke="#d64545" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#1d1b20"/>
+      </svg>
+      <div class="gv" style="text-align:center" id="gA"></div>
+      <div class="lbl" style="margin-top:10px"><span>Текущее предложение камеры</span><button class="copy" id="dCopy">Копировать</button></div>
+      <code class="dcode" id="dSentence"></code>
+      <div class="hint" id="dNote"></div>
+    </div>
+    <div class="dbox">
+      <div class="lbl"><span>Что вышло с этой камерой</span><span id="dId"></span></div>
+      <div class="dchars" id="dChars"></div>
+      <div class="stage dview"><img id="dImg" alt=""><svg id="dSk" preserveAspectRatio="none"></svg><span class="qtag">local Qwen-Image 2.1</span></div>
+    </div>
+  </div>`;
+  // 바닥 눈금
+  let g = '';
+  for(let m=-3; m<=1; m++) g += `<line x1="${SX(m)}" y1="${SY(0)}" x2="${SX(m)}" y2="${SY(0)+6}" stroke="#8a847a"/><text x="${SX(m)}" y="${SY(0)+30}" font-size="10" text-anchor="middle" fill="#b0aab3">${m===0?'':Math.abs(m)+' m'}</text>`;
+  for(let h=1; h<=3; h++) g += `<line x1="0" y1="${SY(h)}" x2="500" y2="${SY(h)}" stroke="#f0ede8"/><text x="4" y="${SY(h)-3}" font-size="10" fill="#c3bdc6">${h} m</text>`;
+  dashEl.querySelector('#dGridG').innerHTML = g;
+  dashEl.querySelector('#dPlay').onclick = dashPlay;
+  dashEl.querySelector('#dCopy').onclick = e => copyBtn(e.target, C[cam].prompt);
+  dashState = dashTarget();
+}
+function dashPlay(){
+  const b = dashEl.querySelector('#dPlay');
+  if(dashTimer){ clearInterval(dashTimer); dashTimer = 0; b.textContent = '▶ Прокрутить камеру C1→C4'; return; }
+  const order = ['eye','high','low','vlow'];
+  b.textContent = '■ Остановить';
+  const step = () => { cam = order[(order.indexOf(cam)+1) % 4]; save(); render(); };
+  step(); dashTimer = setInterval(step, 2200);
+}
+function dashDraw(s){
+  const $d = q => dashEl.querySelector(q);
+  // 인물
+  const P2 = j => `${SX(s[j+'x'])},${SY(s[j+'y'])}`;
+  const neck = [s.shx + (s.headx-s.shx)*.35, s.shy + (s.heady-s.shy)*.35];
+  const far = '#d9a3b8', near = '#ff3d7f', w = 7;
+  $d('#dFig').innerHTML =
+    `<polyline points="${P2('sh')} ${P2('elF')} ${P2('wrF')}" stroke="${far}" stroke-width="${w}"/>` +
+    `<polyline points="${P2('hip')} ${P2('knF')} ${P2('anF')} ${P2('toF')}" stroke="${far}" stroke-width="${w}"/>` +
+    `<polyline points="${SX(neck[0])},${SY(neck[1])} ${P2('sh')} ${P2('hip')}" stroke="${near}" stroke-width="${w+3}"/>` +
+    `<polyline points="${P2('hip')} ${P2('knN')} ${P2('anN')} ${P2('toN')}" stroke="${near}" stroke-width="${w}"/>` +
+    `<polyline points="${P2('sh')} ${P2('elN')} ${P2('wrN')}" stroke="${near}" stroke-width="${w}"/>` +
+    `<circle cx="${SX(s.headx)}" cy="${SY(s.heady)}" r="${.12*115}" fill="#fff" stroke="${near}" stroke-width="4"/>` +
+    `<circle cx="${SX(s.headx)-8}" cy="${SY(s.heady)-2}" r="2.5" fill="${near}" stroke="none"/>`;
+  $d('#dWall').setAttribute('opacity', s.wall);
+  $d('#dStool').setAttribute('opacity', s.stool);
+  // 카메라
+  const ang = Math.atan2(s.ty - s.cy, s.tx - s.cx);
+  const fov = 22 * Math.PI/180, L = 6;
+  const fr = (x,y,a) => [[x,y],[x+L*Math.cos(a+fov),y+L*Math.sin(a+fov)],[x+L*Math.cos(a-fov),y+L*Math.sin(a-fov)]].map(([a1,b1]) => `${SX(a1)},${SY(b1)}`).join(' ');
+  $d('#dFrus').setAttribute('points', fr(s.cx,s.cy,ang));
+  $d('#dAxis').setAttribute('x1', SX(s.cx)); $d('#dAxis').setAttribute('y1', SY(s.cy));
+  $d('#dAxis').setAttribute('x2', SX(s.cx + L*Math.cos(ang))); $d('#dAxis').setAttribute('y2', SY(s.cy + L*Math.sin(ang)));
+  $d('#dCam').setAttribute('transform', `translate(${SX(s.cx)},${SY(s.cy)})`);
+  $d('#dCamR').setAttribute('transform', `rotate(${-ang*180/Math.PI})`);
+  $d('#dCamTx').textContent = C[cam].id;
+  const ga = Math.atan2(GHOST.ty-GHOST.y, GHOST.tx-GHOST.x);
+  $d('#dGhostCam').setAttribute('opacity', s.ghost);
+  $d('#dGhostFr').setAttribute('opacity', s.ghost);
+  $d('#dGhostFr').setAttribute('points', fr(GHOST.x,GHOST.y,ga));
+  $d('#dGhostCam').setAttribute('transform', `translate(${SX(GHOST.x)},${SY(GHOST.y)})`);
+  $d('#dGhostCamR').setAttribute('transform', `rotate(${-ga*180/Math.PI})`);
+  // 높이 표시
+  $d('#dHl').setAttribute('x1', SX(s.cx)+22); $d('#dHl').setAttribute('x2', SX(s.cx)+22);
+  $d('#dHl').setAttribute('y1', SY(s.cy)); $d('#dHl').setAttribute('y2', SY(0));
+  $d('#dHt').setAttribute('x', SX(s.cx)+26); $d('#dHt').setAttribute('y', (SY(s.cy)+SY(0))/2);
+  $d('#dHt').textContent = s.cy.toFixed(1)+' m';
+  // 위에서 본 모습
+  const tx = 190 - (-s.cx)*55;
+  $d('#dTopCam').setAttribute('cx', tx); $d('#dTopTx').setAttribute('x', tx); $d('#dTopTx').textContent = C[cam].id;
+  $d('#dTopFr').setAttribute('points', `${tx},35 220,${35-(220-tx)*.4} 220,${35+(220-tx)*.4}`);
+  // 계기판
+  const deg = ang*180/Math.PI;
+  dashEl.querySelector('#gH').textContent = `около ${s.cy.toFixed(1)} м`;
+  dashEl.querySelector('#gD').textContent = `около ${Math.abs(s.cx).toFixed(1)} м`;
+  dashEl.querySelector('#gA').textContent = Math.abs(deg) < 2 ? 'горизонт (0°)' : deg < 0 ? `вниз на ${Math.round(-deg)}°` : `вверх на ${Math.round(deg)}°`;
+  const nd = (deg) * Math.PI/180;
+  $d('#dNeedle').setAttribute('x2', 100 + 70*Math.sin(nd)); $d('#dNeedle').setAttribute('y2', 100 - 70*Math.cos(nd));
+}
+function dashUpdate(){
+  if(!dashEl) dashBuild();
+  const slot = document.getElementById('dashSlot');
+  if(slot) slot.replaceWith(dashEl);
+  const p = DASH_POSES[pose];
+  dashEl.querySelector('#dWhere').textContent = `${P[pose].id} ${P[pose].ko} — ${p.where}`;
+  dashEl.querySelector('#dSentence').textContent = C[cam].prompt;
+  dashEl.querySelector('#dNote').textContent = cam==='vlow' ? 'Запрос был «пол прямо перед ступнями», но реальное изображение вышло как с пунктирной камеры — немного ниже C3.' : C[cam].ko_desc;
+  // 실제 그림
+  dashEl.querySelector('#dChars').innerHTML = Object.entries(CHARS).map(([k,c]) => `<button class="tab ${k===dashChar?'on':''}" data-dc="${k}"><img src="refs/${k}_avatar.webp" alt="">${esc(c.name)}</button>`).join('');
+  dashEl.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => { dashChar = b.dataset.dc; dashUpdate(); });
+  const d = ITEMS.find(x => x.char===dashChar && x.pose===pose && x.camera===cam && x.cut===cut);
+  if(d){
+    dashEl.querySelector('#dImg').src = d.thumb;
+    dashEl.querySelector('#dId').textContent = d.id;
+    const sk = dashEl.querySelector('#dSk'); sk.setAttribute('viewBox', `0 0 ${d.w} ${d.h}`);
+    sk.innerHTML = skelSvg(d).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+    dashEl.querySelector('.dview').onclick = () => { const i = list.indexOf(d); if(i>=0) openDlg(i); };
+  }
+  // 애니메이션
+  const from = Object.assign({}, dashState), to = dashTarget();
+  cancelAnimationFrame(dashAnim);
+  const t0 = performance.now(), dur = 700;
+  const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const tick = now => {
+    const t = Math.min(1, (now-t0)/dur), e = ease(t);
+    const s = {}; for(const k in to) s[k] = from[k] + (to[k]-from[k])*e;
+    dashState = s; dashDraw(s);
+    if(t < 1) dashAnim = requestAnimationFrame(tick);
+  };
+  dashAnim = requestAnimationFrame(tick);
+}
+
+function render(){
+  drawNav();
+  if(view==='pose'){ renderPose(); dashUpdate(); } else { renderChar(); if(dashTimer){ clearInterval(dashTimer); dashTimer=0; dashEl.querySelector('#dPlay').textContent='▶ Прокрутить камеру C1→C4'; } }
+  $('#main').querySelectorAll('.card').forEach(b => b.onclick = e => { e.stopPropagation(); openDlg(+b.dataset.i); });
+}
+
+function skelSvg(d){
+  const s = SKEL && SKEL[d.src_key]; if(!s || !s.people) return '';
+  const sx = d.w / s.w, sy = d.h / s.h; let g = '';
+  s.people.forEach(p => {
+    const k = p.kp.map(([x,y,c]) => [x*sx, y*sy, c]);
+    EDGES.forEach(([a,b]) => { if(k[a][2]>.3 && k[b][2]>.3) g += `<line x1="${k[a][0]}" y1="${k[a][1]}" x2="${k[b][0]}" y2="${k[b][1]}" stroke="#ff3d7f" stroke-width="${d.w/160}" stroke-linecap="round"/>`; });
+    k.forEach(([x,y,c]) => { if(c>.3) g += `<circle cx="${x}" cy="${y}" r="${d.w/110}" fill="#00c2ff" stroke="#fff" stroke-width="${d.w/400}"/>`; });
+  });
+  return `<svg viewBox="0 0 ${d.w} ${d.h}" preserveAspectRatio="none">${g}</svg>`;
+}
+
+function poseLines(d){ return [P[d.pose].prompt, C[d.camera].prompt, F[d.cut].prompt].join('\n'); }
+
+function openDlg(i){
+  idx = (i + list.length) % list.length;
+  const d = list[idx], c = CHARS[d.char], p = P[d.pose], m = C[d.camera];
+  const hasSkel = !!(SKEL && SKEL[d.src_key]);
+  $('#dlgBody').innerHTML = `
+    <div class="pic"><div class="stage"><img src="${d.image}" alt="${esc(c.name+' · '+p.ko)}">${showSkel && hasSkel ? skelSvg(d) : ''}<span class="qtag">local Qwen-Image 2.1</span></div></div>
+    <div class="info">
+      <h4>${p.id} ${esc(p.ko)} <span style="color:var(--mute);font-weight:400;font-size:16px">· ${m.id} ${esc(m.ko)} · кадр ${d.cut}</span></h4>
+      <div class="meta">${esc(c.name)} · ${d.id}</div>
+      <div class="lbl"><span>Промпт позы</span><button class="copy big" id="cpPose">Копировать</button></div>
+      <pre class="out">${esc(poseLines(d))}</pre>
+      <dl>
+        <dt>Вердикт</dt><dd>${d.check ? `<span class="badge ${chkClass(d.check)}" style="margin-right:6px">${esc(d.check)}</span>${esc(d.check_note||'')}` : '-'}</dd>
+        <dt>Результат кадра</dt><dd>${d.frame_actual==='crop' ? '얼굴이 화면 밖 (요청대로)' : '전신'}</dd>
+        <dt>Скелет</dt><dd><button class="copy tog" id="skel" ${hasSkel?'':'disabled'}>${hasSkel ? (showSkel?'뼈대 끄기':'뼈대 켜기') : '데이터 없음'}</button></dd>
+        <dt>Способ создания</dt><dd>Локальный Qwen-Image 2.1 (${esc(d.engine||'')}) · сид ${d.seed ?? '-'} · ${d.seconds ?? '-'} с · <code>${esc(d.src_key)}</code></dd>
+        <dt>Изображение</dt><dd><a href="${d.image}">${d.image}</a></dd>
+      </dl>
+      <details><summary>Полный исходный промпт (описание персонажа и общие фразы)</summary>
+        <div class="lbl" style="margin-top:8px"><span></span><button class="copy" id="cpFull">Копировать всё</button></div>
+        <pre class="out">${esc(d.prompt)}</pre></details>
+      <div class="nav2"><button id="prev">← Назад</button><button id="next">Вперёд →</button></div>
+    </div>`;
+  $('#cpPose').onclick = e => copyBtn(e.target, poseLines(d));
+  $('#cpFull').onclick = e => copyBtn(e.target, d.prompt);
+  if(hasSkel) $('#skel').onclick = () => { showSkel = !showSkel; openDlg(idx); };
+  $('#prev').onclick = () => openDlg(idx-1);
+  $('#next').onclick = () => openDlg(idx+1);
+  if(!dlg.open) dlg.showModal();
+}
+const dlg = $('#dlg');
+document.addEventListener('keydown', e => {
+  if(!dlg.open) return;
+  if(e.key==='ArrowRight') openDlg(idx+1);
+  if(e.key==='ArrowLeft') openDlg(idx-1);
+});
+dlg.addEventListener('click', e => { if(e.target===dlg) dlg.close(); });
+boot();
+</script>
+</body>
+</html>

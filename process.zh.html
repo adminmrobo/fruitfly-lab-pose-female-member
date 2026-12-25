@@ -121,7 +121,7 @@ body.efull .intro,body.efull footer{display:none}body.efull .wrap{padding-top:4p
 <div class="gauge"><span>步数 <b id="gStep">–</b></span><span>请求尺寸 <b>1024×1536</b></span><span>保存尺寸 <b id="gSize">–</b></span><span>实际生成时间 <b id="gSec">–</b></span><span>种子 <b id="gSeed">–</b></span></div></div>
 <h2 class="part">第二部分 · 哪些句子以什么顺序进入<small>四句话 → 提示词 → 图片 → 骨架检查</small></h2>
 <div class="line" id="line"></div>
-<h2 class="part" id="p3h">第3部分 · 模型内部的计算<small>按同一时钟运行 · 点击方框可在下方查看解说</small></h2>
+<h2 class="part" id="p3h">第三部分 · 模型内部的计算<small>按同一时钟运行 · 点击方框可在下方查看解说</small></h2>
 <div class="fac" id="opL"><h3>Qwen-Image-2.1 — 按公开的结构展示</h3><div class="who">负责画图的主体是扩散 Transformer（DiT，70 亿个数值 · 32 层）。VAE 在它的前后工作，负责图像与数字之间的转换。</div><div class="ops">
 <div class="op" id="oA" data-e="o_a"><h4>1 · 把图像和文字转为数字</h4><p>VAE 的前半部分（编码器）把参考图缩成宽、高各为 1/16 的数字网格，文字理解模型则把提示词转为数字。</p><div class="conv" id="conv"></div></div>
 <div class="op" id="oB" data-e="o_b"><h4>2 · 连成一行</h4><p>把参考图 · 文字 · 噪声依次连成一行，送入主体。长度按实际比例显示（只有文字没有测量，仅作说明）。</p><div class="seq" id="seq"></div><div class="num" id="seqn"></div></div>
@@ -154,7 +154,7 @@ prompt:["组装后的提示词","实际输入的提示词是公共句（画风·
 draw:["绘制","扩散模型从噪声开始，经过 25 步去噪逐步生成图像。画面中的图是把完成图加噪后再去噪的演示，并非真实的中间步骤。"],
 check:["骨架检查","从完成图中找出 17 个关节点，测量以头高为单位的身高（头身比）和腿长比例。若看起来像儿童则判为\"重新生成\"，位于边界或视角极端则判为\"人工确认\"，其余判为\"通过\"。192 张中：通过 159 · 人工确认 27 · 重新生成 6 张。"],
 m_load:["加载文件","三个模型文件合计约 17.3GB，超过 16GB 显存，无法一次全部载入。先加载文字理解模型。"],
-m_enc:["将文字和脸部图转为数字","文字理解模型（Qwen3-VL 8B）把提示词和脸部图一起读取，并把提示词转为数字。脸部图还会经过 VAE 变成数字网格，图像模型接收这两种数字。详细计算见第3部分。"],
+m_enc:["将文字和脸部图转为数字","文字理解模型（Qwen3-VL 8B）把提示词和脸部图一起读取，并把提示词转为数字。脸部图还会经过 VAE 变成数字网格，图像模型接收这两种数字。详细计算见第三部分。"],
 m_swap:["切换显存","完成任务的文字理解模型被卸载，图像模型随即载入。这一步由 ComfyUI 自动完成。顺序与时间占比仅作演示。"],
 m_den:["去噪","图像模型以 25 步（设置 high-steps25）去除噪声，大部分耗时都在这里。RTX 5060 Ti 有 36 个 SM。"],
 m_vae:["解码为图片","VAE（0.68GB）将数字组解码为像素图片。请求尺寸为 1024×1536，实际保存为 832×1216。"],
@@ -248,11 +248,11 @@ function oRender(){const S=oState();
  const dn=S.o==="D"||at>3?st+1:Math.max(0,st),key=[cur.id,dn,!!oImg()].join();
  if(key!==oKey){oKey=key;oLat(SIG[dn]);oSig(dn);const v=s=>(s*1+(1-s)*.2),a=Math.max(0,dn-1);
   $("#stpn").innerHTML=dn?`剩余噪声 ${SIG[a].toFixed(3)} → <b>${SIG[dn].toFixed(3)}</b><br>一个位置的数值（示例）：<br>${v(SIG[a]).toFixed(3)} − ${(SIG[a]-SIG[dn]).toFixed(3)}×0.8<br>= <b>${v(SIG[dn]).toFixed(3)}</b>（完成值 0.2）`:"剩余噪声 1.000<br>一个位置的数值（示例）：1.000<br>完成值 0.2，相差 0.8"}
- if(at===0)log("o_a","第3部分 · VAE 编码器：参考图 "+OR.length+" 张 → 数字网格","","o_a");
- if(at===1)log("o_b","第3部分 · 参考图 · 文字 · 噪声连成一行","","o_b");
- if(at>=2){log("o_c","第3部分 · 主体 32 层开始计算（重复 25 次）","","o_c")}
- if(S.i>0||at>3)log("o_d","第3部分 · 去掉一点噪声并重复","","o_d");
- if(at>=4)log("o_e",`第3部分 · VAE 解码器：${outWH().map(x=>x/16).join("×")} 数字网格 → ${outWH().join("×")} 图像`,"","o_e")}
+ if(at===0)log("o_a","第三部分 · VAE 编码器：参考图 "+OR.length+" 张 → 数字网格","","o_a");
+ if(at===1)log("o_b","第三部分 · 参考图 · 文字 · 噪声连成一行","","o_b");
+ if(at>=2){log("o_c","第三部分 · 主体 32 层开始计算（重复 25 次）","","o_c")}
+ if(S.i>0||at>3)log("o_d","第三部分 · 去掉一点噪声并重复","","o_d");
+ if(at>=4)log("o_e",`第三部分 · VAE 解码器：${outWH().map(x=>x/16).join("×")} 数字网格 → ${outWH().join("×")} 图像`,"","o_e")}
 function seg(id){return timeline.find(s=>s.id===id)}
 function mPhase(){const pr=seg("prompt"),dr=seg("draw");if(t<pr.start)return["load",t/pr.start];if(t<pr.end)return["enc",(t-pr.start)/(pr.end-pr.start)];const k=(t-dr.start)/(dr.end-dr.start);if(t<dr.end){if(k<.15)return["swap",k/.15];if(k<.9)return["den",(k-.15)/.75];return["vae",(k-.9)/.1]}return["save",1]}
 function mRender(){const [ph,k]=mPhase();document.querySelectorAll("#phL span").forEach(e=>{e.classList.toggle("on",e.dataset.p===ph);e.classList.toggle("ok",ORDER[e.dataset.p]<ORDER[ph])});

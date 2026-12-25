@@ -68,6 +68,17 @@ button.on{background:var(--fg);color:#fff;border-color:var(--fg)}button.run{back
 .stn .n{font-family:var(--mono);font-size:12px;color:var(--mute)}.stn h3{font-size:15px;margin:2px 0}.stn .sub{font-size:12px;color:var(--mute);min-height:34px}
 .stn .vis{flex:1;display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:160px;position:relative}
 .stn .vis img,.stn canvas{max-width:100%;max-height:220px;border-radius:8px;display:block}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}.ops .op:last-child{grid-column:1/-1}@media(max-width:900px){.ops{grid-template-columns:1fr}}.ops .fac,.op{min-width:0}.conv div{min-width:0}.op{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;cursor:pointer;transition:border-color .2s,box-shadow .2s;background:#fff;font:inherit}
+.op.on{border-color:var(--cur);box-shadow:0 0 0 3px color-mix(in oklab,var(--cur) 18%,transparent)}.op.ok{border-color:color-mix(in oklab,var(--cur) 45%,#fff)}
+.op h4{margin:0;font-size:14px}.op p{margin:2px 0 6px;font-size:12.5px;color:var(--mute);line-height:1.5}.op .num{font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--fg);overflow-wrap:anywhere}
+.conv{display:flex;flex-wrap:wrap;gap:8px 14px}.conv div{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--mute)}.conv canvas,.conv img{height:46px;width:auto;border-radius:4px;display:block}
+.seq{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid #ddd;background:#f3f1ee}.seq i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #fff;width:0;transition:width .35s,opacity .3s}.seq i.keep{opacity:.45}
+.blk{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:4px 0 6px}.blk i{height:16px;border-radius:2px;background:#e6e2dc}.blk i.f{background:color-mix(in oklab,var(--cur) 45%,#fff)}.blk i.h{background:var(--cur)}
+.stp{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center}.stp canvas{border-radius:6px;display:block}.stp figure{margin:0;text-align:center;font-size:11px;color:var(--mute)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2 figure{margin:0;text-align:center;font-size:12px;color:var(--mute);line-height:1.45}.two2 canvas{width:100%;max-width:150px;border-radius:6px;display:block;margin:0 auto 4px}
+.kt{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45}.kt th,.kt td{border-bottom:1px solid var(--line);padding:4px 5px;text-align:left;vertical-align:top}.kt th{color:var(--mute);font-weight:500}.kt .u{color:var(--mute)}
+@media(max-width:720px){.stp{grid-template-columns:auto auto}.stp .num{grid-column:1/-1}}
+.gt{position:relative;display:inline-block;max-width:100%}.gt .qtag{position:absolute;top:6px;right:6px;max-width:calc(100% - 12px);font-family:var(--mono);font-size:9.5px;line-height:1.4;background:rgba(29,27,32,.78);color:#f1e9d2;padding:1px 6px;border-radius:4px;pointer-events:none}
 .stn.act{border-color:var(--cur);box-shadow:0 0 0 4px color-mix(in oklab,var(--cur) 22%,transparent);transform:translateY(-3px)}
 .stn.done{border-color:color-mix(in oklab,var(--cur) 55%,#fff)}.stn.done::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--cur);font-weight:700}
 .txt{font-family:var(--mono);font-size:11px;line-height:1.4;background:#faf9f7;border:1px solid #eee;border-radius:6px;padding:6px;width:100%;max-height:210px;overflow:auto;white-space:pre-wrap}
@@ -81,12 +92,14 @@ button.on{background:var(--fg);color:#fff;border-color:var(--fg)}button.run{back
 #log .t{color:var(--mute);flex:0 0 46px}#log .w{color:var(--warn);font-weight:600}#log .g{color:var(--ok)}
 #exp h3{margin:0 0 6px;font-size:15px}#exp p{margin:6px 0}
 footer{max-width:1360px;margin:16px auto 30px;padding:0 28px;font-size:13px;color:var(--mute)}
+body.efull .i18n-pick,body.efull #i18nBanner{display:none!important}
 body.efull .intro,body.efull footer{display:none}body.efull .wrap{padding-top:4px;padding-bottom:8px}
 @media(max-width:1100px){.line{grid-template-columns:repeat(4,1fr)}.row2{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.wrap,.ctl .in,footer{padding-left:14px;padding-right:14px}.line{grid-template-columns:1fr 1fr}.lower,.row2{grid-template-columns:1fr}.stn{min-height:240px}}
 </style>
+
 <link rel="alternate" hreflang="ko" href="process.html"><link rel="alternate" hreflang="en" href="process.en.html"><link rel="alternate" hreflang="zh-CN" href="process.zh.html"><link rel="alternate" hreflang="ja" href="process.ja.html"><link rel="alternate" hreflang="uz" href="process.uz.html"><link rel="alternate" hreflang="ru" href="process.ru.html"><link rel="alternate" hreflang="vi" href="process.vi.html"><link rel="alternate" hreflang="x-default" href="process.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
-<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<script src="i18n/data_text.js"></script><style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <div class="wrap intro"><div class="mute small">Fruit Fly Lab · Pose Prompt Library · Process Simulator</div>
 <h1>一张姿势图是如何生成的</h1>
 <p class="lede">选择角色、姿势、镜头和取景后点击 <b>▶ 运行</b>，句子会合并成提示词，本地 GPU 生成图片，再进行骨架检查，各阶段将按顺序亮起。<a href="index.html">← 返回图库</a></p></div>
@@ -108,18 +121,32 @@ body.efull .intro,body.efull footer{display:none}body.efull .wrap{padding-top:4p
 <div class="gauge"><span>步数 <b id="gStep">–</b></span><span>请求尺寸 <b>1024×1536</b></span><span>保存尺寸 <b id="gSize">–</b></span><span>实际生成时间 <b id="gSec">–</b></span><span>种子 <b id="gSeed">–</b></span></div></div>
 <h2 class="part">第二部分 · 哪些句子以什么顺序进入<small>四句话 → 提示词 → 图片 → 骨架检查</small></h2>
 <div class="line" id="line"></div>
+<h2 class="part" id="p3h">第3部分 · 模型内部的计算<small>按同一时钟运行 · 点击方框可在下方查看解说</small></h2>
+<div class="fac" id="opL"><h3>Qwen-Image-2.1 — 按公开的结构展示</h3><div class="who">负责画图的主体是扩散 Transformer（DiT，70 亿个数值 · 32 层）。VAE 在它的前后工作，负责图像与数字之间的转换。</div><div class="ops">
+<div class="op" id="oA" data-e="o_a"><h4>1 · 把图像和文字转为数字</h4><p>VAE 的前半部分（编码器）把参考图缩成宽、高各为 1/16 的数字网格，文字理解模型则把提示词转为数字。</p><div class="conv" id="conv"></div></div>
+<div class="op" id="oB" data-e="o_b"><h4>2 · 连成一行</h4><p>把参考图 · 文字 · 噪声依次连成一行，送入主体。长度按实际比例显示（只有文字没有测量，仅作说明）。</p><div class="seq" id="seq"></div><div class="num" id="seqn"></div></div>
+<div class="op" id="oC" data-e="o_c"><h4>3 · 依次通过 32 层</h4><p>每一层做两种计算。先从彼此相关的位置收集数值（注意力），再对每个位置重新计算数值（前馈网络）。</p><div class="blk" id="blk"></div><div class="num" id="blkn"></div></div>
+<div class="op" id="oD" data-e="o_d"><h4>4 · 去掉一点噪声并重复（25 次）</h4><p>通过 32 层后，会得出“往哪个方向改、改多少”。只改这么多，然后回到第 3 步。</p>
+<div class="stp"><figure><canvas id="lat"></canvas>数字网格（仅作说明）</figure><figure><canvas id="sig" width="190" height="120"></canvas>剩余噪声的比例</figure><div class="num" id="stpn"></div></div></div>
+<div class="op" id="oE" data-e="o_e"><h4>5 · 把数字网格还原为图像</h4><p>VAE 的后半部分（解码器）把数字网格的宽、高各放大 16 倍，生成像素图像。</p><div class="num" id="vaen"></div></div>
+</div></div>
 <div class="lower"><div class="box"><h2>事件日志</h2><div id="log"><div class="mute" style="cursor:default">点击 ▶ 运行后，事件会按时间顺序排列。点击某一行可展开说明。</div></div></div>
 <div class="box" id="exp"><h2>说明</h2><p class="mute">点击左侧日志中的某一行。数值读取自 data/library.json · pose_prompts.json · skeletons.json · pose_check.csv。</p></div></div>
 </div>
-<footer>作者：安相善（(株)M-Robo 代表）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 实际数值：模型文件大小 · SM 36 个 · 25 步 · 图片尺寸 · 生成时间 · 种子 · 判定。演示用：各阶段时间占比 · SM 指示灯 · 去噪示意图（把完成图加噪后再去噪的效果）。</footer>
+<footer>作者：Ahn Sangsun（(株)M-Robo 代表）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 实际数值：模型文件大小 · SM 36 个 · 25 步 · 图片尺寸 · 生成时间 · 种子 · 判定。演示用：各阶段时间占比 · SM 指示灯 · 去噪示意图（把完成图加噪后再去噪的效果）。<br>Qwen-Image-2.1 结构出处：<a href="https://github.com/QwenLM/Qwen-Image-2.1">QwenLM/Qwen-Image-2.1</a> · <a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a> 运行代码（comfy/ldm/qwen_image21 · nodes_qwen.py） · <a href="https://arxiv.org/abs/2612.18943">Qwen-Image-2.1 论文</a>。</footer>
 <script>
 const EFULL=new URLSearchParams(location.search).get("embed")==="full";
 if(EFULL){document.body.classList.add("efull");const send=()=>{const e=document.querySelector(".lower");parent.postMessage({poseSimHeight:Math.ceil(e.getBoundingClientRect().bottom+scrollY+16)},"*")};new ResizeObserver(send).observe(document.body);addEventListener("load",send);document.querySelectorAll("a").forEach(a=>a.target="_top")}
 const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const CH=[["haru","小圆"],["sia","西娅"],["moa","茉雅"],["teacher","作画老师"]];
 const STN=[{id:"pose",t:"姿势句",s:"P01~P06 之一"},{id:"cam",t:"镜头句",s:"C1~C4 之一"},{id:"cut",t:"取景句",s:"A 全身 · B 肩下 要求"},{id:"face",t:"角色脸部图",s:"参考图 1 张 + 角色说明"},{id:"prompt",t:"组装后的提示词",s:"实际输入的完整句子"},{id:"draw",t:"绘制",s:"从噪声到图像（演示用）"},{id:"check",t:"骨架检查",s:"17 个关节检测比例 · 姿态判定"}];
-const DUR={pose:1.4,cam:1.4,cut:1.4,face:1.4,prompt:2.2,draw:5,check:2.2};
-const EXP={pose:["姿势句","6 种姿势各写了一句英文，以 'she' 指代，因此可以套用到任何女性角色上。原始文件为 data/pose_prompts.json。"],
+const DUR={pose:1.4,cam:1.4,cut:1.4,face:1.4,prompt:4,draw:12,check:2.2};
+const EXP={o_a:["1 · 把图像和文字转为数字","参考图会进入两个地方。文字理解模型（Qwen3-VL 8B）一边看参考图一边读提示词。VAE 编码器把同样的参考图缩成数字网格。例如，1024×1024 的图像会变成 64×64 = 4,096 个位置，每个位置有 64 个数值。进入主体的是<b>文字理解模型生成的文字数字</b>和<b>VAE 生成的参考图数字网格</b>。Haru 的脸型和发色就是通过这些数字网格传递的。"],
+o_b:["2 · 连成一行","按参考图的各个位置、文字、噪声的顺序连成一行。待完成图像的位置一开始全是噪声。文字和参考图看不到后面的噪声，而噪声位置可以看到前面所有的文字和参考图。因此，文字和参考图的计算结果在每一步都相同。如果内存有余，会把第一步算出的数值保存下来重复使用。"],
+o_c:["3 · 依次通过 32 层","一层有两种计算。<b>注意力</b>用数字算出每个位置与其他位置的相关程度，并从相关程度高的位置取更多数值。如果相关程度为 0.7 和 0.3 的两个位置的数值是 10 和 20，就取 0.7×10 + 0.3×20 = 13（示例值）。<b>前馈网络</b>再对每个位置分别重新计算收集到的数值。噪声位置就是在注意力中从 Haru 的脸部图取得数值的。"],
+o_d:["4 · 去掉一点噪声并重复","以一个位置的数值来看：如果噪声是 1.0，完成值是 0.2，两者相差 0.8。主体要估计的就是这个差。剩余噪声的比例从 1.00 降到 0.98 时，减去 0.02×0.8 = 0.016，得到 0.984。这样修改 25 次，就到达 0.2。估计并不总是准确，所以不一次减完，而是分多次修改。这种方式叫流匹配（flow matching），广义上归入扩散模型。1.0 和 0.2 是示例值。"],
+o_e:["5 · 把数字网格还原为图像","832×1216 图像的数字网格有 52×76 = 3,952 个位置，每个位置 64 个数值，共 252,928 个。像素图像只算红 · 绿 · 蓝也有 3,035,136 个。主体只处理缩减到 1/12 的数字，展开为像素的工作由 VAE 解码器负责。眼睛、头发等细线也会受到这一阶段的影响。"],
+pose:["姿势句","6 种姿势各写了一句英文，以 'she' 指代，因此可以套用到任何女性角色上。原始文件为 data/pose_prompts.json。"],
 cam:["镜头句","镜头分为平视（C1）· 俯视（C2）· 仰视（C3）· 从地面仰视（C4）四种。C4 实际上没有要求中那么低，只比 C3 稍低一些。"],
 cut:["取景句","取景 A 要求从头到鞋，取景 B 要求\"从肩下到鞋\"。但在取景 B 的 96 张中，只有 2 张切掉了脸，其余 94 张都是包含脸的全身图。"],
 face:["角色脸部图","每位角色都配有一张脸部图（refs/*_face.png）和角色说明句（发型·服装），一起输入。脸部图只用于保持外貌一致，服装和姿势则以句子为准。"],
@@ -127,7 +154,7 @@ prompt:["组装后的提示词","实际输入的提示词是公共句（画风·
 draw:["绘制","扩散模型从噪声开始，经过 25 步去噪逐步生成图像。画面中的图是把完成图加噪后再去噪的演示，并非真实的中间步骤。"],
 check:["骨架检查","从完成图中找出 17 个关节点，测量以头高为单位的身高（头身比）和腿长比例。若看起来像儿童则判为\"重新生成\"，位于边界或视角极端则判为\"人工确认\"，其余判为\"通过\"。192 张中：通过 159 · 人工确认 27 · 重新生成 6 张。"],
 m_load:["加载文件","三个模型文件合计约 17.3GB，超过 16GB 显存，无法一次全部载入。先加载文字理解模型。"],
-m_enc:["将文字和脸部图转为数字","文字理解模型（Qwen3-VL 8B）读取提示词和脸部图，并将其转换为图像模型所需的数字组。"],
+m_enc:["将文字和脸部图转为数字","文字理解模型（Qwen3-VL 8B）把提示词和脸部图一起读取，并把提示词转为数字。脸部图还会经过 VAE 变成数字网格，图像模型接收这两种数字。详细计算见第3部分。"],
 m_swap:["切换显存","完成任务的文字理解模型被卸载，图像模型随即载入。这一步由 ComfyUI 自动完成。顺序与时间占比仅作演示。"],
 m_den:["去噪","图像模型以 25 步（设置 high-steps25）去除噪声，大部分耗时都在这里。RTX 5060 Ti 有 36 个 SM。"],
 m_vae:["解码为图片","VAE（0.68GB）将数字组解码为像素图片。请求尺寸为 1024×1536，实际保存为 832×1216。"],
@@ -152,12 +179,13 @@ function setup(){if(!LIB.length)return;run=false;
  history.replaceState(null,"",`#${ch}-${psel.value}-${csel.value}-${ksel.value}`);
  timeline=[];let s=0;for(const st of STN){timeline.push({id:st.id,start:s,end:s+DUR[st.id]});s+=DUR[st.id]}
  $("#line").innerHTML=STN.map((st,i)=>`<div class="stn" id="s_${st.id}"><div class="n">${i+1}</div><h3>${st.t}</h3><div class="sub">${st.s}</div><div class="vis"></div></div>`).join("");
- img=new Image();img.src=cur.image;noise=null;
- $("#slot").textContent=cur.id;$("#sec").textContent=cur.seconds.toFixed(1)+"果";$("#gSec").textContent=cur.seconds.toFixed(1)+"秒（日志）";$("#gSize").textContent=cur.w+"×"+cur.h;$("#gSeed").textContent=cur.seed;
+ img=new Image();img.onload=()=>{if(!run)render()};img.src=cur.image;noise=null;
+ $("#slot").textContent=cur.id;$("#sec").textContent=cur.seconds.toFixed(1)+"秒";$("#gSec").textContent=cur.seconds.toFixed(1)+"秒（日志）";$("#gSize").textContent=cur.w+"×"+cur.h;$("#gSeed").textContent=cur.seed;
  if(!$("#sm").children.length)$("#sm").innerHTML="<i></i>".repeat(36);reset()}
-function reset(){t=0;logged=new Set();$("#log").innerHTML="";document.querySelectorAll(".stn").forEach(e=>{e.classList.remove("act","done");const v=e.querySelector(".vis");v.innerHTML="";delete v.dataset.done});$("#exp").innerHTML='<h2>说明</h2><p class="mute">点击 ▶ 运行后，每个阶段都会记录事件。点击某一行可展开说明。</p>';render()}
+function reset(){t=0;logged=new Set();$("#log").innerHTML="";document.querySelectorAll(".stn").forEach(e=>{e.classList.remove("act","done");const v=e.querySelector(".vis");v.innerHTML="";delete v.dataset.done});$("#exp").innerHTML='<h2>说明</h2><p class="mute">点击 ▶ 运行后，每个阶段都会记录事件。点击某一行可展开说明。</p>';oInit();render()}
 function tick(now){if(!run)return;t+=(now-last)/1000*spd;last=now;if(t>=total()){t=total();run=false}render();if(run)requestAnimationFrame(tick)}
-function log(key,txt,kind,exp){if(logged.has(key))return;logged.add(key);const el=document.createElement("div");el.innerHTML=`<span class="t">${t.toFixed(1)}s</span><span class="${kind||""}">${txt}</span>`;el.onclick=()=>{document.querySelectorAll("#log div").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");const e=EXP[exp];if(e)$("#exp").innerHTML=`<h2>说明</h2><h3>${e[0]}</h3><p>${e[1]}</p>`};$("#log").appendChild(el);$("#log").scrollTop=1e6;if(kind==="w"||!$("#log .sel"))el.click()}
+function log(key,txt,kind,exp){if(logged.has(key))return;logged.add(key);const el=document.createElement("div");el.innerHTML=`<span class="t">${t.toFixed(1)}s</span><span class="${kind||""}">${txt}</span>`;el.onclick=()=>{document.querySelectorAll("#log div").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");show(exp)};$("#log").appendChild(el);$("#log").scrollTop=1e6;if(kind==="w"||!$("#log .sel"))el.click()}
+function show(k){const e=EXP[k];if(e)$("#exp").innerHTML=`<h2>说明</h2><h3>${e[0]}</h3><p>${e[1]}</p>`}
 function paint(id,p){const v=$("#s_"+id+" .vis");if(v.dataset.done&&id!=="draw")return;
  const P=PP.poses.find(x=>x.id===cur.pose_id),C=PP.cameras.find(x=>x.id===cur.camera_id),F=PP.frames.find(x=>x.cut===cur.cut);
  if(id==="pose"){v.innerHTML=`<div class="txt"><span class="ko">${P.id} ${P.ko} — ${P.ko_desc}</span>${esc(P.prompt)}</div>`;v.dataset.done=1;log("pose",`姿势句 ${P.id} ${P.ko}`,"","pose")}
@@ -165,8 +193,8 @@ function paint(id,p){const v=$("#s_"+id+" .vis");if(v.dataset.done&&id!=="draw")
  if(id==="cut"){v.innerHTML=`<div class="txt"><span class="ko">取景 ${F.cut} ${F.ko} — ${F.ko_desc}</span>${esc(F.prompt)}</div>`;v.dataset.done=1;log("cut",`取景句 ${F.cut} ${F.ko}`,F.cut==="B"?"w":"","cut")}
  if(id==="face"){v.innerHTML=`<img src="refs/${cur.char}_face.png" alt="脸部图">`;v.dataset.done=1;log("face",`脸部图 refs/${cur.char}_face.png 已附加`,"","face")}
  if(id==="prompt"){v.innerHTML=`<div class="txt">${esc(cur.prompt)}</div>`;v.dataset.done=1;log("prompt",`提示词输入 · ${cur.prompt.split("\n").length} 行 · 参考图 ${cur.refs.length} 张`,"","prompt")}
- if(id==="draw"){if(!v.querySelector("canvas")){v.innerHTML='<canvas width="180" height="263"></canvas>';log("draw",`Qwen-Image-2.1 开始绘制 · 实际 ${cur.seconds.toFixed(1)} 秒 · 种子 ${cur.seed}`,"","draw")}denoise(v.querySelector("canvas"),p)}
- if(id==="check"){const r=VD[cur.src_file]||{};const vd=r["판정"]||"无记录";v.innerHTML=`<div style="text-align:center;width:100%"><canvas width="160" height="234" id="skc"></canvas><div><span class="verd v-${vd.replace(/ /g,"")}">${vd}</span></div><div class="small mute" style="margin-top:4px">${esc(r["근거"]||"")}</div></div>`;drawSkel(v.querySelector("canvas"));v.dataset.done=1;log("check",`骨架检查 · ${vd} · ${esc(r["근거"]||"")}`,vd==="通过"?"g":"w","check")}}
+ if(id==="draw"){if(!v.querySelector("canvas")){v.innerHTML='<div class="gt"><canvas width="180" height="263"></canvas><span class="qtag">本地 Qwen21 生成</span></div>';log("draw",`Qwen-Image-2.1 开始绘制 · 实际 ${cur.seconds.toFixed(1)} 秒 · 种子 ${cur.seed}`,"","draw")}denoise(v.querySelector("canvas"),p)}
+ if(id==="check"){const r=VD[cur.src_file]||{};const vd=r["판정"]||"无记录";v.innerHTML=`<div style="text-align:center;width:100%"><div class="gt"><canvas width="160" height="234" id="skc"></canvas><span class="qtag">本地 Qwen21 生成</span></div><div><span class="verd v-${vd.replace(/ /g,"")}">${vd}</span></div><div class="small mute" style="margin-top:4px">${esc(r["근거"]||"")}</div></div>`;drawSkel(v.querySelector("canvas"));v.dataset.done=1;log("check",`骨架检查 · ${vd} · ${esc(r["근거"]||"")}`,vd==="通过"?"g":"w","check")}}
 function drawSkel(c){const g=c.getContext("2d"),W=c.width,H=c.height,im=new Image();im.onload=()=>{g.drawImage(im,0,0,W,H);const s=SK[cur.src_file];if(!s)return;const E=[[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[0,1],[0,2],[1,3],[2,4]];
  s.people.forEach(pp=>{const k=pp.kp,sx=W/s.w,sy=H/s.h;g.strokeStyle="#ff6b00";g.lineWidth=2.2;E.forEach(([a,b])=>{if(k[a][2]>.3&&k[b][2]>.3){g.beginPath();g.moveTo(k[a][0]*sx,k[a][1]*sy);g.lineTo(k[b][0]*sx,k[b][1]*sy);g.stroke()}});g.fillStyle="#1971c2";k.forEach(p=>{if(p[2]>.3){g.beginPath();g.arc(p[0]*sx,p[1]*sy,2.6,0,7);g.fill()}})})};im.src=cur.thumb}
 function denoise(c,p){const g=c.getContext("2d"),W=c.width,H=c.height;if(!img.complete||!img.naturalWidth)return;
@@ -175,17 +203,67 @@ function denoise(c,p){const g=c.getContext("2d"),W=c.width,H=c.height;if(!img.co
  g.imageSmoothingEnabled=false;g.drawImage(o,0,0,W,H);const n=document.createElement("canvas");n.width=W;n.height=H;n.getContext("2d").putImageData(noise,0,0);g.globalAlpha=(1-s)**1.3;g.drawImage(n,0,0);g.globalAlpha=1;
  g.fillStyle="rgba(0,0,0,.55)";g.fillRect(0,H-18,W,18);g.fillStyle="#fff";g.font="11px monospace";g.fillText(`步数 ${Math.round(s*25)}/25（演示用）`,5,H-5)}
 const ORDER={load:0,enc:1,swap:2,den:3,vae:4,save:5};
+// 3부: 모델 안의 계산. 크기 = data/library.json의 w · h, 참고 그림 = TextEncodeQwenImage21(resolution 1024, 32의 배수), VAE 16분의 1
+function outWH(){return[cur.w,cur.h]}
+const STEPS=25,SIG=Array.from({length:STEPS+1},(_,i)=>{const u=1-i/STEPS;return u<=0?0:Math.exp(.69)/(Math.exp(.69)+(1/u-1))});
+const nf=n=>n.toLocaleString("en-US");
+function refGrid(w,h){const r=w/h;return[Math.round(1024*Math.sqrt(r)/32)*2,Math.round(1024/Math.sqrt(r)/32)*2]}
+let OR=[],oNoise=null,oSrc=null,oKey="";
+function oInit(){ if(!$("#blk").children.length)$("#blk").innerHTML="<i></i>".repeat(32);
+ document.querySelectorAll(".op").forEach(e=>{e.classList.remove("on","ok");e.onclick=()=>show(e.dataset.e)});
+ oSrc=null;oKey="";const who=CH.find(x=>x[0]===cur.char)[1];OR=cur.refs.map((r,i)=>({n:i+1,src:r,b:r,g:[64,64]}));
+ $("#conv").innerHTML=OR.map((r,i)=>`<div><img src="${r.src}" alt="" data-i="${i}"><span>→</span><canvas data-i="${i}"></canvas><span>${who} 脸部图<br><b></b></span></div>`).join("")+'<div><span>提示词 → 文字的数字<br>（每个词元 4,096 个数值）</span></div>';
+ $("#conv").querySelectorAll("img").forEach(im=>{const go=()=>{const i=+im.dataset.i;if(!OR[i]||OR[i].src!==im.getAttribute("src"))return;const g=refGrid(im.naturalWidth,im.naturalHeight);OR[i].g=g;
+   const c=$(`#conv canvas[data-i="${i}"]`);c.width=g[0];c.height=g[1];c.style.imageRendering="pixelated";c.getContext("2d").drawImage(im,0,0,g[0],g[1]);
+   c.parentElement.querySelector("b").textContent=`${g[0]}×${g[1]} = ${nf(g[0]*g[1])} 个位置`;oSeq()};im.complete&&im.naturalWidth?go():im.onload=go});
+ const [w,h]=outWH(),L=$("#lat");L.width=w/16;L.height=h/16;L.style.width=Math.round(120*Math.min(1.6,w/h))+"px";L.style.imageRendering="pixelated";
+ $("#vaen").textContent=`${w/16}×${h/16} 个位置 × 64 个数值 = ${nf(w*h/4)} 个  →  ${w}×${h} 像素 × 3 色 = ${nf(w*h*3)} 个（12 倍）`;
+ oSeq()}
+function oSeq(){const [w,h]=outWH(),N=w*h/256,rs=OR.map(r=>r.g[0]*r.g[1]),sum=rs.reduce((a,b)=>a+b,0),T=sum+N,k=94;
+ $("#seq").innerHTML=OR.map((r,i)=>`<i data-w="${rs[i]/T*k}" style="background:#2b8a3e" title="${r.b}">脸部图</i>`).join("")+`<i data-w="6" style="background:#495057">文字</i><i data-w="${N/T*k}" class="nz" style="background:var(--cur)">噪声</i>`;
+ $("#seqn").textContent=`脸部图 ${nf(sum)} 个位置 · 待完成图像 ${w/16}×${h/16} = ${nf(N)} 个位置`;oKey=""}
+function oState(){const pr=seg("prompt"),dr=seg("draw");if(!pr||t<pr.start)return{o:""};
+ if(t<pr.end){const k=(t-pr.start)/(pr.end-pr.start);return k<.6?{o:"A",k:k/.6}:{o:"B",k:(k-.6)/.4}}
+ const k=(t-dr.start)/(dr.end-dr.start);if(k<.15)return{o:"B",k:1};if(k<.9){const s=(k-.15)/.75*STEPS,i=Math.min(STEPS-1,Math.floor(s)),q=s-i;return{o:q<.75?"C":"D",i,q}}return k<1?{o:"E",k:(k-.9)/.1}:{o:"Z"}}
+function oImg(){if(oSrc)return oSrc;if(!img.complete||!img.naturalWidth)return null;return oSrc=img}
+function oLat(s){const c=$("#lat"),W=c.width,H=c.height,g=c.getContext("2d",{willReadFrequently:true}),key=W+"x"+H;
+ if(!oNoise||oNoise.key!==key){const a=new Float32Array(W*H*3);for(let i=0;i<a.length;i++)a[i]=128+55*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());oNoise={key,a}}
+ const im=oImg();if(im)g.drawImage(im,0,0,W,H);else{g.fillStyle="#999";g.fillRect(0,0,W,H)}
+ const D=g.getImageData(0,0,W,H);for(let i=0,j=0;i<D.data.length;i+=4)for(let q=0;q<3;q++)D.data[i+q]=(1-s)*D.data[i+q]+s*oNoise.a[j++];g.putImageData(D,0,0)}
+function oSig(i){const c=$("#sig"),g=c.getContext("2d"),X=n=>22+n/STEPS*160,Y=v=>102-v*90;g.clearRect(0,0,190,120);g.strokeStyle="#ddd";g.beginPath();g.moveTo(22,8);g.lineTo(22,102);g.lineTo(184,102);g.stroke();
+ g.fillStyle="#77727b";g.font="10px monospace";g.fillText("1",10,15);g.fillText("0",10,105);g.fillText("0 次",20,115);g.fillText("25 次",160,115);
+ g.strokeStyle="#bbb";g.beginPath();SIG.forEach((v,n)=>n?g.lineTo(X(n),Y(v)):g.moveTo(X(n),Y(v)));g.stroke();
+ g.strokeStyle="#2b6cb0";g.lineWidth=2.5;g.beginPath();for(let n=0;n<=i;n++)n?g.lineTo(X(n),Y(SIG[n])):g.moveTo(X(n),Y(SIG[n]));g.stroke();g.lineWidth=1;g.fillStyle="#2b6cb0";g.beginPath();g.arc(X(i),Y(SIG[i]),4,0,7);g.fill()}
+function oRender(){const S=oState();
+ const O="ABCDE",at=S.o==="Z"?5:O.indexOf(S.o);[...O].forEach((x,i)=>{$("#o"+x).classList.toggle("on",i===at);$("#o"+x).classList.toggle("ok",i<at||(at===2&&S.i>0&&i===3))});
+ // 1 · 숫자판으로 줄이기
+ const cs=[...document.querySelectorAll("#conv canvas")],vis=S.o===""?0:S.o==="A"?S.k*(cs.length+.5):99;cs.forEach((c,i)=>c.style.opacity=Math.max(.06,Math.min(1,vis-i)));
+ // 2 · 잇기
+ const sq=[...document.querySelectorAll("#seq i")],n=S.o===""||S.o==="A"?0:S.o==="B"?Math.ceil(S.k*sq.length):sq.length;sq.forEach((e,i)=>{e.style.width=i<n?e.dataset.w+"%":"0";e.classList.toggle("keep",!e.classList.contains("nz")&&(S.i>0||at>3))});
+ // 3 · 32층
+ const st=S.i??(at>3?STEPS-1:-1),q=S.o==="C"?S.q/.75*32:st>=0?32:0,b=Math.floor(q);
+ [...$("#blk").children].forEach((e,i)=>{e.className=S.o==="C"&&i===b?"h":i<b?"f":""});
+ $("#blkn").textContent=st<0?"等待中":S.o==="C"?`第 ${st+1} 次 · 第 ${Math.min(32,b+1)} 层 · ${q-b<.5?"注意力：从前面的文字、参考图和其他位置收集数值":"前馈网络：对每个位置重新计算数值"}${st?" · 文字和参考图重复使用已保存的数值（内存有余时）":" · 文字和参考图也一起计算"}`:`第 ${st+1} 次 · 已通过全部 32 层`;
+ // 4 · 잡음 빼기
+ const dn=S.o==="D"||at>3?st+1:Math.max(0,st),key=[cur.id,dn,!!oImg()].join();
+ if(key!==oKey){oKey=key;oLat(SIG[dn]);oSig(dn);const v=s=>(s*1+(1-s)*.2),a=Math.max(0,dn-1);
+  $("#stpn").innerHTML=dn?`剩余噪声 ${SIG[a].toFixed(3)} → <b>${SIG[dn].toFixed(3)}</b><br>一个位置的数值（示例）：<br>${v(SIG[a]).toFixed(3)} − ${(SIG[a]-SIG[dn]).toFixed(3)}×0.8<br>= <b>${v(SIG[dn]).toFixed(3)}</b>（完成值 0.2）`:"剩余噪声 1.000<br>一个位置的数值（示例）：1.000<br>完成值 0.2，相差 0.8"}
+ if(at===0)log("o_a","第3部分 · VAE 编码器：参考图 "+OR.length+" 张 → 数字网格","","o_a");
+ if(at===1)log("o_b","第3部分 · 参考图 · 文字 · 噪声连成一行","","o_b");
+ if(at>=2){log("o_c","第3部分 · 主体 32 层开始计算（重复 25 次）","","o_c")}
+ if(S.i>0||at>3)log("o_d","第3部分 · 去掉一点噪声并重复","","o_d");
+ if(at>=4)log("o_e",`第3部分 · VAE 解码器：${outWH().map(x=>x/16).join("×")} 数字网格 → ${outWH().join("×")} 图像`,"","o_e")}
 function seg(id){return timeline.find(s=>s.id===id)}
 function mPhase(){const pr=seg("prompt"),dr=seg("draw");if(t<pr.start)return["load",t/pr.start];if(t<pr.end)return["enc",(t-pr.start)/(pr.end-pr.start)];const k=(t-dr.start)/(dr.end-dr.start);if(t<dr.end){if(k<.15)return["swap",k/.15];if(k<.9)return["den",(k-.15)/.75];return["vae",(k-.9)/.1]}return["save",1]}
 function mRender(){const [ph,k]=mPhase();document.querySelectorAll("#phL span").forEach(e=>{e.classList.toggle("on",e.dataset.p===ph);e.classList.toggle("ok",ORDER[e.dataset.p]<ORDER[ph])});
- let te=0,dm=0,va=0;if(ph==="load")te=9.35*Math.min(1,k*1.2);else if(ph==="enc")te=9.35;else if(ph==="swap"){te=9.35*(1-k);dm=7.26*k}else if(ph==="den")dm=7.26;else{dm=7.26;va=.68}
+ let te=0,dm=0,va=0;if(ph==="load")te=9.35*Math.min(1,k*1.2);else if(ph==="enc"){te=9.35;va=.68}else if(ph==="swap"){te=9.35*(1-k);dm=7.26*k}else if(ph==="den")dm=7.26;else{dm=7.26;va=.68}
  let x0=0,B=[];const add=(v,c,l)=>{if(v>.01){B.push(`<i style="left:${x0/16*100}%;width:${v/16*100}%;background:${c}">${v>2?l:""}</i>`);x0+=v}};add(te,"#868e96","文字理解 "+te.toFixed(1)+"GB");add(dm,"#2b6cb0","图像模型 "+dm.toFixed(1)+"GB");add(va,"#2f9e44","VAE");
  $("#vbar").innerHTML=B.join("");$("#vuse").textContent="模型文件 "+(te+dm+va).toFixed(1)+" / 16 GB";$("#vnote").textContent={load:"正在加载文字理解模型",enc:"正在读取文字和图",swap:"卸载文字理解模型，加载图像模型",den:"正在去噪",vae:"正在解码为图片",save:"保存完成"}[ph];
  $("#fTE").classList.toggle("up",te>.01);$("#fDM").classList.toggle("up",dm>.01);$("#fVA").classList.toggle("up",va>.01);
  const busy=ph==="den"?.85:ph==="enc"?.45:ph==="vae"?.3:0;document.querySelectorAll("#sm i").forEach(e=>e.classList.toggle("h",Math.random()<busy));
  $("#gStep").textContent=ph==="den"?`${Math.min(25,Math.floor(k*25)+1)} / 25`:(ph==="vae"||ph==="save")?"25 / 25":"–";
- if(t>0)log("m_"+ph,{load:"显存 · 已加载文字理解模型 9.35GB（三个文件合计 17.3GB > 16GB）",enc:"文字理解模型已将提示词和脸部图转为数字",swap:"显存 · 卸载文字理解模型，加载图像模型 7.26GB",den:"去噪 · 25 步 · SM 36 个任务",vae:`VAE 解码图片 · 保存 ${cur.w}×${cur.h}`,save:`保存 · 生成日志 ${cur.seconds.toFixed(1)} 秒`}[ph],"","m_"+ph)}
-function render(){$("#prog").style.width=(total()?t/total()*100:0)+"%";$("#clk").textContent=t.toFixed(1)+"果";let c="待机";
+ if(t>0)log("m_"+ph,{load:"显存 · 已加载文字理解模型 9.35GB（三个文件合计 17.3GB > 16GB）",enc:"文字理解模型和 VAE 把提示词和脸部图转为数字",swap:"显存 · 卸载文字理解模型，加载图像模型 7.26GB",den:"去噪 · 25 步 · SM 36 个任务",vae:`VAE 解码图片 · 保存 ${cur.w}×${cur.h}`,save:`保存 · 生成日志 ${cur.seconds.toFixed(1)} 秒`}[ph],"","m_"+ph)}
+function render(){$("#prog").style.width=(total()?t/total()*100:0)+"%";$("#clk").textContent=t.toFixed(1)+"秒";let c="待机";
  for(const sg of timeline){const el=$("#s_"+sg.id);if(t>=sg.start&&t<sg.end){el.classList.add("act");el.classList.remove("done");c=STN.find(x=>x.id===sg.id).t;paint(sg.id,(t-sg.start)/(sg.end-sg.start))}else if(t>=sg.end){el.classList.remove("act");el.classList.add("done");paint(sg.id,1)}}
- if(t>=total()&&total())c="完成";$("#cur").textContent=c;mRender()}
+ if(t>=total()&&total())c="完成";$("#cur").textContent=c;mRender();oRender()}
 </script></body></html>

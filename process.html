@@ -68,6 +68,17 @@ button.on{background:var(--fg);color:#fff;border-color:var(--fg)}button.run{back
 .stn .n{font-family:var(--mono);font-size:12px;color:var(--mute)}.stn h3{font-size:15px;margin:2px 0}.stn .sub{font-size:12px;color:var(--mute);min-height:34px}
 .stn .vis{flex:1;display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:160px;position:relative}
 .stn .vis img,.stn canvas{max-width:100%;max-height:220px;border-radius:8px;display:block}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}.ops .op:last-child{grid-column:1/-1}@media(max-width:900px){.ops{grid-template-columns:1fr}}.ops .fac,.op{min-width:0}.conv div{min-width:0}.op{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;cursor:pointer;transition:border-color .2s,box-shadow .2s;background:#fff;font:inherit}
+.op.on{border-color:var(--cur);box-shadow:0 0 0 3px color-mix(in oklab,var(--cur) 18%,transparent)}.op.ok{border-color:color-mix(in oklab,var(--cur) 45%,#fff)}
+.op h4{margin:0;font-size:14px}.op p{margin:2px 0 6px;font-size:12.5px;color:var(--mute);line-height:1.5}.op .num{font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--fg);overflow-wrap:anywhere}
+.conv{display:flex;flex-wrap:wrap;gap:8px 14px}.conv div{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--mute)}.conv canvas,.conv img{height:46px;width:auto;border-radius:4px;display:block}
+.seq{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid #ddd;background:#f3f1ee}.seq i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #fff;width:0;transition:width .35s,opacity .3s}.seq i.keep{opacity:.45}
+.blk{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:4px 0 6px}.blk i{height:16px;border-radius:2px;background:#e6e2dc}.blk i.f{background:color-mix(in oklab,var(--cur) 45%,#fff)}.blk i.h{background:var(--cur)}
+.stp{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center}.stp canvas{border-radius:6px;display:block}.stp figure{margin:0;text-align:center;font-size:11px;color:var(--mute)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2 figure{margin:0;text-align:center;font-size:12px;color:var(--mute);line-height:1.45}.two2 canvas{width:100%;max-width:150px;border-radius:6px;display:block;margin:0 auto 4px}
+.kt{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45}.kt th,.kt td{border-bottom:1px solid var(--line);padding:4px 5px;text-align:left;vertical-align:top}.kt th{color:var(--mute);font-weight:500}.kt .u{color:var(--mute)}
+@media(max-width:720px){.stp{grid-template-columns:auto auto}.stp .num{grid-column:1/-1}}
+.gt{position:relative;display:inline-block;max-width:100%}.gt .qtag{position:absolute;top:6px;right:6px;max-width:calc(100% - 12px);font-family:var(--mono);font-size:9.5px;line-height:1.4;background:rgba(29,27,32,.78);color:#f1e9d2;padding:1px 6px;border-radius:4px;pointer-events:none}
 .stn.act{border-color:var(--cur);box-shadow:0 0 0 4px color-mix(in oklab,var(--cur) 22%,transparent);transform:translateY(-3px)}
 .stn.done{border-color:color-mix(in oklab,var(--cur) 55%,#fff)}.stn.done::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--cur);font-weight:700}
 .txt{font-family:var(--mono);font-size:11px;line-height:1.4;background:#faf9f7;border:1px solid #eee;border-radius:6px;padding:6px;width:100%;max-height:210px;overflow:auto;white-space:pre-wrap}
@@ -81,6 +92,7 @@ button.on{background:var(--fg);color:#fff;border-color:var(--fg)}button.run{back
 #log .t{color:var(--mute);flex:0 0 46px}#log .w{color:var(--warn);font-weight:600}#log .g{color:var(--ok)}
 #exp h3{margin:0 0 6px;font-size:15px}#exp p{margin:6px 0}
 footer{max-width:1360px;margin:16px auto 30px;padding:0 28px;font-size:13px;color:var(--mute)}
+body.efull .i18n-pick,body.efull #i18nBanner{display:none!important}
 body.efull .intro,body.efull footer{display:none}body.efull .wrap{padding-top:4px;padding-bottom:8px}
 @media(max-width:1100px){.line{grid-template-columns:repeat(4,1fr)}.row2{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.wrap,.ctl .in,footer{padding-left:14px;padding-right:14px}.line{grid-template-columns:1fr 1fr}.lower,.row2{grid-template-columns:1fr}.stn{min-height:240px}}
@@ -108,18 +120,32 @@ body.efull .intro,body.efull footer{display:none}body.efull .wrap{padding-top:4p
 <div class="gauge"><span>단계 <b id="gStep">–</b></span><span>요청 크기 <b>1024×1536</b></span><span>저장 크기 <b id="gSize">–</b></span><span>실제 생성 시간 <b id="gSec">–</b></span><span>시드 <b id="gSeed">–</b></span></div></div>
 <h2 class="part">2부 · 어떤 문장이 어떤 순서로 들어갔나<small>문장 네 개 → 프롬프트 → 그림 → 뼈대 검사</small></h2>
 <div class="line" id="line"></div>
+<h2 class="part" id="p3h">3부 · 모델 안에서 일어나는 계산<small>같은 시계로 움직임 · 상자를 누르면 아래에 해설이 나옵니다</small></h2>
+<div class="fac" id="opL"><h3>Qwen-Image-2.1 — 공개된 구조 그대로</h3><div class="who">그림을 그리는 본체는 확산 트랜스포머(DiT, 70억 개 값 · 32층)입니다. VAE는 그 앞과 뒤에서 그림과 숫자를 서로 바꾸는 일을 맡습니다.</div><div class="ops">
+<div class="op" id="oA" data-e="o_a"><h4>1 · 그림과 글을 숫자로 바꾸기</h4><p>VAE의 앞부분(인코더)이 참고 그림을 가로 · 세로 16분의 1 크기의 숫자판으로 줄이고, 글 이해 모델은 프롬프트를 숫자로 바꿉니다.</p><div class="conv" id="conv"></div></div>
+<div class="op" id="oB" data-e="o_b"><h4>2 · 한 줄로 잇기</h4><p>참고 그림 · 글 · 잡음을 순서대로 한 줄로 이어 본체에 넣습니다. 길이는 실제 비율입니다(글만 재지 않아 설명용).</p><div class="seq" id="seq"></div><div class="num" id="seqn"></div></div>
+<div class="op" id="oC" data-e="o_c"><h4>3 · 32층을 차례로 지나기</h4><p>층마다 두 가지 계산을 합니다. 먼저 서로 관련 있는 자리의 값을 모으고(어텐션), 다음에 자리마다 값을 다시 계산합니다(피드포워드).</p><div class="blk" id="blk"></div><div class="num" id="blkn"></div></div>
+<div class="op" id="oD" data-e="o_d"><h4>4 · 잡음을 조금 빼고 되풀이하기 (25번)</h4><p>32층을 지나면 “어느 쪽으로 얼마나 고칠지”가 나옵니다. 그만큼만 고치고 3번으로 돌아갑니다.</p>
+<div class="stp"><figure><canvas id="lat"></canvas>숫자판(설명용)</figure><figure><canvas id="sig" width="190" height="120"></canvas>남은 잡음의 비율</figure><div class="num" id="stpn"></div></div></div>
+<div class="op" id="oE" data-e="o_e"><h4>5 · 숫자판을 그림으로 되돌리기</h4><p>VAE의 뒷부분(디코더)이 숫자판을 가로 · 세로 16배로 펼쳐 픽셀 그림으로 만듭니다.</p><div class="num" id="vaen"></div></div>
+</div></div>
 <div class="lower"><div class="box"><h2>사건 로그</h2><div id="log"><div class="mute" style="cursor:default">▶ 실행을 누르면 사건이 시간순으로 쌓입니다. 줄을 누르면 해설이 열립니다.</div></div></div>
 <div class="box" id="exp"><h2>해설</h2><p class="mute">왼쪽 로그의 줄을 누르세요. 값은 data/library.json · pose_prompts.json · skeletons.json · pose_check.csv에서 읽습니다.</p></div></div>
 </div>
-<footer>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 실제 값: 모델 파일 크기 · SM 36개 · 25단계 · 그림 크기 · 생성 시간 · 시드 · 판정. 설명용: 단계 사이 시간 몫 · SM 불빛 · 잡음 걷기 그림(완성 그림에 잡음을 섞었다 걷어 낸 것).</footer>
+<footer>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 실제 값: 모델 파일 크기 · SM 36개 · 25단계 · 그림 크기 · 생성 시간 · 시드 · 판정. 설명용: 단계 사이 시간 몫 · SM 불빛 · 잡음 걷기 그림(완성 그림에 잡음을 섞었다 걷어 낸 것).<br>Qwen-Image-2.1 구조 출처: <a href="https://github.com/QwenLM/Qwen-Image-2.1">QwenLM/Qwen-Image-2.1</a> · <a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a> 실행 코드(comfy/ldm/qwen_image21 · nodes_qwen.py) · <a href="https://arxiv.org/abs/2612.18943">Qwen-Image-2.1 논문</a>.</footer>
 <script>
 const EFULL=new URLSearchParams(location.search).get("embed")==="full";
 if(EFULL){document.body.classList.add("efull");const send=()=>{const e=document.querySelector(".lower");parent.postMessage({poseSimHeight:Math.ceil(e.getBoundingClientRect().bottom+scrollY+16)},"*")};new ResizeObserver(send).observe(document.body);addEventListener("load",send);document.querySelectorAll("a").forEach(a=>a.target="_top")}
 const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const CH=[["haru","하루"],["sia","시아"],["moa","모아"],["teacher","작화선생"]];
 const STN=[{id:"pose",t:"포즈 문장",s:"P01~P06 중 하나"},{id:"cam",t:"카메라 문장",s:"C1~C4 중 하나"},{id:"cut",t:"컷 문장",s:"A 전신 · B 어깨 아래 요청"},{id:"face",t:"식구 얼굴 그림",s:"참고 그림 1장 + 식구 설명"},{id:"prompt",t:"조립된 프롬프트",s:"실제로 넣은 문장 전체"},{id:"draw",t:"그리기",s:"잡음에서 그림으로(설명용)"},{id:"check",t:"뼈대 검사",s:"관절 17점으로 비율 · 자세 판정"}];
-const DUR={pose:1.4,cam:1.4,cut:1.4,face:1.4,prompt:2.2,draw:5,check:2.2};
-const EXP={pose:["포즈 문장","포즈 6종을 영어 한 문장씩 'she'로 적어 두었습니다. 그래서 어느 여성 식구에게나 붙일 수 있습니다. 원본은 data/pose_prompts.json입니다."],
+const DUR={pose:1.4,cam:1.4,cut:1.4,face:1.4,prompt:4,draw:12,check:2.2};
+const EXP={o_a:["1 · 그림과 글을 숫자로 바꾸기","참고 그림은 두 곳으로 들어갑니다. 글 이해 모델(Qwen3-VL 8B)은 참고 그림을 보면서 프롬프트를 읽습니다. VAE 인코더는 같은 참고 그림을 숫자판으로 줄입니다. 예를 들어 1024×1024 그림은 64×64 = 4,096자리가 되고, 자리마다 값이 64개 있습니다. 본체에는 <b>글 이해 모델이 만든 글의 숫자</b>와 <b>VAE가 만든 참고 그림의 숫자판</b>이 들어갑니다. 하루의 얼굴 모양과 머리색은 이 숫자판으로 전해집니다."],
+o_b:["2 · 한 줄로 잇기","참고 그림의 자리들, 글, 잡음 순서로 이어 한 줄을 만듭니다. 완성될 그림의 자리는 처음에 모두 잡음입니다. 글과 참고 그림은 뒤쪽 잡음을 볼 수 없고, 잡음 자리는 앞의 글과 참고 그림을 모두 볼 수 있습니다. 그래서 글과 참고 그림의 계산 결과는 단계가 바뀌어도 같습니다. 메모리에 여유가 있으면 첫 단계에서 계산한 값을 저장해 두고 다시 씁니다."],
+o_c:["3 · 32층을 차례로 지나기","한 층의 계산은 두 가지입니다. <b>어텐션</b>은 자리마다 다른 자리들과 얼마나 관련 있는지를 숫자로 구하고, 관련이 큰 자리의 값을 많이 가져옵니다. 관련 정도가 0.7과 0.3인 두 자리의 값이 10과 20이면 0.7×10 + 0.3×20 = 13을 가져옵니다(예시값). <b>피드포워드</b>는 이렇게 모은 값을 자리마다 따로 다시 계산합니다. 잡음 자리가 하루의 얼굴 그림에서 값을 가져오는 곳이 어텐션입니다."],
+o_d:["4 · 잡음을 조금 빼고 되풀이하기","한 자리의 값으로 보면 이렇습니다. 잡음이 1.0이고 완성값이 0.2라면 둘의 차이는 0.8입니다. 본체는 이 차이를 짐작합니다. 남은 잡음의 비율이 1.00에서 0.98로 줄면 0.02×0.8 = 0.016만큼 빼서 0.984가 됩니다. 이렇게 25번 고치면 0.2에 이릅니다. 짐작이 늘 정확하지는 않아서 한 번에 다 빼지 않고 나누어 고칩니다. 이 방식을 플로 매칭(flow matching)이라 하고, 넓게는 확산 모델에 넣습니다. 1.0과 0.2는 예시값입니다."],
+o_e:["5 · 숫자판을 그림으로 되돌리기","832×1216 그림의 숫자판은 52×76 = 3,952자리이고 자리마다 값이 64개이므로 모두 252,928개입니다. 픽셀 그림은 빨강 · 초록 · 파랑만 세어도 3,035,136개입니다. 본체는 12분의 1로 줄어든 숫자만 다루고, 픽셀로 펼치는 일은 VAE 디코더가 맡습니다. 눈동자나 머리카락 같은 가는 선은 이 단계의 영향도 받습니다."],
+pose:["포즈 문장","포즈 6종을 영어 한 문장씩 'she'로 적어 두었습니다. 그래서 어느 여성 식구에게나 붙일 수 있습니다. 원본은 data/pose_prompts.json입니다."],
 cam:["카메라 문장","카메라는 눈높이(C1) · 내려다봄(C2) · 올려다봄(C3) · 바닥에서 올려다봄(C4) 네 가지입니다. C4는 요청보다 덜 낮게, C3보다 조금 더 낮은 정도로 나왔습니다."],
 cut:["컷 문장","컷 A는 머리부터 신발까지, 컷 B는 '어깨 아래부터 신발까지'를 요청했습니다. 그런데 컷 B 96장 중 얼굴이 잘린 그림은 2장뿐이고 94장은 전신으로 나왔습니다."],
 face:["식구 얼굴 그림","식구마다 얼굴 그림 한 장(refs/*_face.png)과 식구 설명 문장(머리 · 옷)을 함께 넣었습니다. 얼굴 그림은 생김새만 따르게 하고, 옷 · 포즈는 문장을 따르게 했습니다."],
@@ -127,7 +153,7 @@ prompt:["조립된 프롬프트","공통 문장(화풍 · 배경 · 수위 기�
 draw:["그리기","확산 모델은 잡음에서 시작해 25단계에 걸쳐 잡음을 걷어 내며 그림을 만듭니다. 화면의 그림은 완성 그림에 잡음을 섞었다 걷어 내는 설명용이며 실제 중간 단계가 아닙니다."],
 check:["뼈대 검사","완성 그림에서 관절 17점을 찾아 머리 크기 대비 키(두신)와 다리 길이 비율을 잽니다. 아이처럼 잡히면 '다시 뽑기', 경계에 있거나 앵글이 극단적이면 '사람 확인', 나머지는 '통과'입니다. 192장 중 통과 159 · 사람 확인 27 · 다시 뽑기 6장이었습니다."],
 m_load:["파일 올리기","모델 파일 세 개를 합치면 약 17.3GB라 16GB 그래픽 메모리에 한 번에 다 올라가지 않습니다. 먼저 글 이해 모델부터 올립니다."],
-m_enc:["글 · 얼굴 그림을 숫자로","글 이해 모델(Qwen3-VL 8B)이 프롬프트와 얼굴 그림을 읽고 그림 모델이 쓸 숫자 묶음으로 바꿉니다."],
+m_enc:["글 · 얼굴 그림을 숫자로","글 이해 모델(Qwen3-VL 8B)이 프롬프트와 얼굴 그림을 함께 읽고 프롬프트를 숫자로 바꿉니다. 얼굴 그림은 VAE도 거쳐 숫자판이 되고, 그림 모델은 이 두 가지 숫자를 받습니다. 자세한 계산은 3부에 있습니다."],
 m_swap:["메모리 바꾸기","할 일을 마친 글 이해 모델을 내리고 그림 모델을 올립니다. ComfyUI가 자동으로 맡습니다. 순서와 시간 몫은 설명용입니다."],
 m_den:["잡음 걷기","그림 모델이 25단계(설정 high-steps25)로 잡음을 걷어 냅니다. 걸린 시간 대부분이 여기서 나옵니다. RTX 5060 Ti는 SM이 36개입니다."],
 m_vae:["그림으로 풀기","VAE(0.68GB)가 숫자 묶음을 픽셀 그림으로 풉니다. 1024×1536으로 요청했고 832×1216으로 저장했습니다."],
@@ -152,12 +178,13 @@ function setup(){if(!LIB.length)return;run=false;
  history.replaceState(null,"",`#${ch}-${psel.value}-${csel.value}-${ksel.value}`);
  timeline=[];let s=0;for(const st of STN){timeline.push({id:st.id,start:s,end:s+DUR[st.id]});s+=DUR[st.id]}
  $("#line").innerHTML=STN.map((st,i)=>`<div class="stn" id="s_${st.id}"><div class="n">${i+1}</div><h3>${st.t}</h3><div class="sub">${st.s}</div><div class="vis"></div></div>`).join("");
- img=new Image();img.src=cur.image;noise=null;
+ img=new Image();img.onload=()=>{if(!run)render()};img.src=cur.image;noise=null;
  $("#slot").textContent=cur.id;$("#sec").textContent=cur.seconds.toFixed(1)+"초";$("#gSec").textContent=cur.seconds.toFixed(1)+"초 (로그)";$("#gSize").textContent=cur.w+"×"+cur.h;$("#gSeed").textContent=cur.seed;
  if(!$("#sm").children.length)$("#sm").innerHTML="<i></i>".repeat(36);reset()}
-function reset(){t=0;logged=new Set();$("#log").innerHTML="";document.querySelectorAll(".stn").forEach(e=>{e.classList.remove("act","done");const v=e.querySelector(".vis");v.innerHTML="";delete v.dataset.done});$("#exp").innerHTML='<h2>해설</h2><p class="mute">▶ 실행을 누르면 단계마다 사건이 쌓입니다. 줄을 누르면 해설이 열립니다.</p>';render()}
+function reset(){t=0;logged=new Set();$("#log").innerHTML="";document.querySelectorAll(".stn").forEach(e=>{e.classList.remove("act","done");const v=e.querySelector(".vis");v.innerHTML="";delete v.dataset.done});$("#exp").innerHTML='<h2>해설</h2><p class="mute">▶ 실행을 누르면 단계마다 사건이 쌓입니다. 줄을 누르면 해설이 열립니다.</p>';oInit();render()}
 function tick(now){if(!run)return;t+=(now-last)/1000*spd;last=now;if(t>=total()){t=total();run=false}render();if(run)requestAnimationFrame(tick)}
-function log(key,txt,kind,exp){if(logged.has(key))return;logged.add(key);const el=document.createElement("div");el.innerHTML=`<span class="t">${t.toFixed(1)}s</span><span class="${kind||""}">${txt}</span>`;el.onclick=()=>{document.querySelectorAll("#log div").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");const e=EXP[exp];if(e)$("#exp").innerHTML=`<h2>해설</h2><h3>${e[0]}</h3><p>${e[1]}</p>`};$("#log").appendChild(el);$("#log").scrollTop=1e6;if(kind==="w"||!$("#log .sel"))el.click()}
+function log(key,txt,kind,exp){if(logged.has(key))return;logged.add(key);const el=document.createElement("div");el.innerHTML=`<span class="t">${t.toFixed(1)}s</span><span class="${kind||""}">${txt}</span>`;el.onclick=()=>{document.querySelectorAll("#log div").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");show(exp)};$("#log").appendChild(el);$("#log").scrollTop=1e6;if(kind==="w"||!$("#log .sel"))el.click()}
+function show(k){const e=EXP[k];if(e)$("#exp").innerHTML=`<h2>해설</h2><h3>${e[0]}</h3><p>${e[1]}</p>`}
 function paint(id,p){const v=$("#s_"+id+" .vis");if(v.dataset.done&&id!=="draw")return;
  const P=PP.poses.find(x=>x.id===cur.pose_id),C=PP.cameras.find(x=>x.id===cur.camera_id),F=PP.frames.find(x=>x.cut===cur.cut);
  if(id==="pose"){v.innerHTML=`<div class="txt"><span class="ko">${P.id} ${P.ko} — ${P.ko_desc}</span>${esc(P.prompt)}</div>`;v.dataset.done=1;log("pose",`포즈 문장 ${P.id} ${P.ko}`,"","pose")}
@@ -165,8 +192,8 @@ function paint(id,p){const v=$("#s_"+id+" .vis");if(v.dataset.done&&id!=="draw")
  if(id==="cut"){v.innerHTML=`<div class="txt"><span class="ko">컷 ${F.cut} ${F.ko} — ${F.ko_desc}</span>${esc(F.prompt)}</div>`;v.dataset.done=1;log("cut",`컷 문장 ${F.cut} ${F.ko}`,F.cut==="B"?"w":"","cut")}
  if(id==="face"){v.innerHTML=`<img src="refs/${cur.char}_face.png" alt="얼굴 그림">`;v.dataset.done=1;log("face",`얼굴 그림 refs/${cur.char}_face.png 첨부`,"","face")}
  if(id==="prompt"){v.innerHTML=`<div class="txt">${esc(cur.prompt)}</div>`;v.dataset.done=1;log("prompt",`프롬프트 입력 · ${cur.prompt.split("\n").length}줄 · 참고 그림 ${cur.refs.length}장`,"","prompt")}
- if(id==="draw"){if(!v.querySelector("canvas")){v.innerHTML='<canvas width="180" height="263"></canvas>';log("draw",`Qwen-Image-2.1 그리기 시작 · 실제 ${cur.seconds.toFixed(1)}초 · 시드 ${cur.seed}`,"","draw")}denoise(v.querySelector("canvas"),p)}
- if(id==="check"){const r=VD[cur.src_file]||{};const vd=r["판정"]||"기록 없음";v.innerHTML=`<div style="text-align:center;width:100%"><canvas width="160" height="234" id="skc"></canvas><div><span class="verd v-${vd.replace(/ /g,"")}">${vd}</span></div><div class="small mute" style="margin-top:4px">${esc(r["근거"]||"")}</div></div>`;drawSkel(v.querySelector("canvas"));v.dataset.done=1;log("check",`뼈대 검사 · ${vd} · ${esc(r["근거"]||"")}`,vd==="통과"?"g":"w","check")}}
+ if(id==="draw"){if(!v.querySelector("canvas")){v.innerHTML='<div class="gt"><canvas width="180" height="263"></canvas><span class="qtag">local Qwen21로 생성</span></div>';log("draw",`Qwen-Image-2.1 그리기 시작 · 실제 ${cur.seconds.toFixed(1)}초 · 시드 ${cur.seed}`,"","draw")}denoise(v.querySelector("canvas"),p)}
+ if(id==="check"){const r=VD[cur.src_file]||{};const vd=r["판정"]||"기록 없음";v.innerHTML=`<div style="text-align:center;width:100%"><div class="gt"><canvas width="160" height="234" id="skc"></canvas><span class="qtag">local Qwen21로 생성</span></div><div><span class="verd v-${vd.replace(/ /g,"")}">${vd}</span></div><div class="small mute" style="margin-top:4px">${esc(r["근거"]||"")}</div></div>`;drawSkel(v.querySelector("canvas"));v.dataset.done=1;log("check",`뼈대 검사 · ${vd} · ${esc(r["근거"]||"")}`,vd==="통과"?"g":"w","check")}}
 function drawSkel(c){const g=c.getContext("2d"),W=c.width,H=c.height,im=new Image();im.onload=()=>{g.drawImage(im,0,0,W,H);const s=SK[cur.src_file];if(!s)return;const E=[[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[0,1],[0,2],[1,3],[2,4]];
  s.people.forEach(pp=>{const k=pp.kp,sx=W/s.w,sy=H/s.h;g.strokeStyle="#ff6b00";g.lineWidth=2.2;E.forEach(([a,b])=>{if(k[a][2]>.3&&k[b][2]>.3){g.beginPath();g.moveTo(k[a][0]*sx,k[a][1]*sy);g.lineTo(k[b][0]*sx,k[b][1]*sy);g.stroke()}});g.fillStyle="#1971c2";k.forEach(p=>{if(p[2]>.3){g.beginPath();g.arc(p[0]*sx,p[1]*sy,2.6,0,7);g.fill()}})})};im.src=cur.thumb}
 function denoise(c,p){const g=c.getContext("2d"),W=c.width,H=c.height;if(!img.complete||!img.naturalWidth)return;
@@ -175,17 +202,67 @@ function denoise(c,p){const g=c.getContext("2d"),W=c.width,H=c.height;if(!img.co
  g.imageSmoothingEnabled=false;g.drawImage(o,0,0,W,H);const n=document.createElement("canvas");n.width=W;n.height=H;n.getContext("2d").putImageData(noise,0,0);g.globalAlpha=(1-s)**1.3;g.drawImage(n,0,0);g.globalAlpha=1;
  g.fillStyle="rgba(0,0,0,.55)";g.fillRect(0,H-18,W,18);g.fillStyle="#fff";g.font="11px monospace";g.fillText(`단계 ${Math.round(s*25)}/25 (설명용)`,5,H-5)}
 const ORDER={load:0,enc:1,swap:2,den:3,vae:4,save:5};
+// 3부: 모델 안의 계산. 크기 = data/library.json의 w · h, 참고 그림 = TextEncodeQwenImage21(resolution 1024, 32의 배수), VAE 16분의 1
+function outWH(){return[cur.w,cur.h]}
+const STEPS=25,SIG=Array.from({length:STEPS+1},(_,i)=>{const u=1-i/STEPS;return u<=0?0:Math.exp(.69)/(Math.exp(.69)+(1/u-1))});
+const nf=n=>n.toLocaleString("en-US");
+function refGrid(w,h){const r=w/h;return[Math.round(1024*Math.sqrt(r)/32)*2,Math.round(1024/Math.sqrt(r)/32)*2]}
+let OR=[],oNoise=null,oSrc=null,oKey="";
+function oInit(){ if(!$("#blk").children.length)$("#blk").innerHTML="<i></i>".repeat(32);
+ document.querySelectorAll(".op").forEach(e=>{e.classList.remove("on","ok");e.onclick=()=>show(e.dataset.e)});
+ oSrc=null;oKey="";const who=CH.find(x=>x[0]===cur.char)[1];OR=cur.refs.map((r,i)=>({n:i+1,src:r,b:r,g:[64,64]}));
+ $("#conv").innerHTML=OR.map((r,i)=>`<div><img src="${r.src}" alt="" data-i="${i}"><span>→</span><canvas data-i="${i}"></canvas><span>${who} 얼굴 그림<br><b></b></span></div>`).join("")+'<div><span>프롬프트 → 글의 숫자<br>(한 조각마다 값 4,096개)</span></div>';
+ $("#conv").querySelectorAll("img").forEach(im=>{const go=()=>{const i=+im.dataset.i;if(!OR[i]||OR[i].src!==im.getAttribute("src"))return;const g=refGrid(im.naturalWidth,im.naturalHeight);OR[i].g=g;
+   const c=$(`#conv canvas[data-i="${i}"]`);c.width=g[0];c.height=g[1];c.style.imageRendering="pixelated";c.getContext("2d").drawImage(im,0,0,g[0],g[1]);
+   c.parentElement.querySelector("b").textContent=`${g[0]}×${g[1]} = ${nf(g[0]*g[1])}자리`;oSeq()};im.complete&&im.naturalWidth?go():im.onload=go});
+ const [w,h]=outWH(),L=$("#lat");L.width=w/16;L.height=h/16;L.style.width=Math.round(120*Math.min(1.6,w/h))+"px";L.style.imageRendering="pixelated";
+ $("#vaen").textContent=`${w/16}×${h/16}자리 × 값 64개 = ${nf(w*h/4)}개  →  ${w}×${h} 픽셀 × 3색 = ${nf(w*h*3)}개 (12배)`;
+ oSeq()}
+function oSeq(){const [w,h]=outWH(),N=w*h/256,rs=OR.map(r=>r.g[0]*r.g[1]),sum=rs.reduce((a,b)=>a+b,0),T=sum+N,k=94;
+ $("#seq").innerHTML=OR.map((r,i)=>`<i data-w="${rs[i]/T*k}" style="background:#2b8a3e" title="${r.b}">얼굴 그림</i>`).join("")+`<i data-w="6" style="background:#495057">글</i><i data-w="${N/T*k}" class="nz" style="background:var(--cur)">잡음</i>`;
+ $("#seqn").textContent=`얼굴 그림 ${nf(sum)}자리 · 완성될 그림 ${w/16}×${h/16} = ${nf(N)}자리`;oKey=""}
+function oState(){const pr=seg("prompt"),dr=seg("draw");if(!pr||t<pr.start)return{o:""};
+ if(t<pr.end){const k=(t-pr.start)/(pr.end-pr.start);return k<.6?{o:"A",k:k/.6}:{o:"B",k:(k-.6)/.4}}
+ const k=(t-dr.start)/(dr.end-dr.start);if(k<.15)return{o:"B",k:1};if(k<.9){const s=(k-.15)/.75*STEPS,i=Math.min(STEPS-1,Math.floor(s)),q=s-i;return{o:q<.75?"C":"D",i,q}}return k<1?{o:"E",k:(k-.9)/.1}:{o:"Z"}}
+function oImg(){if(oSrc)return oSrc;if(!img.complete||!img.naturalWidth)return null;return oSrc=img}
+function oLat(s){const c=$("#lat"),W=c.width,H=c.height,g=c.getContext("2d",{willReadFrequently:true}),key=W+"x"+H;
+ if(!oNoise||oNoise.key!==key){const a=new Float32Array(W*H*3);for(let i=0;i<a.length;i++)a[i]=128+55*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());oNoise={key,a}}
+ const im=oImg();if(im)g.drawImage(im,0,0,W,H);else{g.fillStyle="#999";g.fillRect(0,0,W,H)}
+ const D=g.getImageData(0,0,W,H);for(let i=0,j=0;i<D.data.length;i+=4)for(let q=0;q<3;q++)D.data[i+q]=(1-s)*D.data[i+q]+s*oNoise.a[j++];g.putImageData(D,0,0)}
+function oSig(i){const c=$("#sig"),g=c.getContext("2d"),X=n=>22+n/STEPS*160,Y=v=>102-v*90;g.clearRect(0,0,190,120);g.strokeStyle="#ddd";g.beginPath();g.moveTo(22,8);g.lineTo(22,102);g.lineTo(184,102);g.stroke();
+ g.fillStyle="#77727b";g.font="10px monospace";g.fillText("1",10,15);g.fillText("0",10,105);g.fillText("0번",20,115);g.fillText("25번",160,115);
+ g.strokeStyle="#bbb";g.beginPath();SIG.forEach((v,n)=>n?g.lineTo(X(n),Y(v)):g.moveTo(X(n),Y(v)));g.stroke();
+ g.strokeStyle="#2b6cb0";g.lineWidth=2.5;g.beginPath();for(let n=0;n<=i;n++)n?g.lineTo(X(n),Y(SIG[n])):g.moveTo(X(n),Y(SIG[n]));g.stroke();g.lineWidth=1;g.fillStyle="#2b6cb0";g.beginPath();g.arc(X(i),Y(SIG[i]),4,0,7);g.fill()}
+function oRender(){const S=oState();
+ const O="ABCDE",at=S.o==="Z"?5:O.indexOf(S.o);[...O].forEach((x,i)=>{$("#o"+x).classList.toggle("on",i===at);$("#o"+x).classList.toggle("ok",i<at||(at===2&&S.i>0&&i===3))});
+ // 1 · 숫자판으로 줄이기
+ const cs=[...document.querySelectorAll("#conv canvas")],vis=S.o===""?0:S.o==="A"?S.k*(cs.length+.5):99;cs.forEach((c,i)=>c.style.opacity=Math.max(.06,Math.min(1,vis-i)));
+ // 2 · 잇기
+ const sq=[...document.querySelectorAll("#seq i")],n=S.o===""||S.o==="A"?0:S.o==="B"?Math.ceil(S.k*sq.length):sq.length;sq.forEach((e,i)=>{e.style.width=i<n?e.dataset.w+"%":"0";e.classList.toggle("keep",!e.classList.contains("nz")&&(S.i>0||at>3))});
+ // 3 · 32층
+ const st=S.i??(at>3?STEPS-1:-1),q=S.o==="C"?S.q/.75*32:st>=0?32:0,b=Math.floor(q);
+ [...$("#blk").children].forEach((e,i)=>{e.className=S.o==="C"&&i===b?"h":i<b?"f":""});
+ $("#blkn").textContent=st<0?"차례를 기다리는 중":S.o==="C"?`${st+1}번째 · ${Math.min(32,b+1)}층 · ${q-b<.5?"어텐션: 앞의 글과 참고 그림, 다른 자리에서 값을 모음":"피드포워드: 자리마다 값을 다시 계산"}${st?" · 글과 참고 그림은 저장해 둔 값을 다시 씀(메모리에 여유가 있을 때)":" · 글과 참고 그림도 함께 계산"}`:`${st+1}번째 · 32층을 모두 지남`;
+ // 4 · 잡음 빼기
+ const dn=S.o==="D"||at>3?st+1:Math.max(0,st),key=[cur.id,dn,!!oImg()].join();
+ if(key!==oKey){oKey=key;oLat(SIG[dn]);oSig(dn);const v=s=>(s*1+(1-s)*.2),a=Math.max(0,dn-1);
+  $("#stpn").innerHTML=dn?`남은 잡음 ${SIG[a].toFixed(3)} → <b>${SIG[dn].toFixed(3)}</b><br>한 자리의 값(예시):<br>${v(SIG[a]).toFixed(3)} − ${(SIG[a]-SIG[dn]).toFixed(3)}×0.8<br>= <b>${v(SIG[dn]).toFixed(3)}</b> (완성값 0.2)`:"남은 잡음 1.000<br>한 자리의 값(예시): 1.000<br>완성값 0.2, 차이 0.8"}
+ if(at===0)log("o_a","3부 · VAE 인코더: 참고 그림 "+OR.length+"장 → 숫자판","","o_a");
+ if(at===1)log("o_b","3부 · 참고 그림 · 글 · 잡음을 한 줄로 이음","","o_b");
+ if(at>=2){log("o_c","3부 · 본체 32층 계산 시작 (25번 되풀이)","","o_c")}
+ if(S.i>0||at>3)log("o_d","3부 · 잡음을 조금 빼고 되풀이","","o_d");
+ if(at>=4)log("o_e",`3부 · VAE 디코더: ${outWH().map(x=>x/16).join("×")} 숫자판 → ${outWH().join("×")} 그림`,"","o_e")}
 function seg(id){return timeline.find(s=>s.id===id)}
 function mPhase(){const pr=seg("prompt"),dr=seg("draw");if(t<pr.start)return["load",t/pr.start];if(t<pr.end)return["enc",(t-pr.start)/(pr.end-pr.start)];const k=(t-dr.start)/(dr.end-dr.start);if(t<dr.end){if(k<.15)return["swap",k/.15];if(k<.9)return["den",(k-.15)/.75];return["vae",(k-.9)/.1]}return["save",1]}
 function mRender(){const [ph,k]=mPhase();document.querySelectorAll("#phL span").forEach(e=>{e.classList.toggle("on",e.dataset.p===ph);e.classList.toggle("ok",ORDER[e.dataset.p]<ORDER[ph])});
- let te=0,dm=0,va=0;if(ph==="load")te=9.35*Math.min(1,k*1.2);else if(ph==="enc")te=9.35;else if(ph==="swap"){te=9.35*(1-k);dm=7.26*k}else if(ph==="den")dm=7.26;else{dm=7.26;va=.68}
+ let te=0,dm=0,va=0;if(ph==="load")te=9.35*Math.min(1,k*1.2);else if(ph==="enc"){te=9.35;va=.68}else if(ph==="swap"){te=9.35*(1-k);dm=7.26*k}else if(ph==="den")dm=7.26;else{dm=7.26;va=.68}
  let x0=0,B=[];const add=(v,c,l)=>{if(v>.01){B.push(`<i style="left:${x0/16*100}%;width:${v/16*100}%;background:${c}">${v>2?l:""}</i>`);x0+=v}};add(te,"#868e96","글 이해 "+te.toFixed(1)+"GB");add(dm,"#2b6cb0","그림 모델 "+dm.toFixed(1)+"GB");add(va,"#2f9e44","VAE");
  $("#vbar").innerHTML=B.join("");$("#vuse").textContent="모델 파일 "+(te+dm+va).toFixed(1)+" / 16 GB";$("#vnote").textContent={load:"글 이해 모델 올리는 중",enc:"글 · 그림 읽는 중",swap:"글 이해 모델 내리고 그림 모델 올림",den:"잡음 걷는 중",vae:"그림으로 푸는 중",save:"저장 끝"}[ph];
  $("#fTE").classList.toggle("up",te>.01);$("#fDM").classList.toggle("up",dm>.01);$("#fVA").classList.toggle("up",va>.01);
  const busy=ph==="den"?.85:ph==="enc"?.45:ph==="vae"?.3:0;document.querySelectorAll("#sm i").forEach(e=>e.classList.toggle("h",Math.random()<busy));
  $("#gStep").textContent=ph==="den"?`${Math.min(25,Math.floor(k*25)+1)} / 25`:(ph==="vae"||ph==="save")?"25 / 25":"–";
- if(t>0)log("m_"+ph,{load:"VRAM · 글 이해 모델 9.35GB 올림 (세 파일 17.3GB > 16GB)",enc:"글 이해 모델이 프롬프트와 얼굴 그림을 숫자로 바꿈",swap:"VRAM · 글 이해 모델 내리고 그림 모델 7.26GB 올림",den:"잡음 걷기 · 25단계 · SM 36개 작업",vae:`VAE로 그림 풀기 · 저장 ${cur.w}×${cur.h}`,save:`저장 · 생성 로그 ${cur.seconds.toFixed(1)}초`}[ph],"","m_"+ph)}
+ if(t>0)log("m_"+ph,{load:"VRAM · 글 이해 모델 9.35GB 올림 (세 파일 17.3GB > 16GB)",enc:"글 이해 모델과 VAE가 프롬프트와 얼굴 그림을 숫자로 바꿈",swap:"VRAM · 글 이해 모델 내리고 그림 모델 7.26GB 올림",den:"잡음 걷기 · 25단계 · SM 36개 작업",vae:`VAE로 그림 풀기 · 저장 ${cur.w}×${cur.h}`,save:`저장 · 생성 로그 ${cur.seconds.toFixed(1)}초`}[ph],"","m_"+ph)}
 function render(){$("#prog").style.width=(total()?t/total()*100:0)+"%";$("#clk").textContent=t.toFixed(1)+"초";let c="대기";
  for(const sg of timeline){const el=$("#s_"+sg.id);if(t>=sg.start&&t<sg.end){el.classList.add("act");el.classList.remove("done");c=STN.find(x=>x.id===sg.id).t;paint(sg.id,(t-sg.start)/(sg.end-sg.start))}else if(t>=sg.end){el.classList.remove("act");el.classList.add("done");paint(sg.id,1)}}
- if(t>=total()&&total())c="완료";$("#cur").textContent=c;mRender()}
+ if(t>=total()&&total())c="완료";$("#cur").textContent=c;mRender();oRender()}
 </script></body></html>

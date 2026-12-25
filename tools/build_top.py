@@ -91,7 +91,7 @@ def process():
 def examples():
     def card(i, cap):
         vd = verd(i)
-        return f'<figure><img src="{i["thumb"]}" alt="{i["id"]}" loading="lazy"><figcaption>{cap}<br><span class="vb v-{vd.replace(" ", "")}">{vd}</span></figcaption></figure>'
+        return f'<figure><div class="gt"><img src="{i["thumb"]}" alt="{i["id"]}" loading="lazy"><span class="qtag">local Qwen21로 생성</span></div><figcaption>{cap}<br><span class="vb v-{vd.replace(" ", "")}">{vd}</span></figcaption></figure>'
     cams = {c["id"]: c["ko"] for c in PP["cameras"]}
     row1 = [i for i in L if i["char"] == "haru" and i["pose_id"] == "P04" and i["cut"] == "A"]
     row1.sort(key=lambda i: i["camera_id"])
@@ -136,7 +136,7 @@ CSS = """<style>
 #ovp.touring .ed{opacity:.2}#ovp.touring .ed.flow{opacity:1;stroke-dasharray:7 6;animation:edflow 1s linear infinite;stroke-width:2.6}@keyframes edflow{to{stroke-dashoffset:-26}}#avp{transition:transform .5s ease,opacity .3s}
 .exb{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.exh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.exh span{color:var(--mute);font-size:13px}
 .exr4,.exr6{display:grid;gap:10px;margin-top:8px}.exr4{grid-template-columns:repeat(4,1fr)}.exr6{grid-template-columns:repeat(6,1fr)}
-.exb figure{margin:0;text-align:center}.exb img{width:100%;border-radius:8px;background:#f6f5f2}.exb figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.exb figure{margin:0;text-align:center}.exb img{width:100%;border-radius:8px;background:#f6f5f2}.gt{position:relative}.gt img{display:block}.exb figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .vb{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:999px;color:#fff;font-size:11px}.v-통과{background:#2f9e44}.v-사람확인{background:#e67700}.v-다시뽑기{background:#c92a2a}
 .refmore{margin:10px 0 12px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #2b6cb0;border-radius:10px;background:var(--panel,#fff);font-size:13.5px;line-height:1.6}.refmore b{display:block;margin-bottom:2px}.refmore a{display:block;color:#1971c2;font-weight:600}
 .rtp{border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:14px;margin:6px 0 10px}.rtp th,.rtp td{padding:6px 14px;border-bottom:1px solid var(--line);text-align:left}.rtp tfoot th,.rtp tfoot td{font-weight:700}

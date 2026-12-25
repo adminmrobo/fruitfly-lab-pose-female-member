@@ -68,6 +68,17 @@ button.on{background:var(--fg);color:#fff;border-color:var(--fg)}button.run{back
 .stn .n{font-family:var(--mono);font-size:12px;color:var(--mute)}.stn h3{font-size:15px;margin:2px 0}.stn .sub{font-size:12px;color:var(--mute);min-height:34px}
 .stn .vis{flex:1;display:flex;align-items:center;justify-content:center;margin-top:6px;min-height:160px;position:relative}
 .stn .vis img,.stn canvas{max-width:100%;max-height:220px;border-radius:8px;display:block}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}.ops .op:last-child{grid-column:1/-1}@media(max-width:900px){.ops{grid-template-columns:1fr}}.ops .fac,.op{min-width:0}.conv div{min-width:0}.op{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;cursor:pointer;transition:border-color .2s,box-shadow .2s;background:#fff;font:inherit}
+.op.on{border-color:var(--cur);box-shadow:0 0 0 3px color-mix(in oklab,var(--cur) 18%,transparent)}.op.ok{border-color:color-mix(in oklab,var(--cur) 45%,#fff)}
+.op h4{margin:0;font-size:14px}.op p{margin:2px 0 6px;font-size:12.5px;color:var(--mute);line-height:1.5}.op .num{font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--fg);overflow-wrap:anywhere}
+.conv{display:flex;flex-wrap:wrap;gap:8px 14px}.conv div{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--mute)}.conv canvas,.conv img{height:46px;width:auto;border-radius:4px;display:block}
+.seq{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid #ddd;background:#f3f1ee}.seq i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #fff;width:0;transition:width .35s,opacity .3s}.seq i.keep{opacity:.45}
+.blk{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:4px 0 6px}.blk i{height:16px;border-radius:2px;background:#e6e2dc}.blk i.f{background:color-mix(in oklab,var(--cur) 45%,#fff)}.blk i.h{background:var(--cur)}
+.stp{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center}.stp canvas{border-radius:6px;display:block}.stp figure{margin:0;text-align:center;font-size:11px;color:var(--mute)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2 figure{margin:0;text-align:center;font-size:12px;color:var(--mute);line-height:1.45}.two2 canvas{width:100%;max-width:150px;border-radius:6px;display:block;margin:0 auto 4px}
+.kt{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45}.kt th,.kt td{border-bottom:1px solid var(--line);padding:4px 5px;text-align:left;vertical-align:top}.kt th{color:var(--mute);font-weight:500}.kt .u{color:var(--mute)}
+@media(max-width:720px){.stp{grid-template-columns:auto auto}.stp .num{grid-column:1/-1}}
+.gt{position:relative;display:inline-block;max-width:100%}.gt .qtag{position:absolute;top:6px;right:6px;max-width:calc(100% - 12px);font-family:var(--mono);font-size:9.5px;line-height:1.4;background:rgba(29,27,32,.78);color:#f1e9d2;padding:1px 6px;border-radius:4px;pointer-events:none}
 .stn.act{border-color:var(--cur);box-shadow:0 0 0 4px color-mix(in oklab,var(--cur) 22%,transparent);transform:translateY(-3px)}
 .stn.done{border-color:color-mix(in oklab,var(--cur) 55%,#fff)}.stn.done::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--cur);font-weight:700}
 .txt{font-family:var(--mono);font-size:11px;line-height:1.4;background:#faf9f7;border:1px solid #eee;border-radius:6px;padding:6px;width:100%;max-height:210px;overflow:auto;white-space:pre-wrap}
@@ -81,12 +92,14 @@ button.on{background:var(--fg);color:#fff;border-color:var(--fg)}button.run{back
 #log .t{color:var(--mute);flex:0 0 46px}#log .w{color:var(--warn);font-weight:600}#log .g{color:var(--ok)}
 #exp h3{margin:0 0 6px;font-size:15px}#exp p{margin:6px 0}
 footer{max-width:1360px;margin:16px auto 30px;padding:0 28px;font-size:13px;color:var(--mute)}
+body.efull .i18n-pick,body.efull #i18nBanner{display:none!important}
 body.efull .intro,body.efull footer{display:none}body.efull .wrap{padding-top:4px;padding-bottom:8px}
 @media(max-width:1100px){.line{grid-template-columns:repeat(4,1fr)}.row2{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.wrap,.ctl .in,footer{padding-left:14px;padding-right:14px}.line{grid-template-columns:1fr 1fr}.lower,.row2{grid-template-columns:1fr}.stn{min-height:240px}}
 </style>
+
 <link rel="alternate" hreflang="ko" href="process.html"><link rel="alternate" hreflang="en" href="process.en.html"><link rel="alternate" hreflang="zh-CN" href="process.zh.html"><link rel="alternate" hreflang="ja" href="process.ja.html"><link rel="alternate" hreflang="uz" href="process.uz.html"><link rel="alternate" hreflang="ru" href="process.ru.html"><link rel="alternate" hreflang="vi" href="process.vi.html"><link rel="alternate" hreflang="x-default" href="process.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<script src="i18n/data_text.js"></script><style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <div class="wrap intro"><div class="mute small">Fruit Fly Lab · Pose Prompt Library · Process Simulator</div>
 <h1>Как создаётся одна картинка позы</h1>
 <p class="lede">Выберите персонажа, позу, камеру и кадр и нажмите <b>▶ Запуск</b>: фразы соберутся в промпт, локальный GPU создаст изображение, и шаги будут загораться в порядке до проверки скелета. <a href="index.html">← В библиотеку</a></p></div>
@@ -108,18 +121,32 @@ body.efull .intro,body.efull footer{display:none}body.efull .wrap{padding-top:4p
 <div class="gauge"><span>Шаг <b id="gStep">–</b></span><span>Запрошенный размер <b>1024×1536</b></span><span>Размер сохранения <b id="gSize">–</b></span><span>Реальное время генерации <b id="gSec">–</b></span><span>Сид <b id="gSeed">–</b></span></div></div>
 <h2 class="part">Часть 2 · какие фразы и в каком порядке вошли<small>четыре фразы → промпт → картинка → проверка скелета</small></h2>
 <div class="line" id="line"></div>
+<h2 class="part" id="p3h">Часть 3 · Вычисления внутри модели<small>Идут по тем же часам · нажмите на блок, и ниже откроется пояснение</small></h2>
+<div class="fac" id="opL"><h3>Qwen-Image-2.1 — по опубликованной структуре</h3><div class="who">Картинку рисует основная модель — диффузионный Transformer (DiT, 7 млрд значений · 32 слоя). VAE работает до и после неё и переводит картинки в числа и обратно.</div><div class="ops">
+<div class="op" id="oA" data-e="o_a"><h4>1 · Перевести картинки и текст в числа</h4><p>Первая половина VAE (кодировщик) уменьшает опорную картинку до числовой сетки, ширина и высота которой в 16 раз меньше, а модель понимания текста переводит промпт в числа.</p><div class="conv" id="conv"></div></div>
+<div class="op" id="oB" data-e="o_b"><h4>2 · Соединить в один ряд</h4><p>Опорные картинки · текст · шум по порядку соединяются в один ряд и подаются в основную модель. Длины показаны в реальной пропорции (длина текста не измерялась и условна).</p><div class="seq" id="seq"></div><div class="num" id="seqn"></div></div>
+<div class="op" id="oC" data-e="o_c"><h4>3 · Пройти по порядку 32 слоя</h4><p>В каждом слое два вычисления. Сначала собираются значения со связанных между собой позиций (внимание), затем значение в каждой позиции вычисляется заново (сеть прямого распространения).</p><div class="blk" id="blk"></div><div class="num" id="blkn"></div></div>
+<div class="op" id="oD" data-e="o_d"><h4>4 · Убрать немного шума и повторить (25 раз)</h4><p>После 32 слоёв модель выдаёт, «в какую сторону и насколько исправить». Исправляется ровно столько, и всё возвращается к шагу 3.</p>
+<div class="stp"><figure><canvas id="lat"></canvas>Числовая сетка (для пояснения)</figure><figure><canvas id="sig" width="190" height="120"></canvas>Доля оставшегося шума</figure><div class="num" id="stpn"></div></div></div>
+<div class="op" id="oE" data-e="o_e"><h4>5 · Превратить числовую сетку обратно в картинку</h4><p>Вторая половина VAE (декодер) увеличивает числовую сетку в 16 раз по ширине и высоте и получает пиксельную картинку.</p><div class="num" id="vaen"></div></div>
+</div></div>
 <div class="lower"><div class="box"><h2>Журнал событий</h2><div id="log"><div class="mute" style="cursor:default">После нажатия «▶ Запуск» события будут появляться по порядку. Нажмите на строку, чтобы открыть пояснение.</div></div></div>
 <div class="box" id="exp"><h2>Пояснение</h2><p class="mute">Нажмите на строку журнала слева. Значения берутся из data/library.json · pose_prompts.json · skeletons.json · pose_check.csv.</p></div></div>
 </div>
-<footer>Текст · Ан Санвон (генеральный директор M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о авторе</a> · Реальные значения: размер файлов моделей · 36 SM · 25 шагов · размер изображения · время генерации · сид · вердикт. Для наглядности: доли времени между шагами · индикаторы SM · картинка снятия шума (готовое изображение с добавленным и затем снятым шумом).</footer>
+<footer>Текст · Ahn Sangsun (генеральный директор M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о авторе</a> · Реальные значения: размер файлов моделей · 36 SM · 25 шагов · размер изображения · время генерации · сид · вердикт. Для наглядности: доли времени между шагами · индикаторы SM · картинка снятия шума (готовое изображение с добавленным и затем снятым шумом).<br>Источники по структуре Qwen-Image-2.1: <a href="https://github.com/QwenLM/Qwen-Image-2.1">QwenLM/Qwen-Image-2.1</a> · <a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a>, исполняемый код (comfy/ldm/qwen_image21 · nodes_qwen.py) · <a href="https://arxiv.org/abs/2612.18943">статья о Qwen-Image-2.1</a>.</footer>
 <script>
 const EFULL=new URLSearchParams(location.search).get("embed")==="full";
 if(EFULL){document.body.classList.add("efull");const send=()=>{const e=document.querySelector(".lower");parent.postMessage({poseSimHeight:Math.ceil(e.getBoundingClientRect().bottom+scrollY+16)},"*")};new ResizeObserver(send).observe(document.body);addEventListener("load",send);document.querySelectorAll("a").forEach(a=>a.target="_top")}
 const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const CH=[["haru","Хару"],["sia","Сия"],["moa","Моа"],["teacher","Учитель рисования"]];
 const STN=[{id:"pose",t:"Фраза позы",s:"одна из P01–P06"},{id:"cam",t:"Фраза камеры",s:"одна из C1–C4"},{id:"cut",t:"Фраза кадра",s:"A — в полный рост · B — от плеч вниз"},{id:"face",t:"Картинка лица персонажа",s:"1 референс + описание персонажа"},{id:"prompt",t:"Собранный промпт",s:"Полный текст, реально переданный модели"},{id:"draw",t:"Рисование",s:"От шума к картинке (для наглядности)"},{id:"check",t:"Проверка скелета",s:"Пропорции и поза по 17 точкам суставов"}];
-const DUR={pose:1.4,cam:1.4,cut:1.4,face:1.4,prompt:2.2,draw:5,check:2.2};
-const EXP={pose:["Фраза позы","Шесть поз записаны одной английской фразой на каждую, с «she», поэтому их можно применить к любой женской героине. Исходник — data/pose_prompts.json."],
+const DUR={pose:1.4,cam:1.4,cut:1.4,face:1.4,prompt:4,draw:12,check:2.2};
+const EXP={o_a:["1 · Перевести картинки и текст в числа","Опорные картинки попадают в два места. Модель понимания текста (Qwen3-VL 8B) читает промпт, глядя на опорные картинки. Кодировщик VAE уменьшает те же картинки до числовых сеток. Например, картинка 1024×1024 превращается в 64×64 = 4,096 позиций, по 64 значения в каждой. В основную модель поступают <b>числа текста, созданные моделью понимания текста</b>, и <b>числовые сетки опорных картинок, созданные VAE</b>. Форма лица и цвет волос Хару передаются через эти сетки."],
+o_b:["2 · Соединить в один ряд","Позиции опорных картинок, текст и шум соединяются в этом порядке в один ряд. Вначале все позиции будущей картинки — шум. Текст и опорные картинки не видят шум, стоящий после них, а позиции шума видят весь текст и все опорные картинки перед собой. Поэтому результаты для текста и опорных картинок одинаковы на каждом шаге. Если памяти достаточно, значения, вычисленные на первом шаге, сохраняются и используются снова."],
+o_c:["3 · Пройти по порядку 32 слоя","В одном слое два вычисления. <b>Внимание</b> числом определяет, насколько каждая позиция связана с другими, и берёт больше значений там, где связь сильнее. Если у двух позиций со связью 0.7 и 0.3 значения 10 и 20, берётся 0.7×10 + 0.3×20 = 13 (пример). <b>Сеть прямого распространения</b> заново вычисляет собранное значение отдельно в каждой позиции. Именно во внимании позиции шума берут значения из картинки лица Хару."],
+o_d:["4 · Убрать немного шума и повторить","Посмотрим на значение в одной позиции. Если шум равен 1.0, а готовое значение 0.2, разница составляет 0.8. Основная модель оценивает эту разницу. Когда доля оставшегося шума падает с 1.00 до 0.98, вычитается 0.02×0.8 = 0.016 и получается 0.984. После 25 таких исправлений значение доходит до 0.2. Оценка не всегда точна, поэтому исправление делается не сразу, а по частям. Этот способ называется flow matching (согласование потоков); в широком смысле его относят к диффузионным моделям. 1.0 и 0.2 — значения для примера."],
+o_e:["5 · Превратить числовую сетку обратно в картинку","В числовой сетке картинки 832×1216 есть 52×76 = 3,952 позиции по 64 значения, всего 252,928. В пиксельной картинке, даже если считать только красный · зелёный · синий, 3,035,136 значений. Основная модель работает только с числами, которых в 12 раз меньше, а развёртыванием в пиксели занимается декодер VAE. Тонкие линии, например глаза и волосы, зависят и от этого этапа."],
+pose:["Фраза позы","Шесть поз записаны одной английской фразой на каждую, с «she», поэтому их можно применить к любой женской героине. Исходник — data/pose_prompts.json."],
 cam:["Фраза камеры","Камера бывает четырёх видов: уровень глаз (C1), сверху вниз (C2), снизу вверх (C3), от пола вверх (C4). C4 получилась менее низкой, чем запрошено — примерно чуть ниже C3."],
 cut:["Фраза кадра","Кадр A запрашивал от макушки до обуви, кадр B — «от плеч вниз до обуви». Однако из 96 изображений кадра B лицо обрезано только в 2, а 94 получились в полный рост."],
 face:["Картинка лица персонажа","Для каждого персонажа добавлены картинка лица (refs/*_face.png) и текстовое описание (причёска, одежда). Картинка лица задаёт только черты, а одежду и позу задаёт текст."],
@@ -127,7 +154,7 @@ prompt:["Собранный промпт","Реально переданный �
 draw:["Рисование","Диффузионная модель начинает с шума и за 25 шагов снимает его, создавая картинку. Изображение на экране — наглядная имитация: готовая картинка с добавленным и затем снятым шумом, а не реальный промежуточный шаг."],
 check:["Проверка скелета","По готовому изображению находятся 17 точек суставов, и измеряются рост в головах и длина ног. Если выходит «как ребёнок» — «переделать»; если на границе или ракурс крайний — «проверить человеком»; остальное — «проходит». Из 192 изображений: 159 проходят · 27 проверить человеком · 6 переделать."],
 m_load:["Загрузка файлов","Три файла моделей вместе весят около 17.3 ГБ, а видеопамять 16 ГБ, поэтому всё сразу не помещается. Сначала загружаем модель понимания текста."],
-m_enc:["Текст и образ лица в числа","Модель понимания текста (Qwen3-VL 8B) читает промпт и картинку лица и превращает их в набор чисел для модели изображений."],
+m_enc:["Текст и образ лица в числа","Модель понимания текста (Qwen3-VL 8B) читает промпт вместе с картинкой лица и переводит промпт в числа. Картинка лица проходит и через VAE и становится числовой сеткой, а модель изображений получает оба вида чисел. Подробные вычисления — в части 3."],
 m_swap:["Смена памяти","Выгружаем модель понимания текста, которая отработала, и загружаем модель изображений. ComfyUI делает это автоматически. Порядок и доли времени — для наглядности."],
 m_den:["Снятие шума","Модель изображений снимает шум за 25 шагов (настройка high-steps25). Основное время уходит здесь. У RTX 5060 Ti 36 SM."],
 m_vae:["Раскодирование в картинку","VAE (0.68 ГБ) разворачивает набор чисел в пиксельную картинку. Запрашивали 1024×1536, сохранили 832×1216."],
@@ -152,12 +179,13 @@ function setup(){if(!LIB.length)return;run=false;
  history.replaceState(null,"",`#${ch}-${psel.value}-${csel.value}-${ksel.value}`);
  timeline=[];let s=0;for(const st of STN){timeline.push({id:st.id,start:s,end:s+DUR[st.id]});s+=DUR[st.id]}
  $("#line").innerHTML=STN.map((st,i)=>`<div class="stn" id="s_${st.id}"><div class="n">${i+1}</div><h3>${st.t}</h3><div class="sub">${st.s}</div><div class="vis"></div></div>`).join("");
- img=new Image();img.src=cur.image;noise=null;
- $("#slot").textContent=cur.id;$("#sec").textContent=cur.seconds.toFixed(1)+"И";$("#gSec").textContent=cur.seconds.toFixed(1)+"с (журнал)";$("#gSize").textContent=cur.w+"×"+cur.h;$("#gSeed").textContent=cur.seed;
+ img=new Image();img.onload=()=>{if(!run)render()};img.src=cur.image;noise=null;
+ $("#slot").textContent=cur.id;$("#sec").textContent=cur.seconds.toFixed(1)+" с";$("#gSec").textContent=cur.seconds.toFixed(1)+" с (журнал)";$("#gSize").textContent=cur.w+"×"+cur.h;$("#gSeed").textContent=cur.seed;
  if(!$("#sm").children.length)$("#sm").innerHTML="<i></i>".repeat(36);reset()}
-function reset(){t=0;logged=new Set();$("#log").innerHTML="";document.querySelectorAll(".stn").forEach(e=>{e.classList.remove("act","done");const v=e.querySelector(".vis");v.innerHTML="";delete v.dataset.done});$("#exp").innerHTML='<h2>Пояснение</h2><p class="mute">После нажатия «▶ Запуск» события будут появляться на каждом шаге. Нажмите на строку, чтобы открыть пояснение.</p>';render()}
+function reset(){t=0;logged=new Set();$("#log").innerHTML="";document.querySelectorAll(".stn").forEach(e=>{e.classList.remove("act","done");const v=e.querySelector(".vis");v.innerHTML="";delete v.dataset.done});$("#exp").innerHTML='<h2>Пояснение</h2><p class="mute">После нажатия «▶ Запуск» события будут появляться на каждом шаге. Нажмите на строку, чтобы открыть пояснение.</p>';oInit();render()}
 function tick(now){if(!run)return;t+=(now-last)/1000*spd;last=now;if(t>=total()){t=total();run=false}render();if(run)requestAnimationFrame(tick)}
-function log(key,txt,kind,exp){if(logged.has(key))return;logged.add(key);const el=document.createElement("div");el.innerHTML=`<span class="t">${t.toFixed(1)}s</span><span class="${kind||""}">${txt}</span>`;el.onclick=()=>{document.querySelectorAll("#log div").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");const e=EXP[exp];if(e)$("#exp").innerHTML=`<h2>Пояснение</h2><h3>${e[0]}</h3><p>${e[1]}</p>`};$("#log").appendChild(el);$("#log").scrollTop=1e6;if(kind==="w"||!$("#log .sel"))el.click()}
+function log(key,txt,kind,exp){if(logged.has(key))return;logged.add(key);const el=document.createElement("div");el.innerHTML=`<span class="t">${t.toFixed(1)}s</span><span class="${kind||""}">${txt}</span>`;el.onclick=()=>{document.querySelectorAll("#log div").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");show(exp)};$("#log").appendChild(el);$("#log").scrollTop=1e6;if(kind==="w"||!$("#log .sel"))el.click()}
+function show(k){const e=EXP[k];if(e)$("#exp").innerHTML=`<h2>Пояснение</h2><h3>${e[0]}</h3><p>${e[1]}</p>`}
 function paint(id,p){const v=$("#s_"+id+" .vis");if(v.dataset.done&&id!=="draw")return;
  const P=PP.poses.find(x=>x.id===cur.pose_id),C=PP.cameras.find(x=>x.id===cur.camera_id),F=PP.frames.find(x=>x.cut===cur.cut);
  if(id==="pose"){v.innerHTML=`<div class="txt"><span class="ko">${P.id} ${P.ko} — ${P.ko_desc}</span>${esc(P.prompt)}</div>`;v.dataset.done=1;log("pose",`Фраза позы ${P.id} ${P.ko}`,"","pose")}
@@ -165,8 +193,8 @@ function paint(id,p){const v=$("#s_"+id+" .vis");if(v.dataset.done&&id!=="draw")
  if(id==="cut"){v.innerHTML=`<div class="txt"><span class="ko">Кадр ${F.cut} ${F.ko} — ${F.ko_desc}</span>${esc(F.prompt)}</div>`;v.dataset.done=1;log("cut",`Фраза кадра ${F.cut} ${F.ko}`,F.cut==="B"?"w":"","cut")}
  if(id==="face"){v.innerHTML=`<img src="refs/${cur.char}_face.png" alt="Картинка лица">`;v.dataset.done=1;log("face",`Картинка лица refs/${cur.char}_face.png прикреплена`,"","face")}
  if(id==="prompt"){v.innerHTML=`<div class="txt">${esc(cur.prompt)}</div>`;v.dataset.done=1;log("prompt",`Ввод промпта · ${cur.prompt.split("\n").length} строк · референсов ${cur.refs.length}`,"","prompt")}
- if(id==="draw"){if(!v.querySelector("canvas")){v.innerHTML='<canvas width="180" height="263"></canvas>';log("draw",`Qwen-Image-2.1 начинает рисовать · реально ${cur.seconds.toFixed(1)} с · сид ${cur.seed}`,"","draw")}denoise(v.querySelector("canvas"),p)}
- if(id==="check"){const r=VD[cur.src_file]||{};const vd=r["판정"]||"нет записи";v.innerHTML=`<div style="text-align:center;width:100%"><canvas width="160" height="234" id="skc"></canvas><div><span class="verd v-${vd.replace(/ /g,"")}">${vd}</span></div><div class="small mute" style="margin-top:4px">${esc(r["근거"]||"")}</div></div>`;drawSkel(v.querySelector("canvas"));v.dataset.done=1;log("check",`Проверка скелета · ${vd} · ${esc(r["근거"]||"")}`,vd==="Прошло"?"g":"w","check")}}
+ if(id==="draw"){if(!v.querySelector("canvas")){v.innerHTML='<div class="gt"><canvas width="180" height="263"></canvas><span class="qtag">Локально · Qwen21</span></div>';log("draw",`Qwen-Image-2.1 начинает рисовать · реально ${cur.seconds.toFixed(1)} с · сид ${cur.seed}`,"","draw")}denoise(v.querySelector("canvas"),p)}
+ if(id==="check"){const r=VD[cur.src_file]||{};const vd=r["판정"]||"нет записи";v.innerHTML=`<div style="text-align:center;width:100%"><div class="gt"><canvas width="160" height="234" id="skc"></canvas><span class="qtag">Локально · Qwen21</span></div><div><span class="verd v-${vd.replace(/ /g,"")}">${vd}</span></div><div class="small mute" style="margin-top:4px">${esc(r["근거"]||"")}</div></div>`;drawSkel(v.querySelector("canvas"));v.dataset.done=1;log("check",`Проверка скелета · ${vd} · ${esc(r["근거"]||"")}`,vd==="Прошло"?"g":"w","check")}}
 function drawSkel(c){const g=c.getContext("2d"),W=c.width,H=c.height,im=new Image();im.onload=()=>{g.drawImage(im,0,0,W,H);const s=SK[cur.src_file];if(!s)return;const E=[[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[0,1],[0,2],[1,3],[2,4]];
  s.people.forEach(pp=>{const k=pp.kp,sx=W/s.w,sy=H/s.h;g.strokeStyle="#ff6b00";g.lineWidth=2.2;E.forEach(([a,b])=>{if(k[a][2]>.3&&k[b][2]>.3){g.beginPath();g.moveTo(k[a][0]*sx,k[a][1]*sy);g.lineTo(k[b][0]*sx,k[b][1]*sy);g.stroke()}});g.fillStyle="#1971c2";k.forEach(p=>{if(p[2]>.3){g.beginPath();g.arc(p[0]*sx,p[1]*sy,2.6,0,7);g.fill()}})})};im.src=cur.thumb}
 function denoise(c,p){const g=c.getContext("2d"),W=c.width,H=c.height;if(!img.complete||!img.naturalWidth)return;
@@ -175,17 +203,67 @@ function denoise(c,p){const g=c.getContext("2d"),W=c.width,H=c.height;if(!img.co
  g.imageSmoothingEnabled=false;g.drawImage(o,0,0,W,H);const n=document.createElement("canvas");n.width=W;n.height=H;n.getContext("2d").putImageData(noise,0,0);g.globalAlpha=(1-s)**1.3;g.drawImage(n,0,0);g.globalAlpha=1;
  g.fillStyle="rgba(0,0,0,.55)";g.fillRect(0,H-18,W,18);g.fillStyle="#fff";g.font="11px monospace";g.fillText(`Шаг ${Math.round(s*25)}/25 (для наглядности)`,5,H-5)}
 const ORDER={load:0,enc:1,swap:2,den:3,vae:4,save:5};
+// 3부: 모델 안의 계산. 크기 = data/library.json의 w · h, 참고 그림 = TextEncodeQwenImage21(resolution 1024, 32의 배수), VAE 16분의 1
+function outWH(){return[cur.w,cur.h]}
+const STEPS=25,SIG=Array.from({length:STEPS+1},(_,i)=>{const u=1-i/STEPS;return u<=0?0:Math.exp(.69)/(Math.exp(.69)+(1/u-1))});
+const nf=n=>n.toLocaleString("en-US");
+function refGrid(w,h){const r=w/h;return[Math.round(1024*Math.sqrt(r)/32)*2,Math.round(1024/Math.sqrt(r)/32)*2]}
+let OR=[],oNoise=null,oSrc=null,oKey="";
+function oInit(){ if(!$("#blk").children.length)$("#blk").innerHTML="<i></i>".repeat(32);
+ document.querySelectorAll(".op").forEach(e=>{e.classList.remove("on","ok");e.onclick=()=>show(e.dataset.e)});
+ oSrc=null;oKey="";const who=CH.find(x=>x[0]===cur.char)[1];OR=cur.refs.map((r,i)=>({n:i+1,src:r,b:r,g:[64,64]}));
+ $("#conv").innerHTML=OR.map((r,i)=>`<div><img src="${r.src}" alt="" data-i="${i}"><span>→</span><canvas data-i="${i}"></canvas><span>${who} · картинка лица<br><b></b></span></div>`).join("")+'<div><span>Промпт → числа текста<br>(4,096 значений на токен)</span></div>';
+ $("#conv").querySelectorAll("img").forEach(im=>{const go=()=>{const i=+im.dataset.i;if(!OR[i]||OR[i].src!==im.getAttribute("src"))return;const g=refGrid(im.naturalWidth,im.naturalHeight);OR[i].g=g;
+   const c=$(`#conv canvas[data-i="${i}"]`);c.width=g[0];c.height=g[1];c.style.imageRendering="pixelated";c.getContext("2d").drawImage(im,0,0,g[0],g[1]);
+   c.parentElement.querySelector("b").textContent=`${g[0]}×${g[1]} = ${nf(g[0]*g[1])} поз.`;oSeq()};im.complete&&im.naturalWidth?go():im.onload=go});
+ const [w,h]=outWH(),L=$("#lat");L.width=w/16;L.height=h/16;L.style.width=Math.round(120*Math.min(1.6,w/h))+"px";L.style.imageRendering="pixelated";
+ $("#vaen").textContent=`${w/16}×${h/16} поз. × 64 значения = ${nf(w*h/4)}  →  ${w}×${h} пикс. × 3 цвета = ${nf(w*h*3)} (в 12 раз больше)`;
+ oSeq()}
+function oSeq(){const [w,h]=outWH(),N=w*h/256,rs=OR.map(r=>r.g[0]*r.g[1]),sum=rs.reduce((a,b)=>a+b,0),T=sum+N,k=94;
+ $("#seq").innerHTML=OR.map((r,i)=>`<i data-w="${rs[i]/T*k}" style="background:#2b8a3e" title="${r.b}">Картинка лица</i>`).join("")+`<i data-w="6" style="background:#495057">Текст</i><i data-w="${N/T*k}" class="nz" style="background:var(--cur)">Шум</i>`;
+ $("#seqn").textContent=`Картинка лица ${nf(sum)} поз. · будущая картинка ${w/16}×${h/16} = ${nf(N)} поз.`;oKey=""}
+function oState(){const pr=seg("prompt"),dr=seg("draw");if(!pr||t<pr.start)return{o:""};
+ if(t<pr.end){const k=(t-pr.start)/(pr.end-pr.start);return k<.6?{o:"A",k:k/.6}:{o:"B",k:(k-.6)/.4}}
+ const k=(t-dr.start)/(dr.end-dr.start);if(k<.15)return{o:"B",k:1};if(k<.9){const s=(k-.15)/.75*STEPS,i=Math.min(STEPS-1,Math.floor(s)),q=s-i;return{o:q<.75?"C":"D",i,q}}return k<1?{o:"E",k:(k-.9)/.1}:{o:"Z"}}
+function oImg(){if(oSrc)return oSrc;if(!img.complete||!img.naturalWidth)return null;return oSrc=img}
+function oLat(s){const c=$("#lat"),W=c.width,H=c.height,g=c.getContext("2d",{willReadFrequently:true}),key=W+"x"+H;
+ if(!oNoise||oNoise.key!==key){const a=new Float32Array(W*H*3);for(let i=0;i<a.length;i++)a[i]=128+55*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());oNoise={key,a}}
+ const im=oImg();if(im)g.drawImage(im,0,0,W,H);else{g.fillStyle="#999";g.fillRect(0,0,W,H)}
+ const D=g.getImageData(0,0,W,H);for(let i=0,j=0;i<D.data.length;i+=4)for(let q=0;q<3;q++)D.data[i+q]=(1-s)*D.data[i+q]+s*oNoise.a[j++];g.putImageData(D,0,0)}
+function oSig(i){const c=$("#sig"),g=c.getContext("2d"),X=n=>22+n/STEPS*160,Y=v=>102-v*90;g.clearRect(0,0,190,120);g.strokeStyle="#ddd";g.beginPath();g.moveTo(22,8);g.lineTo(22,102);g.lineTo(184,102);g.stroke();
+ g.fillStyle="#77727b";g.font="10px monospace";g.fillText("1",10,15);g.fillText("0",10,105);g.fillText("0",20,115);g.fillText("25",160,115);
+ g.strokeStyle="#bbb";g.beginPath();SIG.forEach((v,n)=>n?g.lineTo(X(n),Y(v)):g.moveTo(X(n),Y(v)));g.stroke();
+ g.strokeStyle="#2b6cb0";g.lineWidth=2.5;g.beginPath();for(let n=0;n<=i;n++)n?g.lineTo(X(n),Y(SIG[n])):g.moveTo(X(n),Y(SIG[n]));g.stroke();g.lineWidth=1;g.fillStyle="#2b6cb0";g.beginPath();g.arc(X(i),Y(SIG[i]),4,0,7);g.fill()}
+function oRender(){const S=oState();
+ const O="ABCDE",at=S.o==="Z"?5:O.indexOf(S.o);[...O].forEach((x,i)=>{$("#o"+x).classList.toggle("on",i===at);$("#o"+x).classList.toggle("ok",i<at||(at===2&&S.i>0&&i===3))});
+ // 1 · 숫자판으로 줄이기
+ const cs=[...document.querySelectorAll("#conv canvas")],vis=S.o===""?0:S.o==="A"?S.k*(cs.length+.5):99;cs.forEach((c,i)=>c.style.opacity=Math.max(.06,Math.min(1,vis-i)));
+ // 2 · 잇기
+ const sq=[...document.querySelectorAll("#seq i")],n=S.o===""||S.o==="A"?0:S.o==="B"?Math.ceil(S.k*sq.length):sq.length;sq.forEach((e,i)=>{e.style.width=i<n?e.dataset.w+"%":"0";e.classList.toggle("keep",!e.classList.contains("nz")&&(S.i>0||at>3))});
+ // 3 · 32층
+ const st=S.i??(at>3?STEPS-1:-1),q=S.o==="C"?S.q/.75*32:st>=0?32:0,b=Math.floor(q);
+ [...$("#blk").children].forEach((e,i)=>{e.className=S.o==="C"&&i===b?"h":i<b?"f":""});
+ $("#blkn").textContent=st<0?"Ожидание очереди":S.o==="C"?`Шаг ${st+1} · слой ${Math.min(32,b+1)} · ${q-b<.5?"Внимание: сбор значений из текста, опорных картинок и других позиций":"Сеть прямого распространения: новый расчёт в каждой позиции"}${st?" · для текста и опорных картинок снова берутся сохранённые значения (если хватает памяти)":" · текст и опорные картинки тоже вычисляются"}`:`Шаг ${st+1} · все 32 слоя пройдены`;
+ // 4 · 잡음 빼기
+ const dn=S.o==="D"||at>3?st+1:Math.max(0,st),key=[cur.id,dn,!!oImg()].join();
+ if(key!==oKey){oKey=key;oLat(SIG[dn]);oSig(dn);const v=s=>(s*1+(1-s)*.2),a=Math.max(0,dn-1);
+  $("#stpn").innerHTML=dn?`Осталось шума ${SIG[a].toFixed(3)} → <b>${SIG[dn].toFixed(3)}</b><br>Значение в одной позиции (пример):<br>${v(SIG[a]).toFixed(3)} − ${(SIG[a]-SIG[dn]).toFixed(3)}×0.8<br>= <b>${v(SIG[dn]).toFixed(3)}</b> (готовое значение 0.2)`:"Осталось шума 1.000<br>Значение в одной позиции (пример): 1.000<br>Готовое значение 0.2, разница 0.8"}
+ if(at===0)log("o_a","Часть 3 · Кодировщик VAE: опорные картинки, "+OR.length+"шт. → числовые сетки","","o_a");
+ if(at===1)log("o_b","Часть 3 · Опорные картинки · текст · шум соединены в один ряд","","o_b");
+ if(at>=2){log("o_c","Часть 3 · Начало вычислений в 32 слоях (25 повторов)","","o_c")}
+ if(S.i>0||at>3)log("o_d","Часть 3 · Убрать немного шума и повторить","","o_d");
+ if(at>=4)log("o_e",`Часть 3 · Декодер VAE: числовая сетка ${outWH().map(x=>x/16).join("×")} → картинка ${outWH().join("×")}`,"","o_e")}
 function seg(id){return timeline.find(s=>s.id===id)}
 function mPhase(){const pr=seg("prompt"),dr=seg("draw");if(t<pr.start)return["load",t/pr.start];if(t<pr.end)return["enc",(t-pr.start)/(pr.end-pr.start)];const k=(t-dr.start)/(dr.end-dr.start);if(t<dr.end){if(k<.15)return["swap",k/.15];if(k<.9)return["den",(k-.15)/.75];return["vae",(k-.9)/.1]}return["save",1]}
 function mRender(){const [ph,k]=mPhase();document.querySelectorAll("#phL span").forEach(e=>{e.classList.toggle("on",e.dataset.p===ph);e.classList.toggle("ok",ORDER[e.dataset.p]<ORDER[ph])});
- let te=0,dm=0,va=0;if(ph==="load")te=9.35*Math.min(1,k*1.2);else if(ph==="enc")te=9.35;else if(ph==="swap"){te=9.35*(1-k);dm=7.26*k}else if(ph==="den")dm=7.26;else{dm=7.26;va=.68}
+ let te=0,dm=0,va=0;if(ph==="load")te=9.35*Math.min(1,k*1.2);else if(ph==="enc"){te=9.35;va=.68}else if(ph==="swap"){te=9.35*(1-k);dm=7.26*k}else if(ph==="den")dm=7.26;else{dm=7.26;va=.68}
  let x0=0,B=[];const add=(v,c,l)=>{if(v>.01){B.push(`<i style="left:${x0/16*100}%;width:${v/16*100}%;background:${c}">${v>2?l:""}</i>`);x0+=v}};add(te,"#868e96","Понимание текста "+te.toFixed(1)+"GB");add(dm,"#2b6cb0","Модель изображений "+dm.toFixed(1)+"GB");add(va,"#2f9e44","VAE");
  $("#vbar").innerHTML=B.join("");$("#vuse").textContent="Файлы моделей "+(te+dm+va).toFixed(1)+" / 16 GB";$("#vnote").textContent={load:"Загружается модель понимания текста",enc:"Читаются текст и картинка",swap:"Модель понимания текста выгружена, модель изображений загружена",den:"Снимается шум",vae:"Раскодирование в картинку",save:"Сохранение завершено"}[ph];
  $("#fTE").classList.toggle("up",te>.01);$("#fDM").classList.toggle("up",dm>.01);$("#fVA").classList.toggle("up",va>.01);
  const busy=ph==="den"?.85:ph==="enc"?.45:ph==="vae"?.3:0;document.querySelectorAll("#sm i").forEach(e=>e.classList.toggle("h",Math.random()<busy));
  $("#gStep").textContent=ph==="den"?`${Math.min(25,Math.floor(k*25)+1)} / 25`:(ph==="vae"||ph==="save")?"25 / 25":"–";
- if(t>0)log("m_"+ph,{load:"VRAM · модель понимания текста 9.35 ГБ загружена (три файла 17.3 ГБ > 16 ГБ)",enc:"Модель понимания текста превратила промпт и картинку лица в числа",swap:"VRAM · модель понимания текста выгружена, модель изображений 7.26 ГБ загружена",den:"Снятие шума · 25 шагов · работа 36 SM",vae:`Раскодирование VAE · сохранение ${cur.w}×${cur.h}`,save:`Сохранение · время генерации в журнале ${cur.seconds.toFixed(1)} с`}[ph],"","m_"+ph)}
-function render(){$("#prog").style.width=(total()?t/total()*100:0)+"%";$("#clk").textContent=t.toFixed(1)+"И";let c="ожидание";
+ if(t>0)log("m_"+ph,{load:"VRAM · модель понимания текста 9.35 ГБ загружена (три файла 17.3 ГБ > 16 ГБ)",enc:"Модель понимания текста и VAE переводят промпт и картинку лица в числа",swap:"VRAM · модель понимания текста выгружена, модель изображений 7.26 ГБ загружена",den:"Снятие шума · 25 шагов · работа 36 SM",vae:`Раскодирование VAE · сохранение ${cur.w}×${cur.h}`,save:`Сохранение · время генерации в журнале ${cur.seconds.toFixed(1)} с`}[ph],"","m_"+ph)}
+function render(){$("#prog").style.width=(total()?t/total()*100:0)+"%";$("#clk").textContent=t.toFixed(1)+" с";let c="ожидание";
  for(const sg of timeline){const el=$("#s_"+sg.id);if(t>=sg.start&&t<sg.end){el.classList.add("act");el.classList.remove("done");c=STN.find(x=>x.id===sg.id).t;paint(sg.id,(t-sg.start)/(sg.end-sg.start))}else if(t>=sg.end){el.classList.remove("act");el.classList.add("done");paint(sg.id,1)}}
- if(t>=total()&&total())c="готово";$("#cur").textContent=c;mRender()}
+ if(t>=total()&&total())c="готово";$("#cur").textContent=c;mRender();oRender()}
 </script></body></html>

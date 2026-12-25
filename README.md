@@ -12,7 +12,7 @@
 - 참고 그림: 하루·시아·모아·작화선생 4명 × 포즈 6 × 카메라 4 × 컷 2 = 192장 (로컬 Qwen-Image 2.1)
 - 바로 보기: https://adminmrobo.github.io/fruitfly-lab-pose-female-member/
 
-> 🖥️ **이 저장소의 그림은 모두 로컬 Qwen-Image 2.1로 생성했습니다.** (회원님 서버 · RTX 5060 Ti · ComfyUI, API 키·외부 서비스 사용 없음) 갤러리의 모든 그림에도 `local Qwen 2.1` 표시가 붙어 있습니다.
+> 🖥️ **이 저장소의 그림은 모두 로컬 Qwen-Image 2.1로 생성했습니다.** (회원님 서버 · RTX 5060 Ti · ComfyUI, API 키·외부 서비스 사용 없음) 갤러리의 모든 그림에도 `local Qwen21로 생성` 표시가 붙어 있습니다.
 
 ## 언어
 
@@ -122,7 +122,7 @@ This repository is a **reference** for requesting poses as images. The first pri
 - Reference images: Haru · Sia · Moa · Art Teacher, 4 people × 6 poses × 4 cameras × 2 cuts = 192 images (local Qwen-Image 2.1)
 - View directly: https://adminmrobo.github.io/fruitfly-lab-pose-female-member/index.en.html
 
-> 🖥️ **All images in this repository were generated with local Qwen-Image 2.1.** (Your server · RTX 5060 Ti · ComfyUI; no API keys or external services used.) Every image in the gallery is tagged `local Qwen 2.1`.
+> 🖥️ **All images in this repository were generated with local Qwen-Image 2.1.** (Your server · RTX 5060 Ti · ComfyUI; no API keys or external services used.) Every image in the gallery is tagged `Made with local Qwen21`.
 
 ## Language
 
@@ -232,7 +232,7 @@ In the gallery's large image view, **skeleton overlay** is on by default.
 - 参考图：河鲁（Haru）·西娅·茉雅·作画老师 4 人 × 姿势 6 × 镜头 4 × 取景 2 = 192 张（本地 Qwen-Image 2.1）
 - 直接查看：https://adminmrobo.github.io/fruitfly-lab-pose-female-member/index.zh.html
 
-> 🖥️ **本仓库的图片全部由本地 Qwen-Image 2.1 生成。**（您的服务器 · RTX 5060 Ti · ComfyUI，未使用 API 密钥或外部服务）图库中的所有图片都带有 `local Qwen 2.1` 标记。
+> 🖥️ **本仓库的图片全部由本地 Qwen-Image 2.1 生成。**（您的服务器 · RTX 5060 Ti · ComfyUI，未使用 API 密钥或外部服务）图库中的所有图片都带有 `本地 Qwen21 生成` 标记。
 
 ## 语言
 
@@ -328,7 +328,7 @@ python tools/attach_check.py --poses t9_poses.json --check t9_pose_check.csv
 ## 出处
 
 - 工作批次：ai_series_03 7-8 骨架检查试卷（2026-12-17，192 张，每张 30~95 秒）
-- 作者：安相善（(株)M-Robo 代表）
+- 作者：Ahn Sangsun（(株)M-Robo 代表）
 
 ---
 
@@ -342,7 +342,7 @@ python tools/attach_check.py --poses t9_poses.json --check t9_pose_check.csv
 - 参考画像：ハル・シア・モア・作画先生の4人 × ポーズ6 × カメラ4 × カット2 = 192枚（ローカル Qwen-Image 2.1）
 - すぐ見る: https://adminmrobo.github.io/fruitfly-lab-pose-female-member/index.ja.html
 
-> 🖥️ **このリポジトリの絵はすべてローカルのQwen-Image 2.1で生成しました。**（お客様のサーバー · RTX 5060 Ti · ComfyUI、APIキーや外部サービスは未使用）ギャラリーのすべての絵にも `local Qwen 2.1` の表示が付いています。
+> 🖥️ **このリポジトリの絵はすべてローカルのQwen-Image 2.1で生成しました。**（お客様のサーバー · RTX 5060 Ti · ComfyUI、APIキーや外部サービスは未使用）ギャラリーのすべての絵にも `ローカルQwen21で生成` の表示が付いています。
 
 ## 言語
 
@@ -438,7 +438,7 @@ python tools/attach_check.py --poses t9_poses.json --check t9_pose_check.csv
 ## 出典
 
 - 作業の束: ai_series_03 7-8 骨格チェック試験用紙（2026-12-17、192枚、1枚30〜95秒）
-- 著者: アン・サンソン（株式会社M-Robo 代表）
+- 著者: Ahn Sangsun（株式会社M-Robo 代表）
 
 ---
 
@@ -452,7 +452,7 @@ Bu omborxona pozani rasm sifatida soʻrashda **maslahat uchun** ishlatiladi. 1-d
 - Namuna rasmlar: Haru·Sia·Moa·rassom ustoz 4 kishi × poza 6 × kamera 4 × kadr 2 = 192 rasm (mahalliy Qwen-Image 2.1)
 - Koʻrish: https://adminmrobo.github.io/fruitfly-lab-pose-female-member/index.uz.html
 
-> 🖥️ **Bu omborxonadagi barcha rasmlar mahalliy Qwen-Image 2.1 bilan yaratilgan.** (Sizning serveringiz · RTX 5060 Ti · ComfyUI, API kalit yoki tashqi xizmat ishlatilmagan) Galereyadagi har bir rasmda ham `local Qwen 2.1` belgisi bor.
+> 🖥️ **Bu omborxonadagi barcha rasmlar mahalliy Qwen-Image 2.1 bilan yaratilgan.** (Sizning serveringiz · RTX 5060 Ti · ComfyUI, API kalit yoki tashqi xizmat ishlatilmagan) Galereyadagi har bir rasmda ham `Lokal Qwen21 yaratgan` belgisi bor.
 
 ## Til
 
@@ -562,7 +562,7 @@ Galereyadagi katta rasmda **skelet ustma-ust koʻrinishi** standart holda yoqilg
 - Справочные изображения: Харю · Сия · Моа · Учитель-художник, 4 персонажа × 6 поз × 4 камеры × 2 кадра = 192 изображения (локальный Qwen-Image 2.1)
 - Открыть: https://adminmrobo.github.io/fruitfly-lab-pose-female-member/index.ru.html
 
-> 🖥️ **Все изображения в этом репозитории созданы локально с Qwen-Image 2.1.** (ваш сервер · RTX 5060 Ti · ComfyUI, без API-ключей и внешних сервисов). На всех изображениях галереи стоит метка `local Qwen 2.1`.
+> 🖥️ **Все изображения в этом репозитории созданы локально с Qwen-Image 2.1.** (ваш сервер · RTX 5060 Ti · ComfyUI, без API-ключей и внешних сервисов). На всех изображениях галереи стоит метка `Локально · Qwen21`.
 
 ## Язык
 
@@ -658,7 +658,7 @@ python tools/attach_check.py --poses t9_poses.json --check t9_pose_check.csv
 ## Источник
 
 - Пакет работ: ai_series_03 — контрольная работа по проверке скелетов 7-8 (2026-12-17, 192 изображения, 30–95 с на изображение)
-- Автор: Ан Санвон (генеральный директор M-Robo)
+- Автор: Ahn Sangsun (генеральный директор M-Robo)
 
 ---
 
@@ -672,7 +672,7 @@ python tools/attach_check.py --poses t9_poses.json --check t9_pose_check.csv
 - Ảnh tham chiếu: Haru · Sia · Moa · Giáo viên họa 4 nhân vật × 6 tư thế × 4 camera × 2 cắt = 192 ảnh (Qwen-Image 2.1 cục bộ)
 - Xem trực tiếp: https://adminmrobo.github.io/fruitfly-lab-pose-female-member/index.vi.html
 
-> 🖥️ **Mọi ảnh trong kho này đều được tạo bằng Qwen-Image 2.1 cục bộ.** (máy chủ của bạn · RTX 5060 Ti · ComfyUI, không dùng API key hay dịch vụ bên ngoài). Mọi ảnh trong thư viện đều có nhãn `local Qwen 2.1`.
+> 🖥️ **Mọi ảnh trong kho này đều được tạo bằng Qwen-Image 2.1 cục bộ.** (máy chủ của bạn · RTX 5060 Ti · ComfyUI, không dùng API key hay dịch vụ bên ngoài). Mọi ảnh trong thư viện đều có nhãn `Tạo bằng Qwen21 cục bộ`.
 
 ## Ngôn ngữ
 
